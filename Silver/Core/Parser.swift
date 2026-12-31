@@ -43,11 +43,13 @@ enum Parser {
         for (index, section) in sections.enumerated() {
             let shelf = section["shelfRenderer"]
             // Shelves can repeat a video, and rows need distinct names.
-            let content = self.items(in: shelf.exists ? shelf["content"] : section)
+            var content = self.items(in: shelf.exists ? shelf["content"] : section)
                 .map { FeedItem(id: "\(index)-\($0.id)", kind: $0.kind) }
             guard !content.isEmpty else { continue }
             if let title = shelf["title"].text {
                 let id = shelf["endpoint"].first("browseId").string ?? ""
+                // The rest are a tap away, in the playlist or the Videos tab.
+                if !id.isEmpty, case .video = content[0].kind { content = Array(content.prefix(4)) }
                 items.append(FeedItem(id: "\(index)", kind: .heading(
                     title, id.hasPrefix("VL") ? Playlist(id: String(id.dropFirst(2)), title: title) : nil)))
             }

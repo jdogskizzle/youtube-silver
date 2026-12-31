@@ -128,9 +128,11 @@ final class SilverUITests: XCTestCase {
         wait(for: [changed], timeout: 20)
         capture("oldest")
         app.segmentedControls.buttons["Home"].tap()
-        XCTAssertTrue(app.staticTexts["See all"].waitForExistence(timeout: 20) || app.buttons["See all"].exists)
+        XCTAssertTrue(app.staticTexts["Videos"].waitForExistence(timeout: 20))
         capture("channel home")
-        app.buttons["See all"].firstMatch.tap()
+        let all = app.buttons["See all"].firstMatch
+        for _ in 0..<8 where !(all.exists && all.isHittable) { app.swipeUp() }
+        all.tap()
         XCTAssertTrue(videos.firstMatch.waitForExistence(timeout: 20))
         capture("playlist")
 
