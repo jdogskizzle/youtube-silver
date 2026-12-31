@@ -77,6 +77,7 @@ private struct SearchField: View {
             .focused($isFocused)
             .onSubmit {
                 router.search(text)
+                text = router.query // Empties it if this was a link.
                 // Gives the keys back to the video, once the field has finished.
                 DispatchQueue.main.async {
                     isFocused = false

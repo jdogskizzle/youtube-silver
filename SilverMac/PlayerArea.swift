@@ -34,7 +34,7 @@ struct PlayerArea: View {
                 Color.black.overlay { VideoThumbnail(video: video, progress: nil, showsBadges: false) }
                     .allowsHitTesting(false)
             }
-            MacPlayerControls(playback: player.playback, isFullScreen: layout.fillsScreen)
+            MacPlayerControls(playback: player.playback, isFullScreen: layout.fillsScreen, width: layout.video.width)
         }
     }
 }

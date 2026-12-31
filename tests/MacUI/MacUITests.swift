@@ -63,6 +63,12 @@ final class MacUITests: XCTestCase {
         app.typeKey("t", modifierFlags: [.command, .shift])
         sleep(6)
         capture("reopened")
+        for _ in 0..<20 where !error.exists && !times.exists {
+            wake()
+            sleep(1)
+        }
+        XCTAssertTrue(times.exists, "A reopened video should play")
+        capture("reopened and playing")
         app.typeKey(",", modifierFlags: .command)
         sleep(2)
         capture("settings")
@@ -82,7 +88,7 @@ final class MacUITests: XCTestCase {
         app.typeKey("5", modifierFlags: [])
         sleep(2)
         wake()
-        XCTAssertTrue(text(times).hasPrefix("1:4"), "5 should go halfway, not to \(text(times))")
+        XCTAssertTrue(text(times).hasPrefix("01:4"), "5 should go halfway, not to \(text(times))")
         app.typeKey(" ", modifierFlags: [])
     }
 

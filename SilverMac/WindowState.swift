@@ -14,15 +14,27 @@ final class WindowState: ObservableObject {
     private let router: Router
     private var watches: [AnyCancellable] = []
     private var monitor: Any?
+    private var frame: NSRect?
 
     init(player: Player, router: Router) {
         self.player = player
         self.router = router
         let center = NotificationCenter.default
         center.publisher(for: NSWindow.willEnterFullScreenNotification)
-            .sink { [weak self] _ in self?.isFullScreen = true }.store(in: &watches)
+            .sink { [weak self] note in
+                self?.isFullScreen = true
+                self?.frame = (note.object as? NSWindow)?.frame
+            }
+            .store(in: &watches)
         center.publisher(for: NSWindow.willExitFullScreenNotification)
             .sink { [weak self] _ in self?.isFullScreen = false }.store(in: &watches)
+        // SwiftUI may return to the size it wanted at first, which can be larger than the screen.
+        center.publisher(for: NSWindow.didExitFullScreenNotification)
+            .sink { [weak self] note in
+                guard let window = note.object as? NSWindow, let frame = self?.frame else { return }
+                window.setFrame(frame, display: true)
+            }
+            .store(in: &watches)
         monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
             guard let self = self, self.handle(event) else { return event }
             return nil

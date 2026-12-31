@@ -4,6 +4,7 @@ import SwiftUI
 struct MacPlayerControls: View {
     @ObservedObject var playback: Playback
     let isFullScreen: Bool
+    let width: CGFloat
     @EnvironmentObject private var player: Player
     @EnvironmentObject private var router: Router
     @EnvironmentObject private var settings: SettingsStore
@@ -80,13 +81,18 @@ struct MacPlayerControls: View {
                 icon(playback.state.isEnded ? "arrow.counterclockwise"
                         : playback.state.isPaused ? "play.fill" : "pause.fill",
                      playback.state.isPaused ? "Play" : "Pause", size: 18) { player.togglePlay() }
-                icon("gobackward.10", "Back 10 seconds") { player.seek(to: playback.state.time - 10) }
-                icon("goforward.10", "Forward 10 seconds") { player.seek(to: playback.state.time + 10) }
+                if width > 620 {
+                    icon("gobackward.10", "Back 10 seconds") { player.seek(to: playback.state.time - 10) }
+                    icon("goforward.10", "Forward 10 seconds") { player.seek(to: playback.state.time + 10) }
+                }
                 icon(player.volume == 0 ? "speaker.slash.fill" : "speaker.wave.2.fill", "Mute") { player.toggleMute() }
-                Slider(value: $player.volume).controlSize(.mini).frame(width: 80).tint(.white)
-                    .accessibilityLabel("Volume")
-                Text(times).font(.callout.monospacedDigit()).lineLimit(1).accessibilityIdentifier("times")
-                if settings.values.sponsorBlock.showsSegmentName,
+                if width > 540 {
+                    Slider(value: $player.volume).controlSize(.mini).frame(width: 80).tint(.white)
+                        .accessibilityLabel("Volume")
+                }
+                Text(times).font(.callout.monospacedDigit()).lineLimit(1).fixedSize()
+                    .accessibilityIdentifier("times")
+                if settings.values.sponsorBlock.showsSegmentName, width > 700,
                    let segment = player.plan.current(at: scrubTime ?? playback.state.time) {
                     Text("· \(segment.title)").font(.callout).lineLimit(1)
                 }

@@ -227,6 +227,8 @@
   const style = document.createElement('style');
   style.textContent = `
     html, body { background: #000 !important; overflow: hidden !important; }
+    /* The Mac would otherwise show the page's tooltips and links. */
+    html, body * { pointer-events: none !important; }
     body * { visibility: hidden !important; }
     #player-container-id, #player, #movie_player, .html5-video-container, video.html5-main-video {
       display: block !important; position: fixed !important; inset: 0 !important;
