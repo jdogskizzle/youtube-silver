@@ -1,0 +1,45 @@
+name: Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["Silver/**", "tests/**", "project.yml", ".github/workflows/build.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: node --test tests/*.test.js
+
+  ipa:
+    needs: test
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: which xcodegen || brew install xcodegen
+      - run: xcodegen generate
+      - name: Build without signing
+        run: |
+          xcodebuild build -project Silver.xcodeproj -scheme Silver \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+      - name: Package IPA
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/Silver.app Payload/
+          zip -qry Silver.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Silver-unsigned-ipa
+          path: Silver.ipa
+          if-no-files-found: error

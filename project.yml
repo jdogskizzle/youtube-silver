@@ -1,0 +1,39 @@
+name: Silver
+options:
+  bundleIdPrefix: com.jdogskizzle
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Silver:
+    type: application
+    platform: iOS
+    sources:
+      - path: Silver
+        excludes: ["Resources/**", "Info.plist"]
+      - path: Silver/Resources
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jdogskizzle.silver
+        TARGETED_DEVICE_FAMILY: "1"
+    info:
+      path: Silver/Info.plist
+      properties:
+        CFBundleDisplayName: Silver
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+schemes:
+  Silver:
+    build:
+      targets:
+        Silver: all

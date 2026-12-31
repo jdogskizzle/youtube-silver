@@ -1,0 +1,6 @@
+*.xcodeproj
+Silver/Info.plist
+build/
+Payload/
+*.ipa
+.DS_Store
