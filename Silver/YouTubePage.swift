@@ -131,6 +131,17 @@ final class YouTubePage: NSObject, ObservableObject {
         if blocksAds { controller.addUserScript(Self.script("adblock", world: .page)) }
         controller.addUserScript(Self.script("player", world: .page))
         controller.addUserScript(Self.script("bridge", world: .defaultClient))
+        #if DEBUG
+        // The virtual Macs that run the tests cannot decode newer video formats.
+        if ProcessInfo.processInfo.arguments.contains("-onlyH264") {
+            controller.addUserScript(WKUserScript(source: """
+                for (const Source of [window.MediaSource, window.ManagedMediaSource]) {
+                  const supports = Source?.isTypeSupported.bind(Source);
+                  if (supports) Source.isTypeSupported = (type) => !/vp0?9|av01/.test(type) && supports(type);
+                }
+                """, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
+        #endif
     }
 
     // MARK: Loading

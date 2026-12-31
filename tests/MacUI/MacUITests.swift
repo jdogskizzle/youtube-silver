@@ -6,6 +6,7 @@ final class MacUITests: XCTestCase {
 
     override func setUp() {
         continueAfterFailure = true
+        app.launchArguments = ["-onlyH264"]
         app.launch()
     }
 
@@ -37,6 +38,7 @@ final class MacUITests: XCTestCase {
 
         app.typeKey("f", modifierFlags: [])
         sleep(5)
+        XCTAssertFalse(app.descendants(matching: .any)["open-video"].exists, "F should fill the screen")
         capture("full screen")
         app.typeKey(.escape, modifierFlags: [])
         sleep(3)
@@ -70,6 +72,9 @@ final class MacUITests: XCTestCase {
         sleep(1)
         print("READING keys: paused at", paused, "then L gives", text(times))
         capture("paused")
+        app.typeKey("5", modifierFlags: [])
+        sleep(2)
+        XCTAssertTrue(text(times).hasPrefix("1:4"), "5 should go halfway, not to \(text(times))")
         app.typeKey(" ", modifierFlags: [])
     }
 
