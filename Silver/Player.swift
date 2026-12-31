@@ -313,6 +313,9 @@ final class Player: ObservableObject {
         }
         Task {
             for _ in 0..<12 {
+                // Back in the app, pausing is up to the person again.
+                guard UIApplication.shared.applicationState == .background, !isParked,
+                      !playback.state.isEnded else { break }
                 page.control("play")
                 try? await Task.sleep(nanoseconds: 250_000_000)
             }
