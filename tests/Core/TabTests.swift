@@ -63,4 +63,24 @@ final class TabTests: XCTestCase {
         XCTAssertEqual(Quality.best(for: 144, in: options)?.id, "360p")
         XCTAssertNil(Quality.best(for: 720, in: []))
     }
+
+    func testMovingAndRestoring() {
+        var list = TabList()
+        for id in ["d", "c", "b", "a"] { list.add(Video(id: id, title: id)) }
+        func order() -> String { list.tabs.map(\.video.id).joined() }
+        list.move(from: [0], to: 4)
+        list.move(from: [0, 3], to: 2)
+        let start = order()
+        XCTAssertEqual(start.count, 4)
+        list.move(from: [3], to: 0)
+        XCTAssertEqual(order(), String(start.suffix(1) + start.prefix(3)))
+
+        var closed = list.tabs[1]
+        closed.time = 42
+        list.close(closed.id)
+        list.restore(closed)
+        XCTAssertEqual(list.current?.time, 42)
+        list.restore(closed)
+        XCTAssertEqual(list.tabs.count, 4)
+    }
 }

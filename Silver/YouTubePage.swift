@@ -1,5 +1,5 @@
 import Combine
-import UIKit
+import SwiftUI
 import WebKit
 
 struct PageEvent: Identifiable {
@@ -78,12 +78,17 @@ final class YouTubePage: NSObject, ObservableObject {
             ScriptBridge(page: self), contentWorld: .defaultClient, name: "silver")
         installScripts()
         webView.navigationDelegate = self
+        #if os(macOS)
+        webView.customUserAgent = Self.phoneBrowser
+        webView.underPageBackgroundColor = .black
+        #else
         webView.isUserInteractionEnabled = false // Native controls sit on top.
         webView.isOpaque = false
         webView.backgroundColor = .black
         webView.scrollView.contentInsetAdjustmentBehavior = .never
+        #endif
         #if DEBUG
-        if #available(iOS 16.4, *) { webView.isInspectable = true }
+        if #available(iOS 16.4, macOS 13.3, *) { webView.isInspectable = true }
         #endif
         loadHome()
     }
@@ -91,15 +96,26 @@ final class YouTubePage: NSObject, ObservableObject {
     static func configuration() -> WKWebViewConfiguration {
         let config = WKWebViewConfiguration()
         config.websiteDataStore = .default() // Keeps the login between launches.
-        config.allowsInlineMediaPlayback = true
-        config.allowsPictureInPictureMediaPlayback = true
         // A bare web view omits the Version and Safari tokens, and YouTube
         // serves unrecognised browsers a reduced page.
+        #if os(macOS)
+        config.applicationNameForUserAgent = "Version/26.0 Safari/605.1.15"
+        // Off by default in Mac web views, with no public way to turn it on.
+        config.preferences.setValue(true, forKey: "allowsPictureInPictureMediaPlayback")
+        #else
+        config.allowsInlineMediaPlayback = true
+        config.allowsPictureInPictureMediaPlayback = true
         let version = UIDevice.current.systemVersion
             .split(separator: ".").prefix(2).joined(separator: ".")
         config.applicationNameForUserAgent = "Version/\(version) Mobile/15E148 Safari/604.1"
+        #endif
         return config
     }
+
+    /// Asks for YouTube's mobile site, which is the one this app understands.
+    /// Desktop browsers are sent to the other.
+    private static let phoneBrowser = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) "
+        + "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1"
 
     static func script(_ name: String, world: WKContentWorld) -> WKUserScript {
         guard let url = Bundle.main.url(forResource: name, withExtension: "js"),

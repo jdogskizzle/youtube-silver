@@ -7,46 +7,37 @@ struct WebSheet: View {
     let isSignIn: Bool
     @EnvironmentObject private var page: YouTubePage
     @Environment(\.dismiss) private var dismiss
+    /// Kept here because a web view does not keep its delegates alive.
+    @StateObject private var delegate = Coordinator()
 
     var body: some View {
-        NavigationView {
-            Site(url: url, onSignIn: isSignIn ? { dismiss() } : nil)
+        SheetStack {
+            WebViewHost(make: makeSite)
                 .ignoresSafeArea(edges: .bottom)
                 .navigationTitle(isSignIn ? "Sign in" : "YouTube")
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar { Button("Done") { dismiss() } }
+                .inlineTitle()
+                .toolbar { ToolbarItem(placement: .done) { Button("Done") { dismiss() } } }
         }
-        .navigationViewStyle(.stack)
         .task { await page.willShowSite() }
         .onDisappear { Task { await page.didShowSite() } }
     }
 
-    private struct Site: UIViewRepresentable {
-        let url: URL
-        let onSignIn: (() -> Void)?
-
-        func makeCoordinator() -> Coordinator { Coordinator(onSignIn: onSignIn) }
-
-        func makeUIView(context: Context) -> WKWebView {
-            let config = YouTubePage.configuration()
-            config.userContentController.addUserScript(YouTubePage.script("adblock", world: .page))
-            let webView = WKWebView(frame: .zero, configuration: config)
-            webView.navigationDelegate = context.coordinator
-            webView.uiDelegate = context.coordinator
-            webView.allowsBackForwardNavigationGestures = true
-            webView.load(URLRequest(url: url))
-            return webView
-        }
-
-        func updateUIView(_ uiView: WKWebView, context: Context) {}
+    private func makeSite() -> WKWebView {
+        let config = YouTubePage.configuration()
+        config.userContentController.addUserScript(YouTubePage.script("adblock", world: .page))
+        let webView = WKWebView(frame: .zero, configuration: config)
+        if isSignIn { delegate.onSignIn = { dismiss() } }
+        webView.navigationDelegate = delegate
+        webView.uiDelegate = delegate
+        webView.allowsBackForwardNavigationGestures = true
+        webView.load(URLRequest(url: url))
+        return webView
     }
 
     @MainActor
-    final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate {
-        private let onSignIn: (() -> Void)?
+    final class Coordinator: NSObject, ObservableObject, WKNavigationDelegate, WKUIDelegate {
+        var onSignIn: (() -> Void)?
         private var visitedGoogle = false
-
-        init(onSignIn: (() -> Void)?) { self.onSignIn = onSignIn }
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
             guard let onSignIn = onSignIn, let host = webView.url?.host else { return }

@@ -3,6 +3,11 @@ options:
   bundleIdPrefix: com.jdogskizzle
   deploymentTarget:
     iOS: "15.0"
+    macOS: "13.0"
+packages:
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    exactVersion: 2.11.2
 settings:
   base:
     SWIFT_VERSION: "5.0"
@@ -38,6 +43,52 @@ targets:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
+  SilverMac:
+    type: application
+    platform: macOS
+    sources:
+      - path: Silver
+        excludes: ["Resources/**", "Info.plist", "Assets.xcassets", "Phone/**"]
+      - path: SilverMac
+        excludes: ["Info.plist"]
+      - path: Silver/Resources
+        buildPhase: resources
+    dependencies: [{package: Sparkle}]
+    settings:
+      base:
+        PRODUCT_NAME: Silver
+        PRODUCT_MODULE_NAME: SilverMac
+        PRODUCT_BUNDLE_IDENTIFIER: com.jdogskizzle.silver.mac
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        # Set when building a release. Without the key, the app never updates.
+        UPDATE_FEED: ""
+        UPDATE_PUBLIC_KEY: ""
+    info:
+      path: SilverMac/Info.plist
+      properties:
+        CFBundleDisplayName: Silver
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.entertainment
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        CFBundleURLTypes: [{CFBundleURLName: com.jdogskizzle.silver.mac, CFBundleURLSchemes: [silver]}]
+        SUFeedURL: $(UPDATE_FEED)
+        SUPublicEDKey: $(UPDATE_PUBLIC_KEY)
+        SUEnableAutomaticChecks: true
+        SUAutomaticallyUpdate: true
+        SUScheduledCheckInterval: 14400
+  SilverMacUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources: [tests/MacUI]
+    dependencies: [{target: SilverMac}]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
   SilverUITests:
     type: bundle.ui-testing
     platform: iOS
@@ -53,3 +104,9 @@ schemes:
         Silver: all
     test:
       targets: [SilverUITests]
+  SilverMac:
+    build:
+      targets:
+        SilverMac: all
+    test:
+      targets: [SilverMacUITests]

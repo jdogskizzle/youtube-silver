@@ -9,7 +9,11 @@ extension Color {
 
     var hex: String {
         var (red, green, blue, alpha) = (CGFloat(0), CGFloat(0), CGFloat(0), CGFloat(0))
+        #if os(macOS)
+        (NSColor(self).usingColorSpace(.sRGB) ?? .white).getRed(&red, green: &green, blue: &blue, alpha: &alpha)
+        #else
         UIColor(self).getRed(&red, green: &green, blue: &blue, alpha: &alpha)
+        #endif
         func byte(_ part: CGFloat) -> Int { Int((min(max(part, 0), 1) * 255).rounded()) }
         return String(format: "#%02x%02x%02x", byte(red), byte(green), byte(blue))
     }

@@ -6,7 +6,7 @@ struct DiagnosticsView: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        NavigationView {
+        SheetStack {
             List {
                 Section {
                     row("Signed in", page.isSignedIn ? "Yes" : "No")
@@ -34,10 +34,9 @@ struct DiagnosticsView: View {
                 }
             }
             .navigationTitle("Diagnostics")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { Button("Done") { dismiss() } }
+            .inlineTitle()
+            .toolbar { ToolbarItem(placement: .done) { Button("Done") { dismiss() } } }
         }
-        .navigationViewStyle(.stack)
     }
 
     private func count(_ kind: PageEvent.Kind) -> Int { page.counts[kind, default: 0] }

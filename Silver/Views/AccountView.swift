@@ -18,7 +18,7 @@ struct AccountView: View {
     @State private var confirmsSignOut = false
 
     var body: some View {
-        NavigationView {
+        SheetStack {
             List {
                 if page.isSignedIn { signedIn } else {
                     Section {
@@ -38,10 +38,9 @@ struct AccountView: View {
                 }
             }
             .navigationTitle("Account and settings")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { Button("Done") { router.sheet = nil } }
+            .inlineTitle()
+            .toolbar { ToolbarItem(placement: .done) { Button("Done") { router.sheet = nil } } }
         }
-        .navigationViewStyle(.stack)
         .task { await page.refreshAccounts() }
     }
 

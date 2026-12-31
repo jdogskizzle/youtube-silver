@@ -27,6 +27,14 @@ struct TabList: Codable, Equatable {
         }
     }
 
+    /// Brings back a closed tab, position included, and switches to it.
+    mutating func restore(_ tab: VideoTab) {
+        if !tabs.contains(where: { $0.video.id == tab.video.id }) {
+            tabs.insert(tab, at: currentIndex.map { $0 + 1 } ?? tabs.count)
+        }
+        currentID = tabs.first { $0.video.id == tab.video.id }?.id
+    }
+
     /// Plays a different video in the current tab.
     mutating func replace(_ video: Video) {
         if let index = currentIndex {
@@ -64,6 +72,15 @@ struct TabList: Codable, Equatable {
             tabs[index].video.channel = channel
             tabs[index].video.channelName = channel?.name
         }
+    }
+
+    /// `destination` counts places before anything moves, as lists report it.
+    mutating func move(from source: IndexSet, to destination: Int) {
+        let moved = source.map { tabs[$0] }
+        let before = tabs[..<destination].enumerated().filter { !source.contains($0.offset) }.map(\.element)
+        let after = tabs.enumerated().filter { $0.offset >= destination && !source.contains($0.offset) }
+            .map(\.element)
+        tabs = before + moved + after
     }
 
     mutating func closeAll() { self = TabList() }

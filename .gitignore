@@ -1,5 +1,6 @@
 *.xcodeproj
 Silver/Info.plist
+SilverMac/Info.plist
 build/
 Payload/
 *.ipa

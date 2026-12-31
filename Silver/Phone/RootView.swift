@@ -25,54 +25,14 @@ struct RootView: View {
             PlayerPanel()
                 .zIndex(player.video == nil ? -1 : 1)
         }
-        .overlay(alignment: .bottom) { toast }
-        .sheet(item: $router.sheet, content: sheet)
+        .overlay(alignment: .bottom) { Toast().padding(.bottom, 130) }
+        .sheet(item: $router.sheet, content: SheetContent.init)
         .environment(\.openURL, OpenURLAction { url in
             router.follow(LinkTarget(url))
             return .handled
         })
         .task(id: "\(page.isSignedIn)-\(page.session)") { await page.refreshAccounts() }
         .onChange(of: scenePhase) { if $0 != .active { player.saveProgress() } }
-    }
-
-    @ViewBuilder
-    private func sheet(_ sheet: Router.Sheet) -> some View {
-        switch sheet {
-        case .web(let url, let isSignIn): WebSheet(url: url, isSignIn: isSignIn)
-        case .save(let video): SaveView(video: video)
-        case .account: AccountView()
-        case .tabs: TabsView()
-        case .diagnostics: DiagnosticsView()
-        }
-    }
-
-    @ViewBuilder
-    private var toast: some View {
-        if let message = page.toast {
-            Text(message)
-                .font(.footnote.weight(.medium))
-                .padding(.horizontal, 14)
-                .padding(.vertical, 8)
-                .background(.regularMaterial, in: Capsule())
-                .padding(.bottom, 130)
-                .allowsHitTesting(false)
-        }
-    }
-}
-
-private struct AccountButton: View {
-    @EnvironmentObject private var page: YouTubePage
-    @EnvironmentObject private var router: Router
-
-    var body: some View {
-        Button { router.sheet = .account } label: {
-            if let avatar = page.accounts.first(where: \.isSelected)?.avatar {
-                Avatar(url: avatar, size: 28)
-            } else {
-                Image(systemName: page.isSignedIn ? "person.crop.circle.fill" : "person.crop.circle")
-            }
-        }
-        .accessibilityLabel("Account and settings")
     }
 }
 
@@ -120,19 +80,5 @@ private struct OpensPages: ViewModifier {
                 .hidden()
             }
             .onChange(of: route) { if let route = $0 { last = route } }
-    }
-}
-
-private struct RoutePage: View {
-    let route: Route
-
-    var body: some View {
-        switch route {
-        case .channel(let channel): ChannelView(channel: channel)
-        case .playlist(let playlist): PlaylistView(playlist: playlist)
-        case .history: FeedView(source: .history).navigationTitle("History")
-        case .channels: ChannelsView()
-        case .search(let query): FeedView(source: .search(query)).navigationTitle(query)
-        }
     }
 }

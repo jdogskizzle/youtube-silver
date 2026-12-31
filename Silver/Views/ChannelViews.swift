@@ -34,11 +34,12 @@ struct ChannelView: View {
                     Text("Videos").tag(false)
                 }
                 .pickerStyle(.segmented)
+                .labelsHidden()
                 if !showsHome && !sorts.isEmpty { sortButtons }
             }
             .padding(12)
         }
-        .navigationTitle(name)
+        .pageTitle(name)
     }
 
     private var name: String { header?.name ?? channel.name }
@@ -104,7 +105,7 @@ struct SubscriptionsView: View {
                 }
             }
         }
-        .navigationTitle("Subscriptions")
+        .pageTitle("Subscriptions")
         .onChange(of: page.session) { _ in
             channels = []
             selected = nil
@@ -168,15 +169,15 @@ struct ChannelsView: View {
             ForEach(shown) { channel in
                 ChannelRow(summary: channel).listRowInsets(EdgeInsets()).listRowSeparator(.hidden)
             }
-            Color.clear.frame(height: MiniPlayer.height).listRowSeparator(.hidden)
+            Color.clear.frame(height: Platform.miniPlayerHeight).listRowSeparator(.hidden)
         }
         .listStyle(.plain)
         .overlay {
             if channels == nil { ProgressView() }
             else if shown.isEmpty { Text("No channels").foregroundColor(.secondary) }
         }
-        .searchable(text: $text, prompt: "Find a channel")
-        .navigationTitle("Channels")
+        .filterField($text, prompt: "Find a channel")
+        .pageTitle("Channels")
         .task { if channels == nil { channels = (try? await page.subscribedChannels()) ?? [] } }
     }
 

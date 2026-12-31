@@ -20,7 +20,7 @@ struct LibraryView: View {
                     ForEach([Playlist.watchLater, .liked] + playlists) { PlaylistRow(playlist: $0) }
                     if isLoading { ProgressView().frame(maxWidth: .infinity).padding() }
                     if let error = error { Text(error).foregroundColor(.secondary).padding(12) }
-                    if player.video != nil { Color.clear.frame(height: MiniPlayer.height) }
+                    if player.video != nil { Color.clear.frame(height: Platform.miniPlayerHeight) }
                 }
                 .listRowInsets(EdgeInsets())
                 .listRowSeparator(.hidden)
@@ -28,7 +28,7 @@ struct LibraryView: View {
         }
         .listStyle(.plain)
         .overlay { if !page.isSignedIn { SignInPrompt() } }
-        .navigationTitle("Library")
+        .pageTitle("Library")
         .refreshable { await load() }
         .task(id: "\(page.isSignedIn)-\(page.session)") {
             history = []
@@ -125,7 +125,7 @@ struct PlaylistView: View {
 
     var body: some View {
         FeedView(source: .playlist(playlist.id), onLoad: { title = $0.title }) { EmptyView() }
-            .navigationTitle(playlist.title.isEmpty ? title ?? "Playlist" : playlist.title)
+            .pageTitle(playlist.title.isEmpty ? title ?? "Playlist" : playlist.title)
     }
 }
 
@@ -140,7 +140,7 @@ struct SaveView: View {
     @State private var isCreating = false
 
     var body: some View {
-        NavigationView {
+        SheetStack {
             List {
                 if let error = error { Text(error).foregroundColor(.red) }
                 Section {
@@ -163,10 +163,9 @@ struct SaveView: View {
                 }
             }
             .navigationTitle("Save to playlist")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { Button("Done") { dismiss() } }
+            .inlineTitle()
+            .toolbar { ToolbarItem(placement: .done) { Button("Done") { dismiss() } } }
         }
-        .navigationViewStyle(.stack)
         .task { await load() }
     }
 

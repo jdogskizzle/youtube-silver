@@ -18,6 +18,7 @@ struct PlaybackSettingsView: View {
             } header: { Text("Video") } footer: {
                 Text("Videos without this resolution use the closest lower one. The player's own menu changes only the video you are watching.")
             }
+            #if os(iOS)
             Section {
                 Picker("When leaving the app", selection: $settings.values.playback.whenLeaving) {
                     ForEach(PlaybackSettings.Leaving.allCases, id: \.self) { Text($0.title).tag($0) }
@@ -25,6 +26,7 @@ struct PlaybackSettingsView: View {
             } footer: {
                 Text("Applies to a playing video when you close the app or lock the phone. Picture in Picture can also be started from the player.")
             }
+            #endif
             Section {
                 Toggle("Show dislikes", isOn: $settings.values.playback.showsDislikes)
             } footer: {
@@ -33,7 +35,7 @@ struct PlaybackSettingsView: View {
             Section {
                 Toggle("Captions on", isOn: $settings.values.captions.isOn)
                 Picker("Language", selection: $settings.values.captions.language) {
-                    Text("Same as iPhone").tag("")
+                    Text("Same as \(Platform.deviceName)").tag("")
                     ForEach(Self.languages, id: \.code) { Text($0.name).tag($0.code) }
                 }
                 Toggle("Use automatic captions", isOn: $settings.values.captions.allowsAutomatic)
@@ -54,7 +56,7 @@ struct PlaybackSettingsView: View {
             }
         }
         .navigationTitle("Playback and captions")
-        .navigationBarTitleDisplayMode(.inline)
+        .inlineTitle()
     }
 }
 
@@ -117,7 +119,7 @@ struct SponsorBlockSettingsView: View {
             }
         }
         .navigationTitle("SponsorBlock")
-        .navigationBarTitleDisplayMode(.inline)
+        .inlineTitle()
     }
 
     private func row(_ category: SegmentCategory) -> some View {
@@ -155,7 +157,7 @@ private struct CategorySettingsView: View {
             }
         }
         .navigationTitle(category.title)
-        .navigationBarTitleDisplayMode(.inline)
+        .inlineTitle()
     }
 }
 
@@ -241,7 +243,7 @@ struct DeArrowSettingsView: View {
             }
         }
         .navigationTitle("DeArrow")
-        .navigationBarTitleDisplayMode(.inline)
+        .inlineTitle()
     }
 }
 
@@ -274,7 +276,7 @@ private struct ServerField: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title).font(.caption).foregroundColor(.secondary)
             TextField(standard, text: $draft)
-                .keyboardType(.URL).textInputAutocapitalization(.never).disableAutocorrection(true)
+                .webAddressField()
                 .onSubmit(save)
         }
         .onAppear { draft = address }

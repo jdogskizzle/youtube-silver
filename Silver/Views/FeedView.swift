@@ -60,6 +60,60 @@ struct FeedView<Header: View>: View {
     @EnvironmentObject private var router: Router
 
     var body: some View {
+        content
+            .overlay { if !hasHeader { placeholder } }
+            .refreshable { await reload() }
+            .task(id: "\(source)-\(page.session)-\(router.reloads)") {
+                let key = "\(source)-\(page.session)-\(router.reloads)"
+                await model.load(source, from: page, key: key, onLoad: onLoad)
+            }
+    }
+
+    private func reload() async { await model.load(source, from: page, onLoad: onLoad) }
+
+    #if os(macOS)
+    /// Fits as many columns as the window has room for.
+    private var content: some View {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 0) {
+                if hasHeader {
+                    header()
+                    placeholder.frame(maxWidth: .infinity).padding(.vertical, 40)
+                }
+                ForEach(groups) { group in
+                    if let heading = group.heading { row(heading) }
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 250, maximum: 420), alignment: .top)]) {
+                        ForEach(group.items, content: row)
+                    }
+                    .padding(.horizontal, 8)
+                }
+                more
+                if player.video != nil { Color.clear.frame(height: Platform.miniPlayerHeight) }
+            }
+            .padding(.top, hasHeader ? 0 : 12)
+        }
+    }
+
+    private struct ItemGroup: Identifiable {
+        let id: String
+        let heading: FeedItem?
+        var items: [FeedItem] = []
+    }
+
+    private var groups: [ItemGroup] {
+        var groups: [ItemGroup] = []
+        for item in model.items {
+            if case .heading = item.kind {
+                groups.append(ItemGroup(id: item.id, heading: item))
+            } else {
+                if groups.isEmpty { groups.append(ItemGroup(id: "first", heading: nil)) }
+                groups[groups.count - 1].items.append(item)
+            }
+        }
+        return groups
+    }
+    #else
+    private var content: some View {
         List {
             Group {
                 if hasHeader {
@@ -67,22 +121,23 @@ struct FeedView<Header: View>: View {
                     placeholder.frame(maxWidth: .infinity).padding(.vertical, 40)
                 }
                 ForEach(model.items, content: row)
-                if model.continuation != nil, !model.items.isEmpty {
-                    ProgressView()
-                        .frame(maxWidth: .infinity)
-                        .id(model.items.count)
-                        .task { await model.loadMore(source, from: page) }
-                }
-                if player.video != nil { Color.clear.frame(height: MiniPlayer.height) }
+                more
+                if player.video != nil { Color.clear.frame(height: Platform.miniPlayerHeight) }
             }
             .listRowInsets(EdgeInsets())
             .listRowSeparator(.hidden)
         }
         .listStyle(.plain)
-        .overlay { if !hasHeader { placeholder } }
-        .refreshable { await model.load(source, from: page, onLoad: onLoad) }
-        .task(id: "\(source)-\(page.session)") {
-            await model.load(source, from: page, key: "\(source)-\(page.session)", onLoad: onLoad)
+    }
+    #endif
+
+    @ViewBuilder
+    private var more: some View {
+        if model.continuation != nil, !model.items.isEmpty {
+            ProgressView()
+                .frame(maxWidth: .infinity)
+                .id(model.items.count)
+                .task { await model.loadMore(source, from: page) }
         }
     }
 
@@ -115,7 +170,7 @@ struct FeedView<Header: View>: View {
             } else if let error = model.error {
                 VStack(spacing: 12) {
                     Text(error).foregroundColor(.secondary).multilineTextAlignment(.center)
-                    Button("Try again") { Task { await model.load(source, from: page, onLoad: onLoad) } }
+                    Button("Try again") { Task { await reload() } }
                         .buttonStyle(.borderless)
                 }
                 .padding()
@@ -140,24 +195,5 @@ struct SignInPrompt: View {
             Text("Sign in to see this").foregroundColor(.secondary)
             Button("Sign in") { router.sheet = .signIn }.buttonStyle(.borderedProminent)
         }
-    }
-}
-
-struct SearchView: View {
-    @State private var text = ""
-    @State private var query = ""
-
-    var body: some View {
-        Group {
-            if query.isEmpty {
-                Text("Search YouTube").foregroundColor(.secondary)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else {
-                FeedView(source: .search(query))
-            }
-        }
-        .navigationTitle("Search")
-        .searchable(text: $text, placement: .navigationBarDrawer(displayMode: .always))
-        .onSubmit(of: .search) { query = text }
     }
 }

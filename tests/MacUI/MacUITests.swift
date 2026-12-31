@@ -1,0 +1,86 @@
+import XCTest
+
+/// Runs the Mac app against the real YouTube, signed out.
+final class MacUITests: XCTestCase {
+    private let app = XCUIApplication()
+
+    override func setUp() {
+        continueAfterFailure = false
+        app.launch()
+    }
+
+    func testWatching() {
+        let search = app.textFields["search"]
+        XCTAssertTrue(search.waitForExistence(timeout: 30))
+        capture("home")
+        search.click()
+        search.typeText("linus tech tips\r")
+        let videos = app.buttons.matching(identifier: "video")
+        XCTAssertTrue(videos.firstMatch.waitForExistence(timeout: 40))
+        sleep(4)
+        capture("search results")
+
+        search.click()
+        search.typeKey("a", modifierFlags: .command)
+        search.typeText("https://youtu.be/dQw4w9WgXcQ?t=20\r")
+        XCTAssertTrue(app.staticTexts["watch-title"].waitForExistence(timeout: 20))
+        let comment = app.staticTexts.matching(identifier: "comment").firstMatch
+        XCTAssertTrue(comment.waitForExistence(timeout: 40), "Comments should show beside the video")
+        let error = app.staticTexts["player-error"]
+        let times = app.staticTexts["times"]
+        let settled = expectation(for: NSPredicate { _, _ in error.exists || times.exists }, evaluatedWith: nil)
+        wait(for: [settled], timeout: 45)
+        sleep(8)
+        capture("watch")
+        print("PLAYBACK RESULT:", error.exists ? "refused: \(text(error))" : "playing at \(text(times))")
+        if !error.exists { checkKeys(times) }
+
+        app.typeKey("f", modifierFlags: [])
+        sleep(5)
+        capture("full screen")
+        app.typeKey(.escape, modifierFlags: [])
+        sleep(3)
+        app.typeKey("[", modifierFlags: .command)
+        sleep(2)
+        capture("mini player")
+
+        // Command-click opens another in the background; Command-W closes.
+        XCUIElement.perform(withKeyModifiers: .command) { videos.element(boundBy: 0).click() }
+        let open = app.descendants(matching: .any).matching(identifier: "open-video")
+        let two = expectation(for: NSPredicate { _, _ in open.count >= 2 }, evaluatedWith: nil)
+        wait(for: [two], timeout: 10)
+        capture("two videos")
+        app.typeKey("w", modifierFlags: .command)
+        sleep(2)
+        app.typeKey("t", modifierFlags: [.command, .shift])
+        sleep(6)
+        capture("reopened")
+        app.typeKey(",", modifierFlags: .command)
+        sleep(2)
+        capture("settings")
+    }
+
+    private func checkKeys(_ times: XCUIElement) {
+        app.typeKey(" ", modifierFlags: [])
+        sleep(1)
+        let paused = text(times)
+        sleep(2)
+        XCTAssertEqual(text(times), paused, "Space should pause")
+        app.typeKey("l", modifierFlags: [])
+        sleep(1)
+        print("READING keys: paused at", paused, "then L gives", text(times))
+        capture("paused")
+        app.typeKey(" ", modifierFlags: [])
+    }
+
+    private func text(_ element: XCUIElement) -> String {
+        element.label.isEmpty ? element.value as? String ?? "" : element.label
+    }
+
+    private func capture(_ name: String) {
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+}

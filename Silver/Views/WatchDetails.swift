@@ -3,12 +3,7 @@ import SwiftUI
 /// Everything below the video on the watch screen.
 struct WatchDetails: View {
     @EnvironmentObject private var player: Player
-    @EnvironmentObject private var router: Router
-    @EnvironmentObject private var settings: SettingsStore
-    @EnvironmentObject private var community: CommunityData
-    @State private var showsDescription = false
     @State private var showsComments = false
-    @State private var votes: Votes?
 
     var body: some View {
         Group {
@@ -17,33 +12,45 @@ struct WatchDetails: View {
                     showsComments = false
                 }
             } else {
-                details
+                ScrollView {
+                    WatchInfoView { showsComments = true }
+                    LazyVStack(spacing: 0) {
+                        ForEach(player.info?.related ?? []) { VideoRow(video: $0) }
+                    }
+                }
             }
         }
         .task { await player.loadInfo() }
+    }
+}
+
+/// The title, channel, votes and description of the video being watched.
+struct WatchInfoView: View {
+    /// Nil where the comments are already in view.
+    let onShowComments: (() -> Void)?
+    @EnvironmentObject private var player: Player
+    @EnvironmentObject private var router: Router
+    @EnvironmentObject private var settings: SettingsStore
+    @EnvironmentObject private var community: CommunityData
+    @State private var showsDescription = false
+    @State private var votes: Votes?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            if let video = player.video {
+                heading(video)
+                if let channel = player.channel { channelRow(channel) }
+                actions(video)
+            }
+            if player.info?.commentsToken != nil, let action = onShowComments { commentsButton(action) }
+            if !player.plan.segments.isEmpty { SegmentList(segments: player.plan.segments) }
+            if let description = player.info?.description { descriptionBox(description) }
+        }
+        .padding(12)
         .task(id: settings.values.playback.showsDislikes) {
             votes = nil
             guard settings.values.playback.showsDislikes, let id = player.video?.id else { return }
             votes = await community.votes(for: id)
-        }
-    }
-
-    private var details: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
-                if let video = player.video {
-                    heading(video)
-                    if let channel = player.channel { channelRow(channel) }
-                    actions(video)
-                }
-                if player.info?.commentsToken != nil { commentsButton }
-                if !player.plan.segments.isEmpty { SegmentList(segments: player.plan.segments) }
-                if let description = player.info?.description { descriptionBox(description) }
-            }
-            .padding(12)
-            LazyVStack(spacing: 0) {
-                ForEach(player.info?.related ?? []) { VideoRow(video: $0) }
-            }
         }
     }
 
@@ -142,8 +149,8 @@ struct WatchDetails: View {
         .accessibilityAddTraits(status == kind ? .isSelected : [])
     }
 
-    private var commentsButton: some View {
-        Button { showsComments = true } label: {
+    private func commentsButton(_ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
             HStack {
                 Text("Comments").fontWeight(.medium)
                 Text(player.info?.commentCount ?? "").foregroundColor(.secondary)
@@ -164,6 +171,7 @@ struct WatchDetails: View {
                 .lineLimit(showsDescription ? nil : 3)
                 .frame(maxWidth: .infinity, alignment: .leading)
             Button(showsDescription ? "Show less" : "Show more") { showsDescription.toggle() }
+                .buttonStyle(.plain)
                 .foregroundColor(.secondary)
         }
         .font(.footnote)

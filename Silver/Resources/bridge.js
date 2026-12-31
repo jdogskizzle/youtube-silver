@@ -42,6 +42,12 @@
     document.addEventListener(event, send, true);
   }
 
+  // YouTube restores its own volume with each video. The app's comes first.
+  let volume = null;
+  document.addEventListener('volumechange', (event) => {
+    if (volume !== null && Math.abs(event.target.volume - volume) > 0.01) event.target.volume = volume;
+  }, true);
+
   window.__silverControl = (action, value) => {
     const video = current();
     if (!video) return;
@@ -49,6 +55,7 @@
     else if (action === 'pause') video.pause();
     else if (action === 'seek') video.currentTime = value;
     else if (action === 'rate') video.playbackRate = value;
+    else if (action === 'volume') video.volume = volume = value;
     else if (action === 'mute') video.muted = value > 0;
     else if (action === 'float') {
       video.disablePictureInPicture = false;

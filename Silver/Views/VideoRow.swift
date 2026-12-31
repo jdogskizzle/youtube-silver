@@ -10,18 +10,18 @@ struct VideoRow: View {
         WithFace(video: video) { details in
             let title = details.face?.title ?? video.title
             VStack(alignment: .leading, spacing: 10) {
-                Button { player.play(video) } label: {
+                Button(action: open) label: {
                     VideoThumbnail(video: video, progress: video.progress)
                 }
                 .accessibilityLabel(title)
                 .accessibilityIdentifier("video")
-                .contextMenu { actions(details) }
+                .contextMenu { VideoActions(video: video, canSwap: details.canSwap) }
                 HStack(alignment: .top, spacing: 12) {
                     if video.avatar != nil {
                         Button { openChannel() } label: { Avatar(url: video.avatar, size: 36) }
                             .accessibilityLabel(video.channelName ?? "Channel")
                     }
-                    Button { player.play(video) } label: {
+                    Button(action: open) label: {
                         VStack(alignment: .leading, spacing: 3) {
                             Text(title)
                                 .font(.subheadline.weight(.medium))
@@ -39,7 +39,7 @@ struct VideoRow: View {
                         SwapButton(video: video).labelStyle(.iconOnly)
                             .foregroundColor(.secondary).frame(width: 28, height: 36)
                     }
-                    Menu { actions(details) } label: {
+                    Menu { VideoActions(video: video, canSwap: details.canSwap) } label: {
                         Image(systemName: "ellipsis").rotationEffect(.degrees(90))
                             .foregroundColor(.secondary)
                             .frame(width: 32, height: 36)
@@ -53,8 +53,23 @@ struct VideoRow: View {
         .padding(.bottom, 18)
     }
 
-    @ViewBuilder
-    private func actions(_ details: FaceDetails) -> some View {
+    private func open() {
+        if Platform.wantsBackground { player.openInBackground(video) } else { player.play(video) }
+    }
+
+    private func openChannel() {
+        if let channel = video.channel { router.open(.channel(channel)) }
+    }
+}
+
+/// What the menu of any listed video offers.
+struct VideoActions: View {
+    let video: Video
+    let canSwap: Bool
+    @EnvironmentObject private var player: Player
+    @EnvironmentObject private var router: Router
+
+    var body: some View {
         Button { player.openInBackground(video) } label: {
             Label("Open in background tab", systemImage: "plus.square.on.square")
         }
@@ -69,14 +84,12 @@ struct VideoRow: View {
         Button { router.withAccount { router.sheet = .save(video) } } label: {
             Label("Save to playlist", systemImage: "text.badge.plus")
         }
-        if video.channel != nil {
-            Button { openChannel() } label: { Label("Go to channel", systemImage: "person.circle") }
+        if let channel = video.channel {
+            Button { router.open(.channel(channel)) } label: {
+                Label("Go to channel", systemImage: "person.circle")
+            }
         }
-        if details.canSwap { SwapButton(video: video) }
-    }
-
-    private func openChannel() {
-        if let channel = video.channel { router.open(.channel(channel)) }
+        if canSwap { SwapButton(video: video) }
     }
 }
 

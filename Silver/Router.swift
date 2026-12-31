@@ -1,4 +1,4 @@
-import UIKit
+import Foundation
 
 enum Route: Hashable {
     case channel(Channel)
@@ -34,6 +34,10 @@ final class Router: ObservableObject {
     }
 
     @Published var sheet: Sheet?
+    /// Counts requests to load the open pages again.
+    @Published private(set) var reloads = 0
+    /// What the Mac's search page shows.
+    @Published private(set) var query = ""
     @Published private(set) var tab = Tab.home
     @Published private(set) var paths: [Tab: [Route]] = [:]
 
@@ -51,11 +55,39 @@ final class Router: ObservableObject {
         tab = new
     }
 
+    func reload() { reloads += 1 }
+
+    /// Searches, or opens what was typed if it is a link to something on YouTube.
+    func search(_ text: String) {
+        let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return }
+        if openLink(text) { return }
+        query = text
+        paths[.search] = []
+        tab = .search
+        player.isExpanded = false
+    }
+
+    /// Follows an address from outside the app, but only within YouTube.
+    @discardableResult
+    func openLink(_ text: String) -> Bool {
+        let address = text.contains("://") ? text : "https://" + text
+        guard !text.contains(" "), text.contains("."), let url = URL(string: address) else { return false }
+        let target = LinkTarget(url)
+        if case .web = target { return false }
+        follow(target)
+        return true
+    }
+
     /// Opens a page in the current tab, moving the player out of the way.
     func open(_ route: Route) {
         player.isExpanded = false
         sheet = nil
         if paths[tab]?.last != route { paths[tab, default: []].append(route) }
+    }
+
+    func goBack() {
+        if let path = paths[tab] { paths[tab] = path.dropLast() }
     }
 
     func close(_ tab: Tab, to depth: Int) {
@@ -82,7 +114,7 @@ final class Router: ObservableObject {
             guard ["http", "https"].contains(url.scheme?.lowercased() ?? "") else { return }
             // YouTube's other pages open here, as iOS would launch its app.
             if url.host?.hasSuffix("youtube.com") == true { sheet = .web(url) }
-            else { UIApplication.shared.open(url) }
+            else { Platform.open(url) }
         }
     }
 }

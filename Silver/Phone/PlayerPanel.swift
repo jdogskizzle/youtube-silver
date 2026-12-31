@@ -2,7 +2,7 @@ import SwiftUI
 import WebKit
 
 enum MiniPlayer {
-    static let height: CGFloat = 64
+    static let height = Platform.miniPlayerHeight
     static let tabBarHeight: CGFloat = 49
 }
 
@@ -112,7 +112,7 @@ private struct ScaledPage: View {
             let width = YouTubePage.width
             let height = isFullScreen
                 ? width * geometry.size.height / max(geometry.size.width, 1) : width * 9 / 16
-            PageView(webView: webView)
+            WebViewHost { webView }
                 .frame(width: width, height: height)
                 .scaleEffect(geometry.size.width / width, anchor: .topLeading)
                 .frame(width: geometry.size.width, height: geometry.size.height, alignment: .topLeading)
@@ -120,11 +120,4 @@ private struct ScaledPage: View {
         .clipped()
         .allowsHitTesting(false) // Clipping hides the overflow but still catches taps.
     }
-}
-
-private struct PageView: UIViewRepresentable {
-    let webView: WKWebView
-
-    func makeUIView(context: Context) -> WKWebView { webView }
-    func updateUIView(_ uiView: WKWebView, context: Context) {}
 }

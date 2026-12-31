@@ -7,9 +7,13 @@ on:
         description: Also run the app in a simulator against YouTube
         type: boolean
         default: false
+      mac_tests:
+        description: Also run the Mac app against YouTube
+        type: boolean
+        default: false
   push:
     branches: [main]
-    paths: ["Silver/**", "tests/**", "project.yml", "Package.swift", ".github/workflows/build.yml", ".github/ExportOptions.plist", ".github/check-app-store.rb"]
+    paths: ["Silver/**", "SilverMac/**", "tests/**", "project.yml", "Package.swift", ".github/workflows/build.yml", ".github/ExportOptions.plist", ".github/check-app-store.rb"]
 
 permissions:
   contents: read
@@ -118,3 +122,22 @@ jobs:
         with:
           name: ui-test-results-${{ matrix.test }}
           path: UI.xcresult
+
+  mac-ui:
+    if: inputs.mac_tests
+    needs: test
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - run: which xcodegen || brew install xcodegen
+      - run: xcodegen generate
+      - name: Run on this Mac
+        run: |
+          xcodebuild test -project Silver.xcodeproj -scheme SilverMac -destination 'platform=macOS' \
+            -derivedDataPath build -resultBundlePath MacUI.xcresult
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-test-results-mac
+          path: MacUI.xcresult

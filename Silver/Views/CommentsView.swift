@@ -43,7 +43,8 @@ struct CommentsView: View {
     let videoID: String
     let token: String
     let count: String?
-    let onClose: () -> Void
+    /// Nil where the comments always show.
+    let onClose: (() -> Void)?
     @EnvironmentObject private var page: YouTubePage
     @StateObject private var model = CommentsModel()
     @State private var showsNewest = false
@@ -68,8 +69,10 @@ struct CommentsView: View {
                     }
                     .accessibilityLabel("Sort comments")
                 }
-                Button(action: onClose) { Image(systemName: "xmark").frame(width: 40, height: 44) }
-                    .accessibilityLabel("Close comments")
+                if let onClose = onClose {
+                    Button(action: onClose) { Image(systemName: "xmark").frame(width: 40, height: 44) }
+                        .accessibilityLabel("Close comments")
+                }
             }
             .foregroundColor(.primary)
             .padding(.leading, 12)

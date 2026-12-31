@@ -1,6 +1,8 @@
-import AudioToolbox
 import Combine
+import Foundation
+#if os(iOS)
 import UIKit
+#endif
 
 struct PlaybackState {
     var time = 0.0
@@ -49,6 +51,8 @@ final class Player: ObservableObject {
     /// The quality picked for this video, if any. Zero is automatic.
     @Published private var chosenHeight: Int?
     @Published var isExpanded = false
+    /// Recently closed tabs, newest last.
+    @Published private(set) var closed: [VideoTab] = []
 
     let playback = Playback()
     var video: Video? { list.current?.video }
@@ -63,10 +67,13 @@ final class Player: ObservableObject {
     private var noticeTask: Task<Void, Never>?
     private var skipTask: Task<Void, Never>?
     private var settingsWatch: AnyCancellable?
+    #if os(iOS)
     private var appWatch: [AnyCancellable] = []
     /// Whether leaving the app, rather than a tap, started Picture in Picture.
     private var floatedByLeaving = false
     private var backgroundTime = UIBackgroundTaskIdentifier.invalid
+    #endif
+    private var loudness = 1.0
     private var infoCache: [String: WatchInfo] = [:]
     private var segments: [Segment] = []
     /// Segments already skipped or declined, so rewinding lets you watch them.
@@ -75,6 +82,15 @@ final class Player: ObservableObject {
     private var hasConsideredHighlight = false
     private var lastSave = Date.distantPast
     private static let tabsKey = "tabs"
+    private static let volumeKey = "volume"
+
+    /// From 0 to 1. The iPhone leaves this to its buttons.
+    @Published var volume = UserDefaults.standard.object(forKey: volumeKey) as? Double ?? 1 {
+        didSet {
+            UserDefaults.standard.set(volume, forKey: Self.volumeKey)
+            page.control("volume", volume)
+        }
+    }
 
     init(page: YouTubePage, settings: SettingsStore, community: CommunityData) {
         self.page = page
@@ -95,7 +111,9 @@ final class Player: ObservableObject {
             .receive(on: DispatchQueue.main)
             .scan((settings.values, settings.values)) { ($0.1, $1) }
             .sink { [weak self] old, new in self?.settingsChanged(from: old, to: new) }
+        #if os(iOS)
         watchApp()
+        #endif
     }
 
     // MARK: Tabs
@@ -137,14 +155,49 @@ final class Player: ObservableObject {
         start()
     }
 
+    /// Switches to the tab that many places along, going round at the ends.
+    func selectTab(offset: Int) {
+        let tabs = list.tabs
+        guard let index = tabs.firstIndex(where: { $0.id == list.currentID }) else { return }
+        select(tabs[(index + offset + tabs.count) % tabs.count].id)
+    }
+
+    func moveTabs(from source: IndexSet, to destination: Int) {
+        list.move(from: source, to: destination)
+        saveTabs()
+    }
+
+    func closeOthers(_ id: UUID) {
+        let wasCurrent = id == list.currentID
+        saveProgress()
+        remember(list.tabs.filter { $0.id != id })
+        list.tabs.map(\.id).filter { $0 != id }.forEach { list.close($0) }
+        if !wasCurrent { stopAndPark() }
+        saveTabs()
+    }
+
     func close(_ id: UUID) {
         let wasCurrent = id == list.currentID
+        if wasCurrent { saveProgress() }
+        remember(list.tabs.filter { $0.id == id })
         list.close(id)
         if wasCurrent { stopAndPark() }
         saveTabs()
     }
 
+    private func remember(_ tabs: [VideoTab]) { closed = (closed + tabs).suffix(20) }
+
+    func reopenClosed() {
+        guard let tab = closed.popLast() else { return }
+        saveProgress()
+        isExpanded = true
+        list.restore(tab)
+        start()
+    }
+
     func closeAll() {
+        saveProgress()
+        remember(list.tabs)
         list.closeAll()
         stopAndPark()
         saveTabs()
@@ -180,6 +233,7 @@ final class Player: ObservableObject {
                 try await page.play(tab.video.id, at: tab.resumeTime)
                 if Task.isCancelled { return }
                 isStarting = false
+                if volume < 1 { page.control("volume", volume) }
                 considerHighlight()
                 await loadCaptions()
                 await loadQualities()
@@ -274,6 +328,16 @@ final class Player: ObservableObject {
         page.control("seek", target)
     }
 
+    func toggleCaptions() {
+        setCaptions(captionID == nil ? captionTracks.first?.id : nil)
+    }
+
+    /// Turning the sound back on returns to the volume it had.
+    func toggleMute() {
+        if volume > 0 { loudness = volume }
+        volume = volume > 0 ? 0 : loudness
+    }
+
     func setRate(_ rate: Double) {
         playback.state.rate = rate
         page.control("rate", rate)
@@ -281,6 +345,7 @@ final class Player: ObservableObject {
 
     // MARK: Leaving the app
 
+    #if os(iOS)
     private func watchApp() {
         func on(_ name: Notification.Name, _ action: @escaping (Player) -> Void) {
             NotificationCenter.default.publisher(for: name)
@@ -334,6 +399,7 @@ final class Player: ObservableObject {
         UIApplication.shared.endBackgroundTask(backgroundTime)
         backgroundTime = .invalid
     }
+    #endif
 
     func toggleFloating() { page.control("float", playback.state.isFloating ? 0 : 1) }
 
@@ -440,7 +506,7 @@ final class Player: ObservableObject {
         }.map(\.id))
         seek(to: end)
         let options = settings.values.sponsorBlock
-        if options.playsSound { AudioServicesPlaySystemSound(1057) }
+        if options.playsSound { Platform.playSkipSound() }
         if options.countsSkips { community.countSkip(of: segment, server: options.server) }
         page.record(.segmentSkipped, detail: segment.title)
         show(.skipped, segment)
