@@ -151,6 +151,8 @@ final class SilverUITests: XCTestCase {
         capture("replies")
         app.buttons["Close comments"].tap()
         app.buttons["watch-channel"].tap()
+        sleep(4)
+        capture("channel from video")
         XCTAssertTrue(app.buttons["Most viewed"].waitForExistence(timeout: 20))
 
         // Liking needs an account.
