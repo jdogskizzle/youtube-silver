@@ -9,14 +9,15 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["Silver/**", "tests/**", "project.yml", "Package.swift", ".github/workflows/build.yml"]
+    paths: ["Silver/**", "tests/**", "project.yml", "Package.swift", ".github/workflows/build.yml", ".github/ExportOptions.plist"]
 
 permissions:
   contents: read
 
 concurrency:
   group: build-${{ github.ref }}
-  cancel-in-progress: true
+  # An upload to TestFlight should not be cut off.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   test:
@@ -28,32 +29,58 @@ jobs:
 
   ipa:
     needs: test
-    runs-on: macos-15
-    timeout-minutes: 30
+    runs-on: macos-26
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
       - run: which xcodegen || brew install xcodegen
       - run: xcodegen generate
       - name: Build without signing
         run: |
-          xcodebuild build -project Silver.xcodeproj -scheme Silver \
+          xcodebuild archive -project Silver.xcodeproj -scheme Silver \
             -configuration Release -destination 'generic/platform=iOS' \
-            -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+            -archivePath Silver.xcarchive -derivedDataPath build \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }}.${{ github.run_attempt }} \
+            CODE_SIGNING_ALLOWED=NO
       - name: Package IPA
         run: |
           mkdir Payload
-          cp -R build/Build/Products/Release-iphoneos/Silver.app Payload/
+          cp -R Silver.xcarchive/Products/Applications/Silver.app Payload/
           zip -qry Silver.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
           name: Silver-unsigned-ipa
           path: Silver.ipa
           if-no-files-found: error
+      - name: Sign and send to TestFlight
+        if: github.ref == 'refs/heads/main'
+        env:
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          KEY: ${{ secrets.APP_STORE_CONNECT_KEY }}
+        run: |
+          for name in TEAM_ID KEY_ID ISSUER_ID KEY; do
+            if [ -z "${!name}" ]; then
+              echo "::warning::Not sent to TestFlight: the secret for $name is missing. See the README."
+              exit 0
+            fi
+          done
+          key="$RUNNER_TEMP/AuthKey.p8"
+          trap 'rm -f "$key"' EXIT
+          (umask 077; printf '%s\n' "$KEY" > "$key")
+          options="$RUNNER_TEMP/ExportOptions.plist"
+          cp .github/ExportOptions.plist "$options"
+          plutil -insert teamID -string "$TEAM_ID" "$options"
+          xcodebuild -exportArchive -archivePath Silver.xcarchive \
+            -exportOptionsPlist "$options" -exportPath export -allowProvisioningUpdates \
+            -authenticationKeyPath "$key" -authenticationKeyID "$KEY_ID" \
+            -authenticationKeyIssuerID "$ISSUER_ID"
 
   ui:
     if: inputs.ui_tests
     needs: test
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -66,7 +93,7 @@ jobs:
       - name: Run in simulator
         run: |
           xcodebuild test -project Silver.xcodeproj -scheme Silver \
-            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            -destination 'platform=iOS Simulator,name=iPhone 17' \
             -only-testing:SilverUITests/SilverUITests/${{ matrix.test }} \
             -derivedDataPath build -resultBundlePath UI.xcresult CODE_SIGNING_ALLOWED=NO
       - uses: actions/upload-artifact@v4

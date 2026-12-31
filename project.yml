@@ -21,6 +21,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.jdogskizzle.silver
         TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     info:
       path: Silver/Info.plist
       properties:
@@ -28,6 +29,10 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
+        # Only uses the system's own encryption, which Apple exempts.
+        ITSAppUsesNonExemptEncryption: false
+        # Keeps the look the screens were designed for on iOS 26.
+        UIDesignRequiresCompatibility: true
         UIBackgroundModes: [audio]
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait

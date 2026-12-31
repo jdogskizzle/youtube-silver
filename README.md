@@ -25,9 +25,19 @@ picture quality from the player's size.
 
 ## Install
 
-1. Open the latest **Build** run under Actions and download `Silver-unsigned-ipa`.
-2. Unzip it to get `Silver.ipa`.
-3. Sign and install it with AltStore, SideStore or Sideloadly.
+Every change to the app on `main` is signed and sent to TestFlight, for the
+developer's own team only. This needs an app in App Store Connect with the bundle
+ID `com.jdogskizzle.silver`, and these repository secrets for Actions:
+
+| Secret | Value |
+|---|---|
+| `APPLE_TEAM_ID` | Team ID, from the developer account's membership details |
+| `APP_STORE_CONNECT_KEY_ID` | Key ID of a team API key with the Admin role |
+| `APP_STORE_CONNECT_ISSUER_ID` | Issuer ID, shown above the list of keys |
+| `APP_STORE_CONNECT_KEY` | Everything in the key's `.p8` file |
+
+TestFlight builds last 90 days. Run the Build workflow by hand for a fresh one.
+Each run also keeps an unsigned IPA, `Silver-unsigned-ipa`, for sideloading.
 
 ## Check it works
 
