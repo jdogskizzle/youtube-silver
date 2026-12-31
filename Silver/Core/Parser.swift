@@ -135,15 +135,17 @@ enum Parser {
             isSubscribed: isSubscribed(header, in: response))
     }
 
-    /// The Videos tab's sort menu. Told apart from its other menus by having
-    /// tokens, and from its languages by position: newest, popular, oldest.
+    /// What orders the Videos tab: newest, popular and oldest, by position
+    /// because their names depend on the language.
     private static func sorts(_ response: JSON) -> [String] {
         let grid = response["contents"].first("richGridRenderer")["header"]
         func tokens(_ key: String) -> [String] {
             grid.all([key]).compactMap { $0.value.first("continuationCommand")["token"].string }
         }
-        let menu = tokens("listItemViewModel"), chips = tokens("chipCloudChipRenderer")
-        return menu.count == 3 ? menu : chips.count == 3 ? chips : []
+        // Channels with other filters have a menu. The rest have three buttons.
+        let menu = tokens("listItemViewModel")
+        let found = menu.isEmpty ? tokens("chipViewModel") + tokens("chipCloudChipRenderer") : menu
+        return found.count == 3 ? found : []
     }
 
     private static func isSubscribed(_ scope: JSON, in response: JSON) -> Bool? {

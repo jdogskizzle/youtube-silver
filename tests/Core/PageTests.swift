@@ -21,6 +21,18 @@ final class PageTests: XCTestCase {
         XCTAssertFalse(page.sorts.contains(try XCTUnwrap(page.continuation)))
     }
 
+    /// Channels without other filters list the orders as plain buttons.
+    func testSortButtons() throws {
+        let chips = ["new", "popular", "old"].map { token in
+            ["chipViewModel": ["text": token, "tapCommand": ["innertubeCommand": [
+                "continuationCommand": ["token": token]]]]]
+        }
+        let response = ["contents": ["richGridRenderer": [
+            "header": ["chipBarViewModel": ["chips": chips]], "contents": []]]]
+        let page = Parser.feed(try JSON(data: JSONSerialization.data(withJSONObject: response)))
+        XCTAssertEqual(page.sorts, ["new", "popular", "old"])
+    }
+
     func testChannelHome() throws {
         let page = Parser.channelHome(try fixture("channel-home"))
         XCTAssertNil(page.continuation)
