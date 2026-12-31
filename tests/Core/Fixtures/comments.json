@@ -1,0 +1,360 @@
+{
+"onResponseReceivedEndpoints": [
+{
+"reloadContinuationItemsCommand": {
+"continuationItems": [
+{
+"commentsHeaderRenderer": {
+"createRenderer": {
+"commentSimpleboxRenderer": {
+"authorThumbnail": {
+"thumbnails": [
+{
+"height": 48,
+"url": "https://yt3.ggpht.com/a/default-user=s48-c-k-c0x00ffffff-no-rj",
+"width": 48
+},
+{
+"height": 88,
+"url": "https://yt3.ggpht.com/a/default-user=s88-c-k-c0x00ffffff-no-rj",
+"width": 88
+},
+{
+"height": 176,
+"url": "https://yt3.ggpht.com/a/default-user=s176-c-k-c0x00ffffff-no-rj",
+"width": 176
+}
+]
+},
+"avatarSize": "SIMPLEBOX_AVATAR_SIZE_TYPE_DEFAULT",
+"disabledText": "Comments are turned off.",
+"disabledTextUrl": "https://support.google.com/youtube/answer/9706180",
+"placeholderText": {
+"runs": [
+{
+"text": "Add a comment..."
+}
+]
+}
+}
+}
+}
+}
+],
+"slot": "RELOAD_CONTINUATION_SLOT_HEADER",
+"targetId": "engagement-panel-comments-section"
+}
+},
+{
+"reloadContinuationItemsCommand": {
+"continuationItems": [
+{
+"commentThreadRenderer": {
+"comment": {
+"commentRenderer": {
+"authorEndpoint": {
+"browseEndpoint": {
+"browseId": "UCUztIF1vqHhPGCbO27IRDEg",
+"canonicalBaseUrl": "/@GabrielsEpicLifeofGoals"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@GabrielsEpicLifeofGoals",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+},
+"authorIsChannelOwner": false,
+"authorText": {
+"runs": [
+{
+"text": "@GabrielsEpicLifeofGoals"
+}
+]
+},
+"authorThumbnail": {
+"thumbnails": [
+{
+"height": 48,
+"url": "https://yt3.ggpht.com/ytc/AIdro_keh05OEEoNHBwN1maGSGYTcVTcuPz-9Vl1Q6O9FYemDw=s48-c-k-c0x00ffffff-no-rj",
+"width": 48
+},
+{
+"height": 88,
+"url": "https://yt3.ggpht.com/ytc/AIdro_keh05OEEoNHBwN1maGSGYTcVTcuPz-9Vl1Q6O9FYemDw=s88-c-k-c0x00ffffff-no-rj",
+"width": 88
+},
+{
+"height": 176,
+"url": "https://yt3.ggpht.com/ytc/AIdro_keh05OEEoNHBwN1maGSGYTcVTcuPz-9Vl1Q6O9FYemDw=s176-c-k-c0x00ffffff-no-rj",
+"width": 176
+}
+]
+},
+"commentId": "UgyW4kfw4IeIP2SVP6N4AaABAg",
+"contentText": {
+"runs": [
+{
+"text": "They should turn off ads so that the rickroll happens by surprise..."
+},
+{
+"text": "\n"
+},
+{
+"text": "\n"
+},
+{
+"text": "WOW! I can't believe it! One billion views!! This is a very special moment for me. God bless you all, and hope there's more billions of views in the future!"
+},
+{
+"text": "\n"
+},
+{
+"text": "\n"
+},
+{
+"text": "OK, guys, I have a confesion: I was just copying what some memes from Reddit and YouTube already said, since it was a good idea. This is not an original comment..."
+}
+]
+},
+"expandButton": {
+"buttonRenderer": {
+"size": "SIZE_DEFAULT",
+"style": "STYLE_TEXT",
+"text": {
+"runs": [
+{
+"text": "Read more"
+}
+]
+}
+}
+},
+"hideReplyIcon": false,
+"isLiked": false,
+"publishedTimeText": {
+"runs": [
+{
+"text": "7 years ago (edited)"
+}
+]
+},
+"repliesCount": {
+"runs": [
+{
+"text": "460 replies"
+}
+]
+},
+"replyCount": 460,
+"voteCount": {
+"runs": [
+{
+"text": "73K"
+}
+]
+},
+"voteStatus": "INDIFFERENT"
+}
+},
+"isModeratedElqComment": false,
+"renderingPriority": "RENDERING_PRIORITY_UNKNOWN",
+"replies": {
+"commentRepliesRenderer": {
+"contents": [
+{
+"continuationItemRenderer": {
+"button": {
+"buttonRenderer": {
+"command": {
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/next",
+"sendPost": true
+}
+},
+"continuationCommand": {
+"request": "CONTINUATION_REQUEST_TYPE_WATCH_NEXT",
+"token": "Eg0SC2RRdzR3OVdnWGNRGAYygwEaUBIaVWd5VzRrZnc0SWVJUDJTVlA2TjRBYUFCQWciAggAKhhVQ3VBWEZrZ3N3MUw3eGFDZm5kNUpKT3cyC2RRdzR3OVdnWGNRQAFICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3lXNGtmdzRJZUlQMlNWUDZONEFhQUJBZw%3D%3D"
+}
+},
+"text": {
+"runs": [
+{
+"text": "Show more replies"
+}
+]
+}
+}
+}
+}
+}
+],
+"targetId": "comment-replies-item-UgyW4kfw4IeIP2SVP6N4AaABAg"
+}
+}
+}
+},
+{
+"commentThreadRenderer": {
+"comment": {
+"commentRenderer": {
+"authorEndpoint": {
+"browseEndpoint": {
+"browseId": "UCNRtoaGfHCLksAz2ofEAfgA",
+"canonicalBaseUrl": "/@JetpackGamer456"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@JetpackGamer456",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+},
+"authorIsChannelOwner": false,
+"authorText": {
+"runs": [
+{
+"text": "@JetpackGamer456"
+}
+]
+},
+"authorThumbnail": {
+"thumbnails": [
+{
+"height": 48,
+"url": "https://yt3.ggpht.com/ytc/AIdro_nyhrpC59MDbvwlTlkeHmG6xvzXfJQdI4SBR7r8a5XLhJg=s48-c-k-c0x00ffffff-no-rj",
+"width": 48
+},
+{
+"height": 88,
+"url": "https://yt3.ggpht.com/ytc/AIdro_nyhrpC59MDbvwlTlkeHmG6xvzXfJQdI4SBR7r8a5XLhJg=s88-c-k-c0x00ffffff-no-rj",
+"width": 88
+},
+{
+"height": 176,
+"url": "https://yt3.ggpht.com/ytc/AIdro_nyhrpC59MDbvwlTlkeHmG6xvzXfJQdI4SBR7r8a5XLhJg=s176-c-k-c0x00ffffff-no-rj",
+"width": 176
+}
+]
+},
+"commentId": "UgyyEqaBXOKgoi4cf7l4AaABAg",
+"contentText": {
+"runs": [
+{
+"text": "Ok let’s be honest here"
+},
+{
+"text": "\n"
+},
+{
+"text": "Rick rolling is the one meme that will never die"
+}
+]
+},
+"expandButton": {
+"buttonRenderer": {
+"size": "SIZE_DEFAULT",
+"style": "STYLE_TEXT",
+"text": {
+"runs": [
+{
+"text": "Read more"
+}
+]
+}
+}
+},
+"hideReplyIcon": false,
+"isLiked": false,
+"publishedTimeText": {
+"runs": [
+{
+"text": "7 years ago (edited)"
+}
+]
+},
+"repliesCount": {
+"runs": [
+{
+"text": "878 replies"
+}
+]
+},
+"replyCount": 878,
+"voteCount": {
+"runs": [
+{
+"text": "434K"
+}
+]
+},
+"voteStatus": "INDIFFERENT"
+}
+},
+"isModeratedElqComment": false,
+"renderingPriority": "RENDERING_PRIORITY_UNKNOWN",
+"replies": {
+"commentRepliesRenderer": {
+"contents": [
+{
+"continuationItemRenderer": {
+"button": {
+"buttonRenderer": {
+"command": {
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/next",
+"sendPost": true
+}
+},
+"continuationCommand": {
+"request": "CONTINUATION_REQUEST_TYPE_WATCH_NEXT",
+"token": "Eg0SC2RRdzR3OVdnWGNRGAYygwEaUBIaVWd5eUVxYUJYT0tnb2k0Y2Y3bDRBYUFCQWciAggAKhhVQ3VBWEZrZ3N3MUw3eGFDZm5kNUpKT3cyC2RRdzR3OVdnWGNRQAFICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3l5RXFhQlhPS2dvaTRjZjdsNEFhQUJBZw%3D%3D"
+}
+},
+"text": {
+"runs": [
+{
+"text": "Show more replies"
+}
+]
+}
+}
+}
+}
+}
+],
+"targetId": "comment-replies-item-UgyyEqaBXOKgoi4cf7l4AaABAg"
+}
+}
+}
+},
+{
+"continuationItemRenderer": {
+"continuationEndpoint": {
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/next",
+"sendPost": true
+}
+},
+"continuationCommand": {
+"request": "CONTINUATION_REQUEST_TYPE_WATCH_NEXT",
+"token": "Eg0SC2RRdzR3OVdnWGNRGAYylQMK2AJnZXRfcmFua2VkX3N0cmVhbXMtLUNxY0JDSUFFRlJlMzBUZ2FuQUVLbHdFSTJGOFFnQVFZQnlLTUFmdlFPSDZ6aV8wVjZuVXYzRUN5bENpaXhOci1NQmZNMkVXWU1WTjZFYUl4YThSM3ZaNGwyLVZQdW9JUmhjSW1BZ19qak1qYVprNkpJblVnaS1xNFE1QW96ZmcwNFc0TFE1VjdqdFZ6OFlRSXJFLTV2Z0JUSjVoLU5TMWlNYjNiSEdBNHlxQ3B5dXpWSVFoTXhLNFkzNnQxamFTVlhjQm9uUHRSZWl3b2VmMmM2SVlsTjJrb3FCMVNuRThMRUJRU0J3aUZJQkFFR0FFU0JRakFJQmdBRWdVSXFDQVlBQklIQ0lrZ0VBRVlBQklGQ0lnZ0dBQVNCUWlHSUJnQUVnY0loQ0FRRVJnQkVnVUloeUFZQUJJRkNMc2dHQUJRQUZnQiIRIgtkUXc0dzlXZ1hjUTAAeAEoFDABQiFlbmdhZ2VtZW50LXBhbmVsLWNvbW1lbnRzLXNlY3Rpb24%3D"
+}
+},
+"trigger": "CONTINUATION_TRIGGER_ON_ITEM_SHOWN"
+}
+}
+],
+"slot": "RELOAD_CONTINUATION_SLOT_BODY",
+"targetId": "engagement-panel-comments-section"
+}
+}
+]
+}

@@ -1,0 +1,208 @@
+{
+"onResponseReceivedEndpoints": [
+{
+"appendContinuationItemsAction": {
+"continuationItems": [
+{
+"commentRenderer": {
+"authorEndpoint": {
+"browseEndpoint": {
+"browseId": "UCzsSzhDuOVFG0rLwy4Wh9ew",
+"canonicalBaseUrl": "/@matthewsulter7795"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@matthewsulter7795",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+},
+"authorIsChannelOwner": false,
+"authorText": {
+"runs": [
+{
+"text": "@matthewsulter7795"
+}
+]
+},
+"authorThumbnail": {
+"thumbnails": [
+{
+"height": 48,
+"url": "https://yt3.ggpht.com/ytc/AIdro_miYtqI1jAwdwln2d_ae35VB6FRVG6eznQiFshLbXeF2fM=s48-c-k-c0x00ffffff-no-rj",
+"width": 48
+},
+{
+"height": 88,
+"url": "https://yt3.ggpht.com/ytc/AIdro_miYtqI1jAwdwln2d_ae35VB6FRVG6eznQiFshLbXeF2fM=s88-c-k-c0x00ffffff-no-rj",
+"width": 88
+},
+{
+"height": 176,
+"url": "https://yt3.ggpht.com/ytc/AIdro_miYtqI1jAwdwln2d_ae35VB6FRVG6eznQiFshLbXeF2fM=s176-c-k-c0x00ffffff-no-rj",
+"width": 176
+}
+]
+},
+"commentId": "UgyW4kfw4IeIP2SVP6N4AaABAg.91SVWpqG9Qv91bnYWVyx8p",
+"contentText": {
+"runs": [
+{
+"text": "Gabriel's Epic Life of Goals Or even better. Rick roll ads"
+}
+]
+},
+"expandButton": {
+"buttonRenderer": {
+"size": "SIZE_DEFAULT",
+"style": "STYLE_TEXT",
+"text": {
+"runs": [
+{
+"text": "Read more"
+}
+]
+}
+}
+},
+"hideReplyIcon": false,
+"isLiked": false,
+"publishedTimeText": {
+"runs": [
+{
+"text": "7 years ago (edited)"
+}
+]
+},
+"replyCount": 64,
+"voteCount": {
+"runs": [
+{
+"text": "5.8K"
+}
+]
+},
+"voteStatus": "INDIFFERENT"
+}
+},
+{
+"commentRenderer": {
+"authorEndpoint": {
+"browseEndpoint": {
+"browseId": "UCUztIF1vqHhPGCbO27IRDEg",
+"canonicalBaseUrl": "/@GabrielsEpicLifeofGoals"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@GabrielsEpicLifeofGoals",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+},
+"authorIsChannelOwner": false,
+"authorText": {
+"runs": [
+{
+"text": "@GabrielsEpicLifeofGoals"
+}
+]
+},
+"authorThumbnail": {
+"thumbnails": [
+{
+"height": 48,
+"url": "https://yt3.ggpht.com/ytc/AIdro_keh05OEEoNHBwN1maGSGYTcVTcuPz-9Vl1Q6O9FYemDw=s48-c-k-c0x00ffffff-no-rj",
+"width": 48
+},
+{
+"height": 88,
+"url": "https://yt3.ggpht.com/ytc/AIdro_keh05OEEoNHBwN1maGSGYTcVTcuPz-9Vl1Q6O9FYemDw=s88-c-k-c0x00ffffff-no-rj",
+"width": 88
+},
+{
+"height": 176,
+"url": "https://yt3.ggpht.com/ytc/AIdro_keh05OEEoNHBwN1maGSGYTcVTcuPz-9Vl1Q6O9FYemDw=s176-c-k-c0x00ffffff-no-rj",
+"width": 176
+}
+]
+},
+"commentId": "UgyW4kfw4IeIP2SVP6N4AaABAg.91SVWpqG9Qv91dBv6eMkhd",
+"contentText": {
+"runs": [
+{
+"text": "@matthewsulter7795"
+},
+{
+"text": " NOW THAT'S WHAT I'M TALKING ABOUT"
+}
+]
+},
+"expandButton": {
+"buttonRenderer": {
+"size": "SIZE_DEFAULT",
+"style": "STYLE_TEXT",
+"text": {
+"runs": [
+{
+"text": "Read more"
+}
+]
+}
+}
+},
+"hideReplyIcon": false,
+"isLiked": false,
+"publishedTimeText": {
+"runs": [
+{
+"text": "7 years ago"
+}
+]
+},
+"voteCount": {
+"runs": [
+{
+"text": "3.3K"
+}
+]
+},
+"voteStatus": "INDIFFERENT"
+}
+},
+{
+"continuationItemRenderer": {
+"button": {
+"buttonRenderer": {
+"command": {
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/next",
+"sendPost": true
+}
+},
+"continuationCommand": {
+"request": "CONTINUATION_REQUEST_TYPE_WATCH_NEXT",
+"token": "Eg0SC2RRdzR3OVdnWGNRGAYy2AEKUWdldF9jb21tZW50X3dpdGhfcmVwbGllc19zdHJlYW0tLUNnZ0lnQVFWRjdmUk9CSUZDS0FnR0FFaURRb0xDSV95Z2ZjRkVQRDB0U3hRQUZnQhpQEhpVZ3lXNGtmdzRJZUlQMlNWUDZONEFhQUJBZyICCAAqGFVDdUFYRmtnc3cxTDd4YUNmbmQ1SkpPdzILZFF3NHc5V2dYY1FAAUgKggECCAEoCkIvY29tbWVudC1yZXBsaWVzLWl0ZW0tVWd5VzRrZnc0SWVJUDJTVlA2TjRBYUFCQWc%3D"
+}
+},
+"text": {
+"runs": [
+{
+"text": "Show more replies"
+}
+]
+}
+}
+}
+}
+}
+],
+"targetId": "comment-replies-item-UgyW4kfw4IeIP2SVP6N4AaABAg"
+}
+}
+]
+}

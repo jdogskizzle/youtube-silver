@@ -26,8 +26,23 @@ struct AppSettings: Codable, Equatable {
 
 struct PlaybackSettings: Codable, Equatable {
     static let resolutions = [2160, 1440, 1080, 720, 480, 360, 240, 144]
+    enum Leaving: String, Codable, CaseIterable {
+        case sound, pictureInPicture, pause
+
+        var title: String {
+            switch self {
+            case .sound: return "Keep playing sound"
+            case .pictureInPicture: return "Picture in Picture"
+            case .pause: return "Pause"
+            }
+        }
+    }
+
     /// Zero leaves the choice to YouTube.
     var resolution = 1080
+    /// What a playing video does when the app is closed or the phone locked.
+    var whenLeaving = Leaving.sound
+    var showsDislikes = true
 }
 
 struct CaptionSettings: Codable, Equatable {
@@ -153,7 +168,7 @@ struct DeArrowSettings: Codable, Equatable {
     var hidesWhileLoading = true
     var titleLines = 3
     var saturation = 100.0
-    var alwaysShowsSwapButton = false
+    var showsSwapButtonInLists = true
     var showsSwapButtonForFormatted = true
     var casualMode = false
     /// Votes needed in each category to keep the original. Zero ignores it.

@@ -12,6 +12,9 @@ struct PageEvent: Identifiable {
         case started
         case quality
         case captions
+        case background
+        /// A page whose contents were not understood.
+        case unread
         case error
     }
 
@@ -40,6 +43,7 @@ final class YouTubePage: NSObject, ObservableObject {
     var onState: ((PlaybackState) -> Void)?
     /// Called when the page starts over, which ends any video.
     var onReset: (() -> Void)?
+    var onAccountChange: (() -> Void)?
 
     @Published private(set) var isSignedIn = false
     /// Changes when the account does, so feeds know to reload.
@@ -88,6 +92,7 @@ final class YouTubePage: NSObject, ObservableObject {
         let config = WKWebViewConfiguration()
         config.websiteDataStore = .default() // Keeps the login between launches.
         config.allowsInlineMediaPlayback = true
+        config.allowsPictureInPictureMediaPlayback = true
         // A bare web view omits the Version and Safari tokens, and YouTube
         // serves unrecognised browsers a reduced page.
         let version = UIDevice.current.systemVersion
@@ -143,6 +148,7 @@ final class YouTubePage: NSObject, ObservableObject {
         login = await Self.loginCookie()
         isSignedIn = login != nil
         accounts = []
+        onAccountChange?()
         onReset?()
         load(url ?? Self.home)
         session += 1
@@ -186,7 +192,7 @@ final class YouTubePage: NSObject, ObservableObject {
 
     // MARK: Data
 
-    func request(_ endpoint: String, _ body: [String: Any]) async throws -> JSON {
+    func request(_ endpoint: String, _ body: [String: Any], retries: Bool = true) async throws -> JSON {
         let script = "return await window.__silver.request(endpoint, body)"
         let arguments: [String: Any] = ["endpoint": endpoint, "body": body]
         let reply: JSON
@@ -195,6 +201,7 @@ final class YouTubePage: NSObject, ObservableObject {
         } catch is CancellationError {
             throw CancellationError()
         } catch {
+            if !retries { throw error }
             // The page may have navigated part-way through. Try once more.
             reply = try await call(script, arguments)
         }

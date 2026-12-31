@@ -57,6 +57,15 @@ struct TabList: Codable, Equatable {
         }
     }
 
+    /// Fills in what was not known when a video was opened from a link.
+    mutating func describe(_ id: String, title: String?, channel: Channel?) {
+        for index in tabs.indices where tabs[index].video.id == id && tabs[index].video.title.isEmpty {
+            tabs[index].video.title = title ?? ""
+            tabs[index].video.channel = channel
+            tabs[index].video.channelName = channel?.name
+        }
+    }
+
     mutating func closeAll() { self = TabList() }
 
     mutating func setProgress(time: Double, duration: Double) {

@@ -58,7 +58,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [testWatchingAndTabs, testSegments, testSettings]
+        test: [testWatchingAndTabs, testSegments, testPages, testLinks, testSettings]
     steps:
       - uses: actions/checkout@v5
       - run: which xcodegen || brew install xcodegen

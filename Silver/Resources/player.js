@@ -17,6 +17,12 @@
     return;
   }
 
+  // YouTube pauses when it thinks nobody is looking. The app decides that.
+  for (const [name, value] of [['hidden', false], ['visibilityState', 'visible']]) {
+    Object.defineProperty(document, name, { configurable: true, get: () => value });
+  }
+  document.addEventListener('visibilitychange', (event) => event.stopImmediatePropagation(), true);
+
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   const config = (key) => window.ytcfg?.get?.(key);
   const player = () => document.getElementById('movie_player');

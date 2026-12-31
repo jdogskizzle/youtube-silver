@@ -40,7 +40,8 @@ struct PlayerPanel: View {
                     if !expanded { MiniBar(playback: player.playback) }
                 }
                 if expanded && !fullScreen {
-                    WatchDetails()
+                    // Starts afresh for each video.
+                    WatchDetails().id(player.video?.id)
                     TabStrip()
                 }
             }
@@ -126,87 +127,4 @@ private struct PageView: UIViewRepresentable {
 
     func makeUIView(context: Context) -> WKWebView { webView }
     func updateUIView(_ uiView: WKWebView, context: Context) {}
-}
-
-private struct WatchDetails: View {
-    @EnvironmentObject private var player: Player
-    @EnvironmentObject private var router: Router
-    @EnvironmentObject private var settings: SettingsStore
-    @State private var showsDescription = false
-
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
-                if let video = player.video { heading(video) }
-                if let channel = player.channel { channelRow(channel) }
-                if !player.plan.segments.isEmpty { SegmentList(segments: player.plan.segments) }
-                if let description = player.info?.description {
-                    Text(description)
-                        .font(.footnote)
-                        .lineLimit(showsDescription ? nil : 3)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(10)
-                        .background(Color(.secondarySystemBackground),
-                                    in: RoundedRectangle(cornerRadius: 10))
-                        .onTapGesture { showsDescription.toggle() }
-                }
-            }
-            .padding(12)
-            LazyVStack(spacing: 0) {
-                ForEach(player.info?.related ?? []) { VideoRow(video: $0) }
-            }
-        }
-        .id(player.video?.id) // Starts at the top for each video.
-        .task(id: player.video?.id) { await player.loadInfo() }
-    }
-
-    private func heading(_ video: Video) -> some View {
-        WithFace(video: video) { details in
-            VStack(alignment: .leading, spacing: 6) {
-                if let label = player.plan.label { CategoryPill(category: label) }
-                HStack(alignment: .top) {
-                    Text(details.face?.title ?? video.title)
-                        .font(.headline)
-                        .redacted(reason: details.face == nil ? .placeholder : [])
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .accessibilityIdentifier("watch-title")
-                    if details.canSwap {
-                        SwapButton(video: video).labelStyle(.iconOnly).foregroundColor(.secondary)
-                    }
-                }
-                Text((player.info?.details ?? video.details).joined(separator: " · "))
-                    .font(.caption).foregroundColor(.secondary)
-            }
-        }
-    }
-
-    private func channelRow(_ channel: Channel) -> some View {
-        HStack {
-            Button { router.sheet = .channel(channel) } label: {
-                HStack {
-                    Avatar(url: player.info?.avatar ?? player.video?.avatar, size: 36)
-                    Text(channel.name).font(.subheadline.weight(.medium))
-                    Spacer()
-                }
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            Menu {
-                Toggle("SponsorBlock on this channel",
-                       isOn: enabled(channel, \.sponsorBlock.disabledChannels))
-                Toggle("DeArrow on this channel", isOn: enabled(channel, \.deArrow.disabledChannels))
-            } label: {
-                Image(systemName: "ellipsis").foregroundColor(.secondary).frame(width: 40, height: 36)
-            }
-            .accessibilityLabel("Channel options")
-        }
-    }
-
-    private func enabled(
-        _ channel: Channel, _ list: WritableKeyPath<AppSettings, [String: String]>
-    ) -> Binding<Bool> {
-        Binding(
-            get: { settings.values[keyPath: list][channel.id] == nil },
-            set: { settings.values[keyPath: list][channel.id] = $0 ? nil : channel.name })
-    }
 }

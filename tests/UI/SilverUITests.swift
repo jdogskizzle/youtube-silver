@@ -31,7 +31,10 @@ final class SilverUITests: XCTestCase {
                                   evaluatedWith: nil)
         wait(for: [settled], timeout: 45)
         print("PLAYBACK RESULT:", error.exists ? "refused: \(error.label)" : "playing")
-        if position.exists { checkPlayback() }
+        if position.exists {
+            checkPlayback()
+            checkBackground()
+        }
         capture("watch")
 
         // Full screen must cover the whole display, home bar included.
@@ -107,6 +110,79 @@ final class SilverUITests: XCTestCase {
         capture("skipped")
     }
 
+    /// Opens a channel, its sorting and Home tab, then comments and a link.
+    func testPages() {
+        search("linus tech tips")
+        let videos = app.buttons.matching(identifier: "video")
+        XCTAssertTrue(videos.firstMatch.waitForExistence(timeout: 40))
+        capture("search results")
+        touch(app.buttons.matching(identifier: "channel").firstMatch)
+        XCTAssertTrue(app.buttons["Most viewed"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.buttons["Subscribe"].exists)
+        capture("channel")
+        let newest = videos.firstMatch.label
+        app.buttons["Oldest"].tap()
+        let changed = expectation(for: NSPredicate { _, _ in
+            videos.firstMatch.exists && videos.firstMatch.label != newest
+        }, evaluatedWith: nil)
+        wait(for: [changed], timeout: 20)
+        capture("oldest")
+        app.buttons["Home"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["See all"].waitForExistence(timeout: 20) || app.buttons["See all"].exists)
+        capture("channel home")
+        app.buttons["See all"].firstMatch.tap()
+        XCTAssertTrue(videos.firstMatch.waitForExistence(timeout: 20))
+        capture("playlist")
+
+        touch(videos.firstMatch)
+        let comments = app.buttons["comments"]
+        XCTAssertTrue(comments.waitForExistence(timeout: 20))
+        sleep(2)
+        capture("watch actions")
+        print("READING likes:", app.buttons["Like"].value ?? "", "dislikes:", app.buttons["Dislike"].value ?? "")
+        touch(comments)
+        let comment = app.staticTexts.matching(identifier: "comment").firstMatch
+        XCTAssertTrue(comment.waitForExistence(timeout: 20))
+        capture("comments")
+        app.buttons.matching(NSPredicate(format: "label ENDSWITH 'replies' OR label ENDSWITH 'reply'")).firstMatch.tap()
+        sleep(3)
+        capture("replies")
+        app.buttons["Close comments"].tap()
+        app.buttons["watch-channel"].tap()
+        XCTAssertTrue(app.buttons["Most viewed"].waitForExistence(timeout: 20))
+
+        // Liking needs an account.
+        touch(videos.firstMatch)
+        XCTAssertTrue(app.buttons["Like"].waitForExistence(timeout: 20))
+        sleep(2)
+        app.buttons["Like"].tap()
+        XCTAssertTrue(app.buttons["Cancel"].waitForExistence(timeout: 10) || app.buttons["Done"].exists)
+        capture("sign in")
+    }
+
+    /// Links in a description must open inside the app.
+    func testLinks() {
+        search("rick astley never gonna give you up official")
+        let video = app.buttons.matching(identifier: "video").firstMatch
+        XCTAssertTrue(video.waitForExistence(timeout: 40))
+        touch(video)
+        let more = app.buttons["Show more"]
+        XCTAssertTrue(more.waitForExistence(timeout: 20))
+        more.tap()
+        let tag = app.links["#RickAstleyNever"]
+        XCTAssertTrue(tag.waitForExistence(timeout: 5))
+        capture("description")
+        tag.tap()
+        XCTAssertTrue(app.navigationBars["#rickastleynever"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons.matching(identifier: "video").firstMatch.waitForExistence(timeout: 20))
+        capture("hashtag")
+        for tab in ["Subscriptions", "Library"] {
+            app.tabBars.buttons[tab].tap()
+            XCTAssertTrue(app.navigationBars[tab].waitForExistence(timeout: 5))
+            capture(tab)
+        }
+    }
+
     func testSettings() {
         let account = app.buttons["Account and settings"].firstMatch
         XCTAssertTrue(account.waitForExistence(timeout: 20))
@@ -168,6 +244,22 @@ final class SilverUITests: XCTestCase {
         let shown = app.webViews.firstMatch.staticTexts.allElementsBoundByIndex.prefix(8).map(\.label)
         print("READING caption text on page:", shown)
         capture("captions")
+    }
+
+    /// A playing video must carry on after the app is closed.
+    private func checkBackground() {
+        let position = app.sliders["Position"]
+        func seconds() -> String {
+            for _ in 0..<3 where !position.exists {
+                app.webViews.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.7)).tap()
+            }
+            return app.staticTexts.matching(NSPredicate(format: "label CONTAINS ' / '")).firstMatch.label
+        }
+        let before = seconds()
+        XCUIDevice.shared.press(.home)
+        sleep(15)
+        app.activate()
+        print("READING background playback:", before, "then 15 s away, then", seconds())
     }
 
     private func printDiagnostics() {

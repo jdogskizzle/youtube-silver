@@ -42,7 +42,7 @@ final class ParserTests: XCTestCase {
         XCTAssertEqual(info.title, "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film")
         XCTAssertEqual(info.channel, Channel(id: "UCSMOQeBJ2RAnuFungnQOxLg", name: "Blender"))
         XCTAssertEqual(info.details, ["23,731,630 views", "Nov 10, 2014"])
-        XCTAssertTrue(info.description?.hasPrefix("UHD High Frame rate") ?? false)
+        XCTAssertTrue(info.description?.text.hasPrefix("UHD High Frame rate") ?? false)
         XCTAssertEqual(info.related.map(\.id), ["Sief5j9d4zM", "26cQFILVMfw", "vE57fPUAQh0"])
         XCTAssertNotNil(info.avatar)
     }

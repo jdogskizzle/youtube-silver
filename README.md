@@ -1,7 +1,7 @@
 # Silver
 
-A personal iOS YouTube client with native screens, tabs, ad blocking,
-SponsorBlock and DeArrow. Requires iOS 15 or later.
+A personal iOS YouTube client with native screens, tabs, background play, ad
+blocking, SponsorBlock, DeArrow and Return YouTube Dislike. Requires iOS 15 or later.
 
 ## How it works
 
@@ -19,7 +19,9 @@ picture quality from the player's size.
 - `Silver/Resources/player.js`: data requests, starting videos, quality, captions.
 - `Silver/Resources/bridge.js`: links the native controls to the video.
 - `Silver/Resources/adblock.js`: ad removal.
-- `Silver/CommunityData.swift`: the SponsorBlock and DeArrow servers.
+- `Silver/CommunityData.swift`: the SponsorBlock, DeArrow and dislike servers.
+- `Silver/YouTubeAPI.swift`: every request made to YouTube.
+- `Silver/Router.swift`: which page is open, and where links lead.
 
 ## Install
 
@@ -40,7 +42,8 @@ the Build workflow by hand can also test the app in a simulator against YouTube.
 
 ## Planned
 
-Background audio, Picture in Picture, Shorts, comments, likes and subscribing.
+Shorts, liking comments and replying to them.
 
+Dislike counts come from [Return YouTube Dislike](https://returnyoutubedislike.com).
 Uses SponsorBlock and DeArrow data from [sponsor.ajay.app](https://sponsor.ajay.app),
 licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).

@@ -1,0 +1,2399 @@
+{
+"contents": {
+"singleColumnBrowseResultsRenderer": {
+"tabs": [
+{
+"tabRenderer": {
+"content": {
+"sectionListRenderer": {
+"contents": [
+{
+"itemSectionRenderer": {
+"contents": [
+{
+"channelFeaturedVideoRenderer": {
+"lengthText": {
+"runs": [
+{
+"text": "26:25"
+}
+]
+},
+"navigationEndpoint": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 3832,
+"url": "/watch?v=IA9LlfQ9X-Q",
+"webPageType": "WEB_PAGE_TYPE_WATCH"
+}
+},
+"watchEndpoint": {
+"videoId": "IA9LlfQ9X-Q"
+}
+},
+"shortBylineText": {
+"runs": [
+{
+"navigationEndpoint": {
+"browseEndpoint": {
+"browseId": "UCXuqSBlHAE6Xw-yeJA0Tunw",
+"canonicalBaseUrl": "/@LinusTechTips"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@LinusTechTips",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+},
+"text": "Linus Tech Tips"
+}
+]
+},
+"thumbnail": {
+"thumbnails": [
+{
+"height": 90,
+"url": "https://i.ytimg.com/vi/IA9LlfQ9X-Q/default.jpg",
+"width": 120
+},
+{
+"height": 180,
+"url": "https://i.ytimg.com/vi/IA9LlfQ9X-Q/mqdefault.jpg",
+"width": 320
+},
+{
+"height": 360,
+"url": "https://i.ytimg.com/vi/IA9LlfQ9X-Q/hqdefault.jpg",
+"width": 480
+},
+{
+"height": 480,
+"url": "https://i.ytimg.com/vi/IA9LlfQ9X-Q/sddefault.jpg",
+"width": 640
+},
+{
+"height": 386,
+"url": "https://i.ytimg.com/vi/IA9LlfQ9X-Q/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAQxxi5_dWmO5D-y7-LleZQ7ef6SA",
+"width": 686
+}
+]
+},
+"title": {
+"runs": [
+{
+"text": "I Bought EVERY Tech Ad I Saw for a MONTH"
+}
+]
+},
+"videoId": "IA9LlfQ9X-Q"
+}
+}
+]
+}
+},
+{
+"shelfRenderer": {
+"content": {
+"verticalListRenderer": {
+"collapsedItemCount": 3,
+"collapsedStateButtonText": {
+"runs": [
+{
+"text": "+"
+},
+{
+"text": "9"
+},
+{
+"text": " more"
+}
+]
+},
+"items": [
+{
+"compactVideoRenderer": {
+"channelThumbnail": {
+"thumbnails": [
+{
+"height": 68,
+"url": "https://yt3.googleusercontent.com/qbmTjtDFUcc76O6RxBX-uIsLfJL1v3_KwwySH8QiunsvyGeJTvOE1R938iDAQ6eAdNycDVIg3A=s68-c-k-c0x00ffffff-no-rj",
+"width": 68
+}
+]
+},
+"lengthText": {
+"runs": [
+{
+"text": "7:32"
+}
+]
+},
+"longBylineText": {
+"runs": [
+{
+"navigationEndpoint": {
+"browseEndpoint": {
+"browseId": "UC0vBXGSyV14uvJ4hECDOl0Q",
+"canonicalBaseUrl": "/@techquickie"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@techquickie",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+},
+"text": "Techquickie"
+}
+]
+},
+"navigationEndpoint": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 3832,
+"url": "/watch?v=gTD22Bztcfk",
+"webPageType": "WEB_PAGE_TYPE_WATCH"
+}
+},
+"watchEndpoint": {
+"videoId": "gTD22Bztcfk"
+}
+},
+"ownerBadges": [
+{
+"metadataBadgeRenderer": {
+"icon": {
+"iconType": "CHECK_CIRCLE_THICK"
+},
+"style": "BADGE_STYLE_TYPE_VERIFIED",
+"tooltip": "Verified"
+}
+}
+],
+"publishedTimeText": {
+"runs": [
+{
+"text": "6 days ago"
+}
+]
+},
+"shortBylineText": {
+"runs": [
+{
+"navigationEndpoint": {
+"browseEndpoint": {
+"browseId": "UC0vBXGSyV14uvJ4hECDOl0Q",
+"canonicalBaseUrl": "/@techquickie"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@techquickie",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+},
+"text": "Techquickie"
+}
+]
+},
+"shortViewCountText": {
+"runs": [
+{
+"text": "371K views"
+}
+]
+},
+"thumbnail": {
+"thumbnails": [
+{
+"height": 90,
+"url": "https://i.ytimg.com/vi/gTD22Bztcfk/default.jpg",
+"width": 120
+},
+{
+"height": 180,
+"url": "https://i.ytimg.com/vi/gTD22Bztcfk/mqdefault.jpg",
+"width": 320
+},
+{
+"height": 360,
+"url": "https://i.ytimg.com/vi/gTD22Bztcfk/hqdefault.jpg",
+"width": 480
+},
+{
+"height": 480,
+"url": "https://i.ytimg.com/vi/gTD22Bztcfk/sddefault.jpg",
+"width": 640
+},
+{
+"height": 386,
+"url": "https://i.ytimg.com/vi/gTD22Bztcfk/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDKz8497BAWdvSLaTUEdlIOkVjvhA",
+"width": 686
+}
+]
+},
+"thumbnailOverlays": [
+{
+"thumbnailOverlayTimeStatusRenderer": {
+"style": "DEFAULT",
+"text": {
+"runs": [
+{
+"text": "7:32"
+}
+]
+}
+}
+}
+],
+"title": {
+"runs": [
+{
+"text": "What is Proxmox?"
+}
+]
+},
+"videoId": "gTD22Bztcfk",
+"viewCountText": {
+"runs": [
+{
+"text": "371,149 views"
+}
+]
+}
+}
+},
+{
+"compactVideoRenderer": {
+"channelThumbnail": {
+"thumbnails": [
+{
+"height": 68,
+"url": "https://yt3.googleusercontent.com/qbmTjtDFUcc76O6RxBX-uIsLfJL1v3_KwwySH8QiunsvyGeJTvOE1R938iDAQ6eAdNycDVIg3A=s68-c-k-c0x00ffffff-no-rj",
+"width": 68
+}
+]
+},
+"lengthText": {
+"runs": [
+{
+"text": "8:51"
+}
+]
+},
+"longBylineText": {
+"runs": [
+{
+"navigationEndpoint": {
+"browseEndpoint": {
+"browseId": "UC0vBXGSyV14uvJ4hECDOl0Q",
+"canonicalBaseUrl": "/@techquickie"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@techquickie",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+},
+"text": "Techquickie"
+}
+]
+},
+"navigationEndpoint": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 3832,
+"url": "/watch?v=tcPHuM2u1iQ",
+"webPageType": "WEB_PAGE_TYPE_WATCH"
+}
+},
+"watchEndpoint": {
+"videoId": "tcPHuM2u1iQ"
+}
+},
+"ownerBadges": [
+{
+"metadataBadgeRenderer": {
+"icon": {
+"iconType": "CHECK_CIRCLE_THICK"
+},
+"style": "BADGE_STYLE_TYPE_VERIFIED",
+"tooltip": "Verified"
+}
+}
+],
+"publishedTimeText": {
+"runs": [
+{
+"text": "3 weeks ago"
+}
+]
+},
+"shortBylineText": {
+"runs": [
+{
+"navigationEndpoint": {
+"browseEndpoint": {
+"browseId": "UC0vBXGSyV14uvJ4hECDOl0Q",
+"canonicalBaseUrl": "/@techquickie"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@techquickie",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+},
+"text": "Techquickie"
+}
+]
+},
+"shortViewCountText": {
+"runs": [
+{
+"text": "290K views"
+}
+]
+},
+"thumbnail": {
+"thumbnails": [
+{
+"height": 90,
+"url": "https://i.ytimg.com/vi/tcPHuM2u1iQ/default.jpg",
+"width": 120
+},
+{
+"height": 180,
+"url": "https://i.ytimg.com/vi/tcPHuM2u1iQ/mqdefault.jpg",
+"width": 320
+},
+{
+"height": 360,
+"url": "https://i.ytimg.com/vi/tcPHuM2u1iQ/hqdefault.jpg",
+"width": 480
+},
+{
+"height": 480,
+"url": "https://i.ytimg.com/vi/tcPHuM2u1iQ/sddefault.jpg",
+"width": 640
+},
+{
+"height": 386,
+"url": "https://i.ytimg.com/vi/tcPHuM2u1iQ/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDg8Yh-PzPIAWGC203toChDB-zzzw",
+"width": 686
+}
+]
+},
+"thumbnailOverlays": [
+{
+"thumbnailOverlayTimeStatusRenderer": {
+"style": "DEFAULT",
+"text": {
+"runs": [
+{
+"text": "8:51"
+}
+]
+}
+}
+}
+],
+"title": {
+"runs": [
+{
+"text": "What is Nvidia, really?"
+}
+]
+},
+"videoId": "tcPHuM2u1iQ",
+"viewCountText": {
+"runs": [
+{
+"text": "290,595 views"
+}
+]
+}
+}
+}
+]
+}
+},
+"endpoint": {
+"browseEndpoint": {
+"browseId": "VLPLQMVnqe4XbictUtFZK1-gBYvyUzTWJnOk"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 5754,
+"url": "/playlist?list=PLQMVnqe4XbictUtFZK1-gBYvyUzTWJnOk",
+"webPageType": "WEB_PAGE_TYPE_PLAYLIST"
+}
+}
+},
+"subtitle": {
+"runs": [
+{
+"text": "How-To's & Educational Videos in a Few Minutes"
+}
+]
+},
+"title": {
+"runs": [
+{
+"navigationEndpoint": {
+"browseEndpoint": {
+"browseId": "VLPLQMVnqe4XbictUtFZK1-gBYvyUzTWJnOk"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 5754,
+"url": "/playlist?list=PLQMVnqe4XbictUtFZK1-gBYvyUzTWJnOk",
+"webPageType": "WEB_PAGE_TYPE_PLAYLIST"
+}
+}
+},
+"text": "As Fast As Possible"
+}
+]
+}
+}
+},
+{
+"shelfRenderer": {
+"content": {
+"verticalListRenderer": {
+"collapsedItemCount": 3,
+"collapsedStateButtonText": {
+"runs": [
+{
+"text": "+"
+},
+{
+"text": "9"
+},
+{
+"text": " more"
+}
+]
+},
+"items": [
+{
+"compactChannelRenderer": {
+"channelId": "UCdBK94H6oZT2Q7l0-b0xmMg",
+"displayName": {
+"runs": [
+{
+"text": "ShortCircuit"
+}
+]
+},
+"navigationEndpoint": {
+"browseEndpoint": {
+"browseId": "UCdBK94H6oZT2Q7l0-b0xmMg",
+"canonicalBaseUrl": "/@ShortCircuit"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@ShortCircuit",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+},
+"ownerBadges": [
+{
+"metadataBadgeRenderer": {
+"icon": {
+"iconType": "CHECK_CIRCLE_THICK"
+},
+"style": "BADGE_STYLE_TYPE_VERIFIED",
+"tooltip": "Verified"
+}
+}
+],
+"subscribeButton": {
+"subscribeButtonRenderer": {
+"buttonText": {
+"runs": [
+{
+"text": "Subscribe"
+}
+]
+},
+"channelId": "UCdBK94H6oZT2Q7l0-b0xmMg",
+"enabled": true,
+"onSubscribeEndpoints": [
+{
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/subscription/subscribe",
+"sendPost": true
+}
+},
+"subscribeEndpoint": {
+"channelIds": [
+"UCdBK94H6oZT2Q7l0-b0xmMg"
+],
+"params": "EgIIAhgA"
+}
+}
+],
+"onUnsubscribeEndpoints": [
+{
+"commandMetadata": {
+"webCommandMetadata": {
+"sendPost": true
+}
+},
+"signalServiceEndpoint": {
+"actions": [
+{
+"openPopupAction": {
+"popup": {
+"confirmDialogRenderer": {
+"cancelButton": {
+"buttonRenderer": {
+"isDisabled": false,
+"size": "SIZE_DEFAULT",
+"style": "STYLE_TEXT",
+"text": {
+"runs": [
+{
+"text": "Cancel"
+}
+]
+}
+}
+},
+"confirmButton": {
+"buttonRenderer": {
+"isDisabled": false,
+"serviceEndpoint": {
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/subscription/unsubscribe",
+"sendPost": true
+}
+},
+"unsubscribeEndpoint": {
+"channelIds": [
+"UCdBK94H6oZT2Q7l0-b0xmMg"
+],
+"params": "CgIIAhgA"
+}
+},
+"size": "SIZE_DEFAULT",
+"style": "STYLE_BRAND",
+"text": {
+"runs": [
+{
+"text": "Unsubscribe"
+}
+]
+}
+}
+},
+"dialogMessages": [
+{
+"runs": [
+{
+"text": "Unsubscribe from "
+},
+{
+"text": "ShortCircuit"
+},
+{
+"text": "?"
+}
+]
+}
+],
+"primaryIsCancel": false
+}
+},
+"popupType": "DIALOG"
+}
+}
+],
+"signal": "CLIENT_SIGNAL"
+}
+}
+],
+"showPreferences": false,
+"signInEndpoint": {
+"commandMetadata": {
+"webCommandMetadata": {
+"ignoreNavigation": true
+}
+},
+"modalEndpoint": {
+"modal": {
+"modalWithTitleAndButtonRenderer": {
+"button": {
+"buttonRenderer": {
+"isDisabled": false,
+"navigationEndpoint": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://accounts.google.com/ServiceLogin?service=youtube&uilel=3&passive=true&continue=https%3A%2F%2Fwww.youtube.com%2Fsignin%3Faction_handle_signin%3Dtrue%26app%3Dm%26hl%3Den%26next%3Dhttps%253A%252F%252Fyoutubei.googleapis.com%252Fyoutubei%252Fv1%252Fbrowse%253FprettyPrint%253Dfalse&hl=en",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"signInEndpoint": {
+"hack": true
+}
+},
+"size": "SIZE_DEFAULT",
+"style": "STYLE_BRAND",
+"text": {
+"runs": [
+{
+"text": "Sign in"
+}
+]
+}
+}
+},
+"content": {
+"runs": [
+{
+"text": "Sign in to subscribe to this channel."
+}
+]
+},
+"title": {
+"runs": [
+{
+"text": "Want to subscribe to this channel?"
+}
+]
+}
+}
+}
+}
+},
+"subscribeAccessibility": {},
+"subscribed": false,
+"subscribedButtonText": {
+"runs": [
+{
+"text": "Subscribed"
+}
+]
+},
+"subscribedEntityKey": "EhhVQ2RCSzk0SDZvWlQyUTdsMC1iMHhtTWcgMygB",
+"type": "FREE",
+"unsubscribeAccessibility": {},
+"unsubscribeButtonText": {
+"runs": [
+{
+"text": "Unsubscribe"
+}
+]
+},
+"unsubscribedButtonText": {
+"runs": [
+{
+"text": "Subscribe"
+}
+]
+}
+}
+},
+"subscriberCountText": {
+"runs": [
+{
+"text": "@ShortCircuit"
+}
+]
+},
+"thumbnail": {
+"thumbnails": [
+{
+"height": 48,
+"url": "//yt3.googleusercontent.com/ytc/AIdro_mDZiWSYXmBc_fiS3QG-Uh5mJRdww9Z-2qUDeXtMZhGTQ=s48-c-k-c0x00ffffff-no-rj-mo",
+"width": 48
+},
+{
+"height": 88,
+"url": "//yt3.googleusercontent.com/ytc/AIdro_mDZiWSYXmBc_fiS3QG-Uh5mJRdww9Z-2qUDeXtMZhGTQ=s88-c-k-c0x00ffffff-no-rj-mo",
+"width": 88
+},
+{
+"height": 176,
+"url": "//yt3.googleusercontent.com/ytc/AIdro_mDZiWSYXmBc_fiS3QG-Uh5mJRdww9Z-2qUDeXtMZhGTQ=s176-c-k-c0x00ffffff-no-rj-mo",
+"width": 176
+}
+]
+},
+"title": {
+"runs": [
+{
+"text": "ShortCircuit"
+}
+]
+},
+"videoCountText": {
+"runs": [
+{
+"text": "2.54M subscribers"
+}
+]
+}
+}
+},
+{
+"compactChannelRenderer": {
+"channelId": "UC0vBXGSyV14uvJ4hECDOl0Q",
+"displayName": {
+"runs": [
+{
+"text": "Techquickie"
+}
+]
+},
+"navigationEndpoint": {
+"browseEndpoint": {
+"browseId": "UC0vBXGSyV14uvJ4hECDOl0Q",
+"canonicalBaseUrl": "/@techquickie"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@techquickie",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+},
+"ownerBadges": [
+{
+"metadataBadgeRenderer": {
+"icon": {
+"iconType": "CHECK_CIRCLE_THICK"
+},
+"style": "BADGE_STYLE_TYPE_VERIFIED",
+"tooltip": "Verified"
+}
+}
+],
+"subscribeButton": {
+"subscribeButtonRenderer": {
+"buttonText": {
+"runs": [
+{
+"text": "Subscribe"
+}
+]
+},
+"channelId": "UC0vBXGSyV14uvJ4hECDOl0Q",
+"enabled": true,
+"onSubscribeEndpoints": [
+{
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/subscription/subscribe",
+"sendPost": true
+}
+},
+"subscribeEndpoint": {
+"channelIds": [
+"UC0vBXGSyV14uvJ4hECDOl0Q"
+],
+"params": "EgIIAhgA"
+}
+}
+],
+"onUnsubscribeEndpoints": [
+{
+"commandMetadata": {
+"webCommandMetadata": {
+"sendPost": true
+}
+},
+"signalServiceEndpoint": {
+"actions": [
+{
+"openPopupAction": {
+"popup": {
+"confirmDialogRenderer": {
+"cancelButton": {
+"buttonRenderer": {
+"isDisabled": false,
+"size": "SIZE_DEFAULT",
+"style": "STYLE_TEXT",
+"text": {
+"runs": [
+{
+"text": "Cancel"
+}
+]
+}
+}
+},
+"confirmButton": {
+"buttonRenderer": {
+"isDisabled": false,
+"serviceEndpoint": {
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/subscription/unsubscribe",
+"sendPost": true
+}
+},
+"unsubscribeEndpoint": {
+"channelIds": [
+"UC0vBXGSyV14uvJ4hECDOl0Q"
+],
+"params": "CgIIAhgA"
+}
+},
+"size": "SIZE_DEFAULT",
+"style": "STYLE_BRAND",
+"text": {
+"runs": [
+{
+"text": "Unsubscribe"
+}
+]
+}
+}
+},
+"dialogMessages": [
+{
+"runs": [
+{
+"text": "Unsubscribe from "
+},
+{
+"text": "Techquickie"
+},
+{
+"text": "?"
+}
+]
+}
+],
+"primaryIsCancel": false
+}
+},
+"popupType": "DIALOG"
+}
+}
+],
+"signal": "CLIENT_SIGNAL"
+}
+}
+],
+"showPreferences": false,
+"signInEndpoint": {
+"commandMetadata": {
+"webCommandMetadata": {
+"ignoreNavigation": true
+}
+},
+"modalEndpoint": {
+"modal": {
+"modalWithTitleAndButtonRenderer": {
+"button": {
+"buttonRenderer": {
+"isDisabled": false,
+"navigationEndpoint": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://accounts.google.com/ServiceLogin?service=youtube&uilel=3&passive=true&continue=https%3A%2F%2Fwww.youtube.com%2Fsignin%3Faction_handle_signin%3Dtrue%26app%3Dm%26hl%3Den%26next%3Dhttps%253A%252F%252Fyoutubei.googleapis.com%252Fyoutubei%252Fv1%252Fbrowse%253FprettyPrint%253Dfalse&hl=en",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"signInEndpoint": {
+"hack": true
+}
+},
+"size": "SIZE_DEFAULT",
+"style": "STYLE_BRAND",
+"text": {
+"runs": [
+{
+"text": "Sign in"
+}
+]
+}
+}
+},
+"content": {
+"runs": [
+{
+"text": "Sign in to subscribe to this channel."
+}
+]
+},
+"title": {
+"runs": [
+{
+"text": "Want to subscribe to this channel?"
+}
+]
+}
+}
+}
+}
+},
+"subscribeAccessibility": {},
+"subscribed": false,
+"subscribedButtonText": {
+"runs": [
+{
+"text": "Subscribed"
+}
+]
+},
+"subscribedEntityKey": "EhhVQzB2QlhHU3lWMTR1dko0aEVDRE9sMFEgMygB",
+"type": "FREE",
+"unsubscribeAccessibility": {},
+"unsubscribeButtonText": {
+"runs": [
+{
+"text": "Unsubscribe"
+}
+]
+},
+"unsubscribedButtonText": {
+"runs": [
+{
+"text": "Subscribe"
+}
+]
+}
+}
+},
+"subscriberCountText": {
+"runs": [
+{
+"text": "@techquickie"
+}
+]
+},
+"thumbnail": {
+"thumbnails": [
+{
+"height": 48,
+"url": "//yt3.googleusercontent.com/qbmTjtDFUcc76O6RxBX-uIsLfJL1v3_KwwySH8QiunsvyGeJTvOE1R938iDAQ6eAdNycDVIg3A=s48-c-k-c0x00ffffff-no-rj-mo",
+"width": 48
+},
+{
+"height": 88,
+"url": "//yt3.googleusercontent.com/qbmTjtDFUcc76O6RxBX-uIsLfJL1v3_KwwySH8QiunsvyGeJTvOE1R938iDAQ6eAdNycDVIg3A=s88-c-k-c0x00ffffff-no-rj-mo",
+"width": 88
+},
+{
+"height": 176,
+"url": "//yt3.googleusercontent.com/qbmTjtDFUcc76O6RxBX-uIsLfJL1v3_KwwySH8QiunsvyGeJTvOE1R938iDAQ6eAdNycDVIg3A=s176-c-k-c0x00ffffff-no-rj-mo",
+"width": 176
+}
+]
+},
+"title": {
+"runs": [
+{
+"text": "Techquickie"
+}
+]
+},
+"videoCountText": {
+"runs": [
+{
+"text": "4.3M subscribers"
+}
+]
+}
+}
+}
+]
+}
+},
+"endpoint": {
+"showEngagementPanelEndpoint": {
+"engagementPanel": {
+"engagementPanelSectionListRenderer": {
+"content": {
+"sectionListRenderer": {
+"contents": [
+{
+"itemSectionRenderer": {
+"contents": [
+{
+"continuationItemRenderer": {
+"continuationEndpoint": {
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"sendPost": true
+}
+},
+"continuationCommand": {
+"request": "CONTINUATION_REQUEST_TYPE_BROWSE",
+"token": "4qmFsgJoEhhVQ1h1cVNCbEhBRTZYdy15ZUpBMFR1bncaTDhnWXhHaS15QVN3S0JBb0NDQWNhSkRjMVl6SmxNMkprTFRBd01EQXRNbU01TnkxaFpERTFMVEUwTWpJelltTTJZbUk1TWclM0QlM0Q%3D"
+}
+},
+"trigger": "CONTINUATION_TRIGGER_ON_ITEM_SHOWN"
+}
+}
+],
+"sectionIdentifier": "75c2e3bd-0000-2c97-ad15-14223bc6bb92",
+"targetId": "75c2e3bd-0000-2c97-ad15-14223bc6bb92"
+}
+}
+]
+}
+},
+"header": {
+"engagementPanelTitleHeaderRenderer": {
+"title": {
+"simpleText": "Featured Channels"
+},
+"visibilityButton": {
+"buttonRenderer": {
+"command": {
+"changeEngagementPanelVisibilityAction": {
+"targetId": "75c2e3bc-0000-2c97-ad15-14223bc6bb92",
+"visibility": "ENGAGEMENT_PANEL_VISIBILITY_HIDDEN"
+}
+},
+"icon": {
+"iconType": "CLOSE"
+},
+"isDisabled": false,
+"size": "SIZE_DEFAULT",
+"style": "STYLE_DEFAULT"
+}
+}
+}
+},
+"identifier": {
+"surface": "ENGAGEMENT_PANEL_SURFACE_BROWSE",
+"tag": "75c2e3bc-0000-2c97-ad15-14223bc6bb92"
+},
+"targetId": "75c2e3bc-0000-2c97-ad15-14223bc6bb92"
+}
+},
+"engagementPanelPresentationConfigs": {
+"engagementPanelPopupPresentationConfig": {
+"popupType": "PANEL_POPUP_TYPE_DIALOG"
+}
+},
+"identifier": {
+"surface": "ENGAGEMENT_PANEL_SURFACE_BROWSE",
+"tag": "75c2e3bc-0000-2c97-ad15-14223bc6bb92"
+}
+}
+},
+"title": {
+"runs": [
+{
+"navigationEndpoint": {
+"showEngagementPanelEndpoint": {
+"engagementPanel": {
+"engagementPanelSectionListRenderer": {
+"content": {
+"sectionListRenderer": {
+"contents": [
+{
+"itemSectionRenderer": {
+"contents": [
+{
+"continuationItemRenderer": {
+"continuationEndpoint": {
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"sendPost": true
+}
+},
+"continuationCommand": {
+"request": "CONTINUATION_REQUEST_TYPE_BROWSE",
+"token": "4qmFsgJoEhhVQ1h1cVNCbEhBRTZYdy15ZUpBMFR1bncaTDhnWXhHaS15QVN3S0JBb0NDQWNhSkRjMVl6SmxNMkppTFRBd01EQXRNbU01TnkxaFpERTFMVEUwTWpJelltTTJZbUk1TWclM0QlM0Q%3D"
+}
+},
+"trigger": "CONTINUATION_TRIGGER_ON_ITEM_SHOWN"
+}
+}
+],
+"sectionIdentifier": "75c2e3bb-0000-2c97-ad15-14223bc6bb92",
+"targetId": "75c2e3bb-0000-2c97-ad15-14223bc6bb92"
+}
+}
+]
+}
+},
+"header": {
+"engagementPanelTitleHeaderRenderer": {
+"title": {
+"simpleText": "Featured Channels"
+},
+"visibilityButton": {
+"buttonRenderer": {
+"command": {
+"changeEngagementPanelVisibilityAction": {
+"targetId": "75c2e3ba-0000-2c97-ad15-14223bc6bb92",
+"visibility": "ENGAGEMENT_PANEL_VISIBILITY_HIDDEN"
+}
+},
+"icon": {
+"iconType": "CLOSE"
+},
+"isDisabled": false,
+"size": "SIZE_DEFAULT",
+"style": "STYLE_DEFAULT"
+}
+}
+}
+},
+"identifier": {
+"surface": "ENGAGEMENT_PANEL_SURFACE_BROWSE",
+"tag": "75c2e3ba-0000-2c97-ad15-14223bc6bb92"
+},
+"targetId": "75c2e3ba-0000-2c97-ad15-14223bc6bb92"
+}
+},
+"engagementPanelPresentationConfigs": {
+"engagementPanelPopupPresentationConfig": {
+"popupType": "PANEL_POPUP_TYPE_DIALOG"
+}
+},
+"identifier": {
+"surface": "ENGAGEMENT_PANEL_SURFACE_BROWSE",
+"tag": "75c2e3ba-0000-2c97-ad15-14223bc6bb92"
+}
+}
+},
+"text": "Featured Channels"
+}
+]
+}
+}
+},
+{
+"shelfRenderer": {
+"content": {
+"verticalListRenderer": {
+"collapsedItemCount": 3,
+"collapsedStateButtonText": {
+"runs": [
+{
+"text": "+"
+},
+{
+"text": "9"
+},
+{
+"text": " more"
+}
+]
+},
+"items": [
+{
+"compactPlaylistRenderer": {
+"longBylineText": {
+"runs": [
+{
+"navigationEndpoint": {
+"browseEndpoint": {
+"browseId": "UCXuqSBlHAE6Xw-yeJA0Tunw",
+"canonicalBaseUrl": "/@LinusTechTips"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@LinusTechTips",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+},
+"text": "Linus Tech Tips"
+},
+{
+"text": " · "
+},
+{
+"navigationEndpoint": {
+"browseEndpoint": {
+"browseId": "UCXuqSBlHAE6Xw-yeJA0Tunw",
+"canonicalBaseUrl": "/@LinusTechTips"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@LinusTechTips",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+},
+"text": "Playlist"
+}
+]
+},
+"navigationEndpoint": {
+"browseEndpoint": {
+"browseId": "VLPLJ7eghQz1Tz4"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 5754,
+"url": "/playlist?list=PLJ7eghQz1Tz4",
+"webPageType": "WEB_PAGE_TYPE_PLAYLIST"
+}
+}
+},
+"ownerBadges": [
+{
+"metadataBadgeRenderer": {
+"icon": {
+"iconType": "CHECK_CIRCLE_THICK"
+},
+"style": "BADGE_STYLE_TYPE_VERIFIED",
+"tooltip": "Verified"
+}
+}
+],
+"playlistId": "PLJ7eghQz1Tz4",
+"shareUrl": "https://www.youtube.com/playlist?list=PLJ7eghQz1Tz4",
+"shortBylineText": {
+"runs": [
+{
+"navigationEndpoint": {
+"browseEndpoint": {
+"browseId": "UCXuqSBlHAE6Xw-yeJA0Tunw",
+"canonicalBaseUrl": "/@LinusTechTips"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@LinusTechTips",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+},
+"text": "Linus Tech Tips"
+},
+{
+"text": " · "
+},
+{
+"navigationEndpoint": {
+"browseEndpoint": {
+"browseId": "UCXuqSBlHAE6Xw-yeJA0Tunw",
+"canonicalBaseUrl": "/@LinusTechTips"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@LinusTechTips",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+},
+"text": "Playlist"
+}
+]
+},
+"sidebarThumbnails": [
+{
+"thumbnails": [
+{
+"height": 20,
+"url": "https://i.ytimg.com/vi/yFJDP7OinRM/default.jpg",
+"width": 43
+}
+]
+},
+{
+"thumbnails": [
+{
+"height": 20,
+"url": "https://i.ytimg.com/vi/rbQtX_thQtQ/default.jpg",
+"width": 43
+}
+]
+},
+{
+"thumbnails": [
+{
+"height": 20,
+"url": "https://i.ytimg.com/vi/9Pt1uZPL4Ew/default.jpg",
+"width": 43
+}
+]
+},
+{
+"thumbnails": [
+{
+"height": 20,
+"url": "https://i.ytimg.com/vi/e2LOUBmqiDc/default.jpg",
+"width": 43
+}
+]
+}
+],
+"thumbnail": {
+"sampledThumbnailColor": {
+"blue": 114,
+"green": 39,
+"red": 69
+},
+"thumbnails": [
+{
+"height": 90,
+"url": "https://i.ytimg.com/vi/zg-rMHEqg-4/default.jpg",
+"width": 120
+},
+{
+"height": 180,
+"url": "https://i.ytimg.com/vi/zg-rMHEqg-4/mqdefault.jpg",
+"width": 320
+},
+{
+"height": 360,
+"url": "https://i.ytimg.com/vi/zg-rMHEqg-4/hqdefault.jpg",
+"width": 480
+}
+]
+},
+"thumbnailOverlays": [
+{
+"thumbnailOverlaySidePanelRenderer": {
+"icon": {
+"iconType": "PLAYLISTS"
+},
+"text": {
+"runs": [
+{
+"text": "5"
+}
+]
+}
+}
+},
+{
+"thumbnailOverlayBottomPanelRenderer": {
+"icon": {
+"iconType": "PLAYLISTS"
+},
+"text": {
+"runs": [
+{
+"text": "5 videos"
+}
+]
+}
+}
+}
+],
+"thumbnailRenderer": {
+"playlistVideoThumbnailRenderer": {
+"thumbnail": {
+"sampledThumbnailColor": {
+"blue": 114,
+"green": 39,
+"red": 69
+},
+"thumbnails": [
+{
+"height": 90,
+"url": "https://i.ytimg.com/vi/zg-rMHEqg-4/default.jpg",
+"width": 120
+},
+{
+"height": 180,
+"url": "https://i.ytimg.com/vi/zg-rMHEqg-4/mqdefault.jpg",
+"width": 320
+},
+{
+"height": 360,
+"url": "https://i.ytimg.com/vi/zg-rMHEqg-4/hqdefault.jpg",
+"width": 480
+}
+]
+}
+}
+},
+"thumbnailText": {
+"runs": [
+{
+"bold": true,
+"text": "5"
+},
+{
+"text": " videos"
+}
+]
+},
+"title": {
+"runs": [
+{
+"text": "Shopping with Linus"
+}
+]
+},
+"videoCountShortText": {
+"runs": [
+{
+"text": "5"
+}
+]
+},
+"videoCountText": {
+"runs": [
+{
+"text": "5"
+},
+{
+"text": " videos"
+}
+]
+}
+}
+},
+{
+"compactPlaylistRenderer": {
+"longBylineText": {
+"runs": [
+{
+"navigationEndpoint": {
+"browseEndpoint": {
+"browseId": "UCXuqSBlHAE6Xw-yeJA0Tunw",
+"canonicalBaseUrl": "/@LinusTechTips"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@LinusTechTips",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+},
+"text": "Linus Tech Tips"
+},
+{
+"text": " · "
+},
+{
+"navigationEndpoint": {
+"browseEndpoint": {
+"browseId": "UCXuqSBlHAE6Xw-yeJA0Tunw",
+"canonicalBaseUrl": "/@LinusTechTips"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@LinusTechTips",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+},
+"text": "Playlist"
+}
+]
+},
+"navigationEndpoint": {
+"browseEndpoint": {
+"browseId": "VLPLYzb6yx3Z_zM"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 5754,
+"url": "/playlist?list=PLYzb6yx3Z_zM",
+"webPageType": "WEB_PAGE_TYPE_PLAYLIST"
+}
+}
+},
+"ownerBadges": [
+{
+"metadataBadgeRenderer": {
+"icon": {
+"iconType": "CHECK_CIRCLE_THICK"
+},
+"style": "BADGE_STYLE_TYPE_VERIFIED",
+"tooltip": "Verified"
+}
+}
+],
+"playlistId": "PLYzb6yx3Z_zM",
+"shareUrl": "https://www.youtube.com/playlist?list=PLYzb6yx3Z_zM",
+"shortBylineText": {
+"runs": [
+{
+"navigationEndpoint": {
+"browseEndpoint": {
+"browseId": "UCXuqSBlHAE6Xw-yeJA0Tunw",
+"canonicalBaseUrl": "/@LinusTechTips"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@LinusTechTips",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+},
+"text": "Linus Tech Tips"
+},
+{
+"text": " · "
+},
+{
+"navigationEndpoint": {
+"browseEndpoint": {
+"browseId": "UCXuqSBlHAE6Xw-yeJA0Tunw",
+"canonicalBaseUrl": "/@LinusTechTips"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@LinusTechTips",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+},
+"text": "Playlist"
+}
+]
+},
+"sidebarThumbnails": [
+{
+"thumbnails": [
+{
+"height": 20,
+"url": "https://i.ytimg.com/vi/se9HT9At0fI/default.jpg",
+"width": 43
+}
+]
+}
+],
+"thumbnail": {
+"sampledThumbnailColor": {
+"blue": 61,
+"green": 83,
+"red": 101
+},
+"thumbnails": [
+{
+"height": 90,
+"url": "https://i.ytimg.com/vi/ZDeaO8OvjSk/default.jpg",
+"width": 120
+},
+{
+"height": 180,
+"url": "https://i.ytimg.com/vi/ZDeaO8OvjSk/mqdefault.jpg",
+"width": 320
+},
+{
+"height": 360,
+"url": "https://i.ytimg.com/vi/ZDeaO8OvjSk/hqdefault.jpg",
+"width": 480
+}
+]
+},
+"thumbnailOverlays": [
+{
+"thumbnailOverlaySidePanelRenderer": {
+"icon": {
+"iconType": "PLAYLISTS"
+},
+"text": {
+"runs": [
+{
+"text": "2"
+}
+]
+}
+}
+},
+{
+"thumbnailOverlayBottomPanelRenderer": {
+"icon": {
+"iconType": "PLAYLISTS"
+},
+"text": {
+"runs": [
+{
+"text": "2 videos"
+}
+]
+}
+}
+}
+],
+"thumbnailRenderer": {
+"playlistVideoThumbnailRenderer": {
+"thumbnail": {
+"sampledThumbnailColor": {
+"blue": 61,
+"green": 83,
+"red": 101
+},
+"thumbnails": [
+{
+"height": 90,
+"url": "https://i.ytimg.com/vi/ZDeaO8OvjSk/default.jpg",
+"width": 120
+},
+{
+"height": 180,
+"url": "https://i.ytimg.com/vi/ZDeaO8OvjSk/mqdefault.jpg",
+"width": 320
+},
+{
+"height": 360,
+"url": "https://i.ytimg.com/vi/ZDeaO8OvjSk/hqdefault.jpg",
+"width": 480
+}
+]
+}
+}
+},
+"thumbnailText": {
+"runs": [
+{
+"bold": true,
+"text": "2"
+},
+{
+"text": " videos"
+}
+]
+},
+"title": {
+"runs": [
+{
+"text": "Tech Tuber Build Off"
+}
+]
+},
+"videoCountShortText": {
+"runs": [
+{
+"text": "2"
+}
+]
+},
+"videoCountText": {
+"runs": [
+{
+"text": "2"
+},
+{
+"text": " videos"
+}
+]
+}
+}
+}
+]
+}
+},
+"endpoint": {
+"browseEndpoint": {
+"browseId": "UCXuqSBlHAE6Xw-yeJA0Tunw",
+"canonicalBaseUrl": "/@LinusTechTips",
+"params": "EglwbGF5bGlzdHMYAyABcAvyBgkKB0IAogECCAE%3D"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@LinusTechTips/playlists?view=1&sort=dd&shelf_id=11",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+},
+"title": {
+"runs": [
+{
+"navigationEndpoint": {
+"browseEndpoint": {
+"browseId": "UCXuqSBlHAE6Xw-yeJA0Tunw",
+"canonicalBaseUrl": "/@LinusTechTips",
+"params": "EglwbGF5bGlzdHMYAyABcAvyBgkKB0IAogECCAE%3D"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@LinusTechTips/playlists?view=1&sort=dd&shelf_id=11",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+},
+"text": "Playlists"
+}
+]
+}
+}
+},
+{
+"itemSectionRenderer": {
+"contents": [
+{
+"reelShelfRenderer": {
+"icon": {
+"iconType": "YOUTUBE_SHORTS_BRAND_24"
+},
+"items": [
+{
+"shortsLockupViewModel": {
+"accessibilityText": "Ep. 37 - Every PC in Linus' House!, 103 thousand views - play Short",
+"entityId": "shorts-shelf-item-QJvPhMG81dA",
+"indexInCollection": 0,
+"menuOnTap": {
+"innertubeCommand": {
+"showSheetCommand": {
+"panelLoadingStrategy": {
+"inlineContent": {
+"sheetViewModel": {
+"content": {
+"listViewModel": {
+"listItems": [
+{
+"listItemViewModel": {
+"leadingImage": {
+"sources": [
+{
+"clientResource": {
+"imageName": "FEEDBACK"
+}
+}
+]
+},
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"ignoreNavigation": true
+}
+},
+"userFeedbackEndpoint": {
+"additionalDatas": [
+{
+"userFeedbackEndpointProductSpecificValueData": {
+"key": "video_id",
+"value": "QJvPhMG81dA"
+}
+},
+{
+"userFeedbackEndpointProductSpecificValueData": {
+"key": "lockup",
+"value": "shelf"
+}
+}
+]
+}
+}
+}
+}
+},
+"title": {
+"content": "Send feedback"
+}
+}
+}
+]
+}
+}
+}
+}
+}
+}
+}
+},
+"menuOnTapA11yLabel": "More actions",
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 37414,
+"url": "/shorts/QJvPhMG81dA",
+"webPageType": "WEB_PAGE_TYPE_SHORTS"
+}
+},
+"reelWatchEndpoint": {
+"loggingContext": {
+"qoeLoggingContext": {
+"serializedContextData": "CgIIDA%3D%3D"
+},
+"vssLoggingContext": {
+"serializedContextData": "CgIIDA%3D%3D"
+}
+},
+"overlay": {
+"reelPlayerOverlayRenderer": {
+"reelPlayerNavigationModel": "REEL_PLAYER_NAVIGATION_MODEL_UNSPECIFIED",
+"style": "REEL_PLAYER_OVERLAY_STYLE_SHORTS"
+}
+},
+"params": "MAK6ARhVQ1h1cVNCbEhBRTZYdy15ZUpBMFR1bnc%3D",
+"playerParams": "8AEByAMkogYVAfBtLSuaUS4iO6qxcjpgS4-C38p3kAcC",
+"sequenceParams": "GoINIAFC_QwIABAjGucMogfjDArgDEFXVjVkVktsR2xqeGo0MTA5VWtkSmtZcUVyMXZ6TlZJZ1QzWmRkdU54bGlnSE9sYjgwVE5ueXItQ2ZOaGNxNzNwN3ZycW03dUdyNlNOZVJ0VVRBYnVDSXZlNkFNelBQSURieWFQcmowalp4dmNoLVU4V2NUREFMdEpRMnB2SVF0dmE1YVFiWFdZWVdLczlDOVp1YVVja1g2ZG44SVhKbWtKeXRwX0VnRG9va2tLSjMyOThIbWZmclRFSWkwTVpPNWhxbDFTWDBNYTF4d1VIWmJLTDZLbWI1a0ZFc2xJeUU1ZU5uYTNSSF9NT0loQTdWM1N3UjkwUVdUMzBoal96YjEyNWVTczVROXZ0Tl8zak1vU2tRYVVER1BCMGR5RFkxTGdsVlJ3bEFkQUVBRzRDN09oaFZzZ2gwNW1UV3NnLUJFZEtlcDRNTTV3VTVtNDNTN3hpM3haZ01QOFhNOUd6cHRrb3RjdktHaDNxdWloZFBiZUdwUnJrLVF1N1p2aTdWWnp5ZFBNUk9QUUQ4YXE1U2pOc3dkNlBwc1RUUmk4OEREVUF5MzFhU0tBRVZvUGtDOEVjN0ZTb01UNzBjOGlDeW5GNHlqRExPUlJLeldlQXNDUEF5M0pmaXZOdThCLXZVanRfMkR4Q3Frdm10Yl93OUktVGtmVVg3b0hrb2hDR0NuY1lNdU1NdkdjN1ZxVzhyUFAxX0ttZkUyRjV0UkhqVXByaWtaMm9KM0FFWXZfYV9IekEta0RRRWM5YnhoTms4LUoydFBkNUNoRFFsbEVud2RORTl6VkZHTGNjc2lGWUxnTDUyV2ZLWWIyZHYyV0tGRWIxdXFuUHpPWWhMT1draV9BOGVPQ0NBelNSOWhlS25UazZBLTdMUHAxYjBNZmZBeUdXQS1lOWE2STFGak5jMG1XLWY3SjhaMlUtOThJY3BZRnhOZ3pYeWRjYjdRd1NmcDBGV2gwVVc3c3B0WlZPa2F0R3I1U0VaMm8xQUlia3NSeGxsRktvV29DQVZ3UUI4M1c1ZUliRGVTN2N5anRzdUIwUlJaamhLdWI2LTF5VXlBaWJ5elgzUldEYlhORGxsaW1IeV8tQUJBSVJ4VnpEY3ppeGNoUUo0VEFoWUwwRUl4MHYtNEwzOTQyT010dnljc1JMcUNYa2RzT0ltdG9aeWU1X2FWdUVpeGhwbHhjekdiM3E2V1I5dlVQYTAybzlsdkxaVVZZTGR0bl9lR0VyempWSWpjcXR5R21PaTEzU0N6YlBrRmR3b0ptOGw2b2M4bHE1aW9BY3lpUVFZeFdnS1JROC1WRUtjb1FmZkJwV3NZQWVsRGJySERncVhJb1c0OFJwemZaZUJSMnZOQnpaTDVIVzhOWTAycDRDb3VBN0Exa0kzS2NjamtVd19nQ0hkelQ1Q2VaaURPUlBjMmI1dXZkNWVjV01wdnlHWnRveTRJdERwX3Z0a2JiOEpLRUZSa29ERTA2U2VvRkpnamt6OVFkMzMxWktjZTZKRlE4ZXpPWFlrNFlYb05qdEh5RlFBNVlaUmtISFh1Sk9KNzlTT01QOGJqU1ZWQ0RyRkR6Q3pOb1lLN04xYkxSRGZBSHBVQTdjbGJjeWctWktvNDhnRU15Q3lSOUpSTl94UEhCNzBIb3NqN05CQ09MdVdMcWY4QWR2cG1Wanc2aERLOW56QlVlV2U1SUZDUTZ0cFJ1djZLMzE0RFZtbko2cW9kSDFRcEVwU3V1Zmhmejh5R3M1SmJORjU2TmJOdDJ0QjhNS011MFlROU1LNVVlTHZPRWZmczNoakpBbE9yZVEzVTJuWnRRM3pMd3lvTXI1bE5JZGJWODJZX0xiQW8tMTN0MkZuRzNENlhyRFN4cHF0UUtzWWZnTGdqWk1TUV9JR2JIeUxTWkhWNVhudG1XdXNtSFNrWDBEREFfMEVudldkQ1JBSlc5UzFSYVF2c0NqcFFCRG53VTZ1TVRyWUVHMHNIanhROEdPV0QtWm1UdWRET3UzYjlWdVE0ZkZ0cWlaU1ZlTHJoQ2txYWFtWkRPWXpud0FrNF95Vy1QZzlQMk1tVmZhMGdPbFluUXVnekkwUFNtWDh3N2N5a3BDLWViVjk0UmZsbnNaeGlnamx2Ymh6RFlENGZ3LUlZVkFzY3hrR2cyVjRmd1kweTZ2djJHc2k2SGtNVyoNCgtRSnZQaE1HODFkQSoCGBGQAQ0%3D",
+"sequenceProvider": "REEL_WATCH_SEQUENCE_PROVIDER_RPC",
+"thumbnail": {
+"isOriginalAspectRatio": true,
+"thumbnails": [
+{
+"height": 1920,
+"url": "https://i.ytimg.com/vi/QJvPhMG81dA/frame0.jpg",
+"width": 1080
+}
+]
+},
+"ustreamerConfig": "CAw=",
+"videoId": "QJvPhMG81dA"
+}
+}
+},
+"overlayMetadata": {
+"primaryText": {
+"content": "Ep. 37 - Every PC in Linus' House!"
+},
+"secondRow": {
+"metadataParts": [
+{
+"text": {
+"content": "103K views"
+}
+}
+]
+}
+},
+"stackedFrameData": {},
+"thumbnailViewModel": {
+"thumbnailViewModel": {
+"image": {
+"sources": [
+{
+"height": 720,
+"url": "https://i.ytimg.com/vi/QJvPhMG81dA/oardefault.jpg?sqp=-oaymwEYCJUDENAFSFqQAgHyq4qpAwcIARUAAIhC&rs=AOn4CLBcuJO3ltgkj2vG0ucbx9GJESpEzg",
+"width": 405
+},
+{
+"height": 608,
+"url": "https://i.ytimg.com/vi/QJvPhMG81dA/oardefault.jpg?sqp=-oaymwEbCJUDEOAESFqQAgHyq4qpAwoIARUAAIhCyAEB&rs=AOn4CLDJSoKMlE2oTiOZnkAomkQc9nqWgA",
+"width": 405
+}
+]
+}
+}
+},
+"titleTruncationStyle": "SHORTS_LOCKUP_TITLE_TRUNCATION_STYLE_UNKNOWN"
+}
+}
+],
+"title": {
+"runs": [
+{
+"text": "Shorts"
+}
+]
+}
+}
+}
+]
+}
+}
+],
+"disablePullToRefresh": true,
+"targetId": "browse-feedUCXuqSBlHAE6Xw-yeJA0Tunw"
+}
+},
+"endpoint": {
+"browseEndpoint": {
+"browseId": "UCXuqSBlHAE6Xw-yeJA0Tunw",
+"canonicalBaseUrl": "/@LinusTechTips",
+"params": "EghmZWF0dXJlZPIGBAoCMgA%3D"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@LinusTechTips/featured",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+},
+"selected": true,
+"title": "Home"
+}
+}
+]
+}
+},
+"header": {
+"pageHeaderRenderer": {
+"content": {
+"pageHeaderViewModel": {
+"actions": {
+"flexibleActionsViewModel": {
+"actionsRows": [
+{
+"actions": [
+{
+"buttonViewModel": {
+"accessibilityText": "Subscribe",
+"buttonSize": "BUTTON_VIEW_MODEL_SIZE_DEFAULT",
+"isFullWidth": false,
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"ignoreNavigation": true
+}
+},
+"modalEndpoint": {
+"modal": {
+"modalWithTitleAndButtonRenderer": {
+"button": {
+"buttonRenderer": {
+"isDisabled": false,
+"navigationEndpoint": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://accounts.google.com/ServiceLogin?service=youtube&uilel=3&passive=true&continue=https%3A%2F%2Fwww.youtube.com%2Fsignin%3Faction_handle_signin%3Dtrue%26app%3Dm%26hl%3Den%26next%3D%252F%2540LinusTechTips%26continue_action%3DQVBBeU1haUpacTlsMUE5WmFsV0MxVEE0UVA4N3xBTnNnTVlTMGFBS1hhQkZKQUFXVmNFTlY0REk4S3JsLVB2TENPRTRiN1JjVjBVcnUtMVRxU2dPWlA2TW1HVkhENFY2MGdTUG44SHdtU01XOHFqWVZXZTNOY3Q5SXZEblJlX2ZkVmRYR2c2aUcxYmNSVW1ZRlh2UGx2c0NIbGp4aWRWTXFsTTF2NjY1MmpvaHdNODc1a0l4MGN2WWJyR2xyYUdweEs5Q3o1V2VRcXl1SVBJNmtqZjBQRFdn&hl=en",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"signInEndpoint": {
+"continueAction": "QVBBeU1haUpacTlsMUE5WmFsV0MxVEE0UVA4N3xBTnNnTVlTMGFBS1hhQkZKQUFXVmNFTlY0REk4S3JsLVB2TENPRTRiN1JjVjBVcnUtMVRxU2dPWlA2TW1HVkhENFY2MGdTUG44SHdtU01XOHFqWVZXZTNOY3Q5SXZEblJlX2ZkVmRYR2c2aUcxYmNSVW1ZRlh2UGx2c0NIbGp4aWRWTXFsTTF2NjY1MmpvaHdNODc1a0l4MGN2WWJyR2xyYUdweEs5Q3o1V2VRcXl1SVBJNmtqZjBQRFdn",
+"nextEndpoint": {
+"browseEndpoint": {
+"browseId": "UCXuqSBlHAE6Xw-yeJA0Tunw",
+"canonicalBaseUrl": "/@LinusTechTips",
+"params": "EgA%3D"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@LinusTechTips",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+}
+}
+},
+"size": "SIZE_DEFAULT",
+"style": "STYLE_BRAND",
+"text": {
+"runs": [
+{
+"text": "Sign in"
+}
+]
+}
+}
+},
+"content": {
+"runs": [
+{
+"text": "Sign in to subscribe to this channel."
+}
+]
+},
+"title": {
+"runs": [
+{
+"text": "Want to subscribe to this channel?"
+}
+]
+}
+}
+}
+}
+}
+},
+"state": "BUTTON_VIEW_MODEL_STATE_ACTIVE",
+"style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+"title": "Subscribe",
+"type": "BUTTON_VIEW_MODEL_TYPE_FILLED"
+}
+}
+]
+}
+],
+"justifyContent": "FLEXIBLE_ACTIONS_JUSTIFY_CONTENT_START",
+"minimumRowHeight": 48,
+"rendererContext": {
+"loggingContext": {}
+}
+}
+},
+"attribution": {
+"attributionViewModel": {
+"rendererContext": {
+"loggingContext": {}
+},
+"suffix": {
+"commandRuns": [
+{
+"length": 16,
+"onTap": {
+"innertubeCommand": {
+"showEngagementPanelEndpoint": {
+"engagementPanel": {
+"engagementPanelSectionListRenderer": {
+"content": {
+"sectionListRenderer": {
+"contents": [
+{
+"itemSectionRenderer": {
+"contents": [
+{
+"continuationItemRenderer": {
+"continuationEndpoint": {
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"sendPost": true
+}
+},
+"continuationCommand": {
+"request": "CONTINUATION_REQUEST_TYPE_BROWSE",
+"token": "4qmFsgJgEhhVQ1h1cVNCbEhBRTZYdy15ZUpBMFR1bncaRDhnWXJHaW1hQVNZS0pEYzFZekpsTXpsakxUQXdNREF0TW1NNU55MWhaREUxTFRFME1qSXpZbU0yWW1JNU1nJTNEJTNE"
+}
+},
+"trigger": "CONTINUATION_TRIGGER_ON_ITEM_SHOWN"
+}
+}
+],
+"sectionIdentifier": "75c2e39c-0000-2c97-ad15-14223bc6bb92",
+"targetId": "75c2e39c-0000-2c97-ad15-14223bc6bb92"
+}
+}
+]
+}
+},
+"header": {
+"engagementPanelTitleHeaderRenderer": {
+"title": {
+"simpleText": "Linus Tech Tips"
+},
+"visibilityButton": {
+"buttonRenderer": {
+"command": {
+"changeEngagementPanelVisibilityAction": {
+"targetId": "75c2e39b-0000-2c97-ad15-14223bc6bb92",
+"visibility": "ENGAGEMENT_PANEL_VISIBILITY_HIDDEN"
+}
+},
+"icon": {
+"iconType": "CLOSE"
+},
+"isDisabled": false,
+"size": "SIZE_DEFAULT",
+"style": "STYLE_DEFAULT"
+}
+}
+}
+},
+"identifier": {
+"surface": "ENGAGEMENT_PANEL_SURFACE_BROWSE",
+"tag": "75c2e39b-0000-2c97-ad15-14223bc6bb92"
+},
+"targetId": "75c2e39b-0000-2c97-ad15-14223bc6bb92"
+}
+},
+"engagementPanelPresentationConfigs": {
+"engagementPanelPopupPresentationConfig": {
+"popupType": "PANEL_POPUP_TYPE_DIALOG"
+}
+},
+"identifier": {
+"surface": "ENGAGEMENT_PANEL_SURFACE_BROWSE",
+"tag": "75c2e39b-0000-2c97-ad15-14223bc6bb92"
+}
+}
+}
+},
+"startIndex": 0
+}
+],
+"content": "and 6 more links"
+},
+"text": {
+"commandRuns": [
+{
+"length": 13,
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://www.youtube.com/redirect?event=channel_header&redir_token=QVBBeU1haTdOcGg5Q0YwUnRLZllaR1VrQlhPR3xBTnNnTVlRSGJTUnJhX19JRHhPVGthOUNsZ0ZVTU8tVnhublpGLUNiOWNGU21UV1lkZDZ0SUF2SDd6U051bF9kN1FlYjNEY2RxUDdRal8wNVliWEZocXZUVGcxaUd0SnZpcWVy&q=https%3A%2F%2Fwww.lttstore.com%2F",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"target": "TARGET_NEW_WINDOW",
+"url": "https://www.youtube.com/redirect?event=channel_header&redir_token=QVBBeU1haTdOcGg5Q0YwUnRLZllaR1VrQlhPR3xBTnNnTVlRSGJTUnJhX19JRHhPVGthOUNsZ0ZVTU8tVnhublpGLUNiOWNGU21UV1lkZDZ0SUF2SDd6U051bF9kN1FlYjNEY2RxUDdRal8wNVliWEZocXZUVGcxaUd0SnZpcWVy&q=https%3A%2F%2Fwww.lttstore.com%2F"
+}
+}
+},
+"startIndex": 0
+}
+],
+"content": " lttstore.com"
+}
+}
+},
+"banner": {
+"imageBannerViewModel": {
+"image": {
+"sources": [
+{
+"height": 175,
+"url": "https://yt3.googleusercontent.com/U_7GWetO6k4sq3pAkbFEIIWzZLKcIJlGJqNz6NQAhgqF6DVD5pllwWF6trSUWEIRn4MkhNlhy9Y=w1060-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
+"width": 1060
+},
+{
+"height": 188,
+"url": "https://yt3.googleusercontent.com/U_7GWetO6k4sq3pAkbFEIIWzZLKcIJlGJqNz6NQAhgqF6DVD5pllwWF6trSUWEIRn4MkhNlhy9Y=w1138-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
+"width": 1138
+},
+{
+"height": 283,
+"url": "https://yt3.googleusercontent.com/U_7GWetO6k4sq3pAkbFEIIWzZLKcIJlGJqNz6NQAhgqF6DVD5pllwWF6trSUWEIRn4MkhNlhy9Y=w1707-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
+"width": 1707
+},
+{
+"height": 351,
+"url": "https://yt3.googleusercontent.com/U_7GWetO6k4sq3pAkbFEIIWzZLKcIJlGJqNz6NQAhgqF6DVD5pllwWF6trSUWEIRn4MkhNlhy9Y=w2120-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
+"width": 2120
+},
+{
+"height": 377,
+"url": "https://yt3.googleusercontent.com/U_7GWetO6k4sq3pAkbFEIIWzZLKcIJlGJqNz6NQAhgqF6DVD5pllwWF6trSUWEIRn4MkhNlhy9Y=w2276-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
+"width": 2276
+},
+{
+"height": 424,
+"url": "https://yt3.googleusercontent.com/U_7GWetO6k4sq3pAkbFEIIWzZLKcIJlGJqNz6NQAhgqF6DVD5pllwWF6trSUWEIRn4MkhNlhy9Y=w2560-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
+"width": 2560
+}
+]
+},
+"rendererContext": {
+"loggingContext": {}
+},
+"style": "IMAGE_BANNER_STYLE_INSET"
+}
+},
+"description": {
+"descriptionPreviewViewModel": {
+"alwaysShowTruncationText": true,
+"description": {
+"content": "Linus Tech Tips is a passionate team of \"professionally curious\" experts in consumer technology and video production who aim to educate and entertain. "
+},
+"maxLines": 2,
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"innertubeCommand": {
+"showEngagementPanelEndpoint": {
+"engagementPanel": {
+"engagementPanelSectionListRenderer": {
+"content": {
+"sectionListRenderer": {
+"contents": [
+{
+"itemSectionRenderer": {
+"contents": [
+{
+"continuationItemRenderer": {
+"continuationEndpoint": {
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"sendPost": true
+}
+},
+"continuationCommand": {
+"request": "CONTINUATION_REQUEST_TYPE_BROWSE",
+"token": "4qmFsgJgEhhVQ1h1cVNCbEhBRTZYdy15ZUpBMFR1bncaRDhnWXJHaW1hQVNZS0pEYzFZekpsTXpsaExUQXdNREF0TW1NNU55MWhaREUxTFRFME1qSXpZbU0yWW1JNU1nJTNEJTNE"
+}
+},
+"trigger": "CONTINUATION_TRIGGER_ON_ITEM_SHOWN"
+}
+}
+],
+"sectionIdentifier": "75c2e39a-0000-2c97-ad15-14223bc6bb92",
+"targetId": "75c2e39a-0000-2c97-ad15-14223bc6bb92"
+}
+}
+]
+}
+},
+"header": {
+"engagementPanelTitleHeaderRenderer": {
+"title": {
+"simpleText": "Linus Tech Tips"
+},
+"visibilityButton": {
+"buttonRenderer": {
+"command": {
+"changeEngagementPanelVisibilityAction": {
+"targetId": "75c2e399-0000-2c97-ad15-14223bc6bb92",
+"visibility": "ENGAGEMENT_PANEL_VISIBILITY_HIDDEN"
+}
+},
+"icon": {
+"iconType": "CLOSE"
+},
+"isDisabled": false,
+"size": "SIZE_DEFAULT",
+"style": "STYLE_DEFAULT"
+}
+}
+}
+},
+"identifier": {
+"surface": "ENGAGEMENT_PANEL_SURFACE_BROWSE",
+"tag": "75c2e399-0000-2c97-ad15-14223bc6bb92"
+},
+"targetId": "75c2e399-0000-2c97-ad15-14223bc6bb92"
+}
+},
+"engagementPanelPresentationConfigs": {
+"engagementPanelPopupPresentationConfig": {
+"popupType": "PANEL_POPUP_TYPE_DIALOG"
+}
+},
+"identifier": {
+"surface": "ENGAGEMENT_PANEL_SURFACE_BROWSE",
+"tag": "75c2e399-0000-2c97-ad15-14223bc6bb92"
+}
+}
+}
+}
+},
+"loggingContext": {}
+},
+"truncationText": {
+"content": "...more"
+}
+}
+},
+"image": {
+"decoratedAvatarViewModel": {
+"avatar": {
+"avatarViewModel": {
+"avatarImageSize": "AVATAR_SIZE_XL",
+"image": {
+"processor": {
+"borderImageProcessor": {
+"circular": true
+}
+},
+"sources": [
+{
+"height": 72,
+"url": "https://yt3.googleusercontent.com/gnvYLhXy8FAlPXZ2RTrkrgj-5kyt0vdE2FUGVOiKGdEZIa-wN5A-7nwZBlWJLzUMmoh1NWAU=s72-c-k-c0x00ffffff-no-rj",
+"width": 72
+},
+{
+"height": 120,
+"url": "https://yt3.googleusercontent.com/gnvYLhXy8FAlPXZ2RTrkrgj-5kyt0vdE2FUGVOiKGdEZIa-wN5A-7nwZBlWJLzUMmoh1NWAU=s120-c-k-c0x00ffffff-no-rj",
+"width": 120
+},
+{
+"height": 160,
+"url": "https://yt3.googleusercontent.com/gnvYLhXy8FAlPXZ2RTrkrgj-5kyt0vdE2FUGVOiKGdEZIa-wN5A-7nwZBlWJLzUMmoh1NWAU=s160-c-k-c0x00ffffff-no-rj",
+"width": 160
+}
+]
+}
+}
+}
+}
+},
+"metadata": {
+"contentMetadataViewModel": {
+"delimiter": "•",
+"metadataRows": [
+{
+"metadataParts": [
+{
+"enableTruncation": true,
+"text": {
+"content": "@LinusTechTips"
+}
+}
+]
+},
+{
+"metadataParts": [
+{
+"accessibilityLabel": "17 million subscribers",
+"text": {
+"content": "17M subscribers"
+}
+},
+{
+"text": {
+"content": "8K videos"
+}
+}
+]
+}
+],
+"rendererContext": {
+"loggingContext": {}
+}
+}
+},
+"rendererContext": {
+"loggingContext": {}
+},
+"title": {
+"dynamicTextViewModel": {
+"maxLines": 2,
+"rendererContext": {
+"loggingContext": {}
+},
+"text": {
+"content": "Linus Tech Tips"
+}
+}
+}
+}
+},
+"pageTitle": "Linus Tech Tips"
+}
+}
+}

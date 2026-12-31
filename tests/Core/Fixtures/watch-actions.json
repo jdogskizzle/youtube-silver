@@ -1,0 +1,3737 @@
+{
+"contents": {
+"singleColumnWatchNextResults": {
+"results": {
+"results": {
+"contents": [
+{
+"companionSlotRenderer": {
+"hack": true
+}
+},
+{
+"slimVideoMetadataSectionRenderer": {
+"contents": [
+{
+"videoMetadataViewModel": {
+"expandButtonData": {
+"a11yLabel": "Expand description",
+"rendererContext": {
+"loggingContext": {}
+}
+},
+"onTap": {
+"innertubeCommand": {
+"showEngagementPanelEndpoint": {
+"engagementPanelPresentationConfigs": {
+"engagementPanelPopupPresentationConfig": {
+"popupType": "PANEL_POPUP_TYPE_DIALOG"
+}
+},
+"forcePortrait": false,
+"panelIdentifier": "video-description-ep-identifier"
+}
+}
+},
+"title": {
+"content": "Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)"
+},
+"videoBadges": [
+{
+"videoBadgeViewModel": {
+"label": "#RickAstley",
+"onTap": {
+"innertubeCommand": {
+"browseEndpoint": {
+"browseId": "FEhashtag",
+"params": "6gUOCgpyaWNrYXN0bGV5GAE%3D"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 6827,
+"url": "/hashtag/rickastley",
+"webPageType": "WEB_PAGE_TYPE_BROWSE"
+}
+}
+}
+},
+"style": "VIDEO_BADGE_VIEW_MODEL_STYLE_STANDALONE_LINK"
+}
+},
+{
+"videoBadgeViewModel": {
+"label": "#NeverGonnaGiveYouUp",
+"onTap": {
+"innertubeCommand": {
+"browseEndpoint": {
+"browseId": "FEhashtag",
+"params": "6gUXChNuZXZlcmdvbm5hZ2l2ZXlvdXVwGAE%3D"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 6827,
+"url": "/hashtag/nevergonnagiveyouup",
+"webPageType": "WEB_PAGE_TYPE_BROWSE"
+}
+}
+}
+},
+"style": "VIDEO_BADGE_VIEW_MODEL_STYLE_STANDALONE_LINK"
+}
+},
+{
+"videoBadgeViewModel": {
+"label": "#OfficialMusicVideo",
+"onTap": {
+"innertubeCommand": {
+"browseEndpoint": {
+"browseId": "FEhashtag",
+"params": "6gUWChJvZmZpY2lhbG11c2ljdmlkZW8YAQ%3D%3D"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 6827,
+"url": "/hashtag/officialmusicvideo",
+"webPageType": "WEB_PAGE_TYPE_BROWSE"
+}
+}
+}
+},
+"style": "VIDEO_BADGE_VIEW_MODEL_STYLE_STANDALONE_LINK"
+}
+}
+],
+"videoMetadataStyle": "VIDEO_METADATA_STYLE_SIMPLE_WATCH",
+"videoSubtitle": {
+"videoSubtitleViewModel": {
+"badges": [
+{
+"badgeViewModel": {
+"badgeStyle": "BADGE_METADATA",
+"badgeText": "#RickAstley",
+"modernizeMetadataBadge": true,
+"onTapCommand": {
+"innertubeCommand": {
+"browseEndpoint": {
+"browseId": "FEhashtag",
+"params": "6gUOCgpyaWNrYXN0bGV5GAE%3D"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 6827,
+"url": "/hashtag/rickastley",
+"webPageType": "WEB_PAGE_TYPE_BROWSE"
+}
+}
+}
+},
+"rendererContext": {}
+}
+}
+],
+"badgesTextData": {
+"a11yText": "#RickAstley  #NeverGonnaGiveYouUp  #OfficialMusicVideo",
+"commandRuns": [
+{
+"length": 11,
+"onTap": {
+"innertubeCommand": {
+"browseEndpoint": {
+"browseId": "FEhashtag",
+"params": "6gUOCgpyaWNrYXN0bGV5GAE%3D"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 6827,
+"url": "/hashtag/rickastley",
+"webPageType": "WEB_PAGE_TYPE_BROWSE"
+}
+}
+}
+},
+"startIndex": 0
+},
+{
+"length": 20,
+"onTap": {
+"innertubeCommand": {
+"browseEndpoint": {
+"browseId": "FEhashtag",
+"params": "6gUXChNuZXZlcmdvbm5hZ2l2ZXlvdXVwGAE%3D"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 6827,
+"url": "/hashtag/nevergonnagiveyouup",
+"webPageType": "WEB_PAGE_TYPE_BROWSE"
+}
+}
+}
+},
+"startIndex": 13
+},
+{
+"length": 19,
+"onTap": {
+"innertubeCommand": {
+"browseEndpoint": {
+"browseId": "FEhashtag",
+"params": "6gUWChJvZmZpY2lhbG11c2ljdmlkZW8YAQ%3D%3D"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 6827,
+"url": "/hashtag/officialmusicvideo",
+"webPageType": "WEB_PAGE_TYPE_BROWSE"
+}
+}
+}
+},
+"startIndex": 35
+}
+],
+"decorationRuns": [
+{
+"badgeStyle": "VIDEO_BADGE_VIEW_MODEL_STYLE_STANDALONE_LINK_TEXT_SECONDARY",
+"length": 11,
+"startIndex": 0
+},
+{
+"badgeStyle": "VIDEO_BADGE_VIEW_MODEL_STYLE_STANDALONE_LINK_TEXT_SECONDARY",
+"length": 20,
+"startIndex": 13
+},
+{
+"badgeStyle": "VIDEO_BADGE_VIEW_MODEL_STYLE_STANDALONE_LINK_TEXT_SECONDARY",
+"length": 19,
+"startIndex": 35
+}
+],
+"text": "#RickAstley  #NeverGonnaGiveYouUp  #OfficialMusicVideo",
+"textLength": 54
+},
+"date": {
+"content": "17y ago"
+},
+"dateA11yLabel": "17 years ago",
+"dateLength": 7,
+"likeCountEntity": {
+"key": "unset_like_count_entity_key"
+},
+"likeCountIfDisliked": {
+"a11yLabel": "19 million likes",
+"length": 9,
+"likeCount": {
+"content": "19M likes"
+}
+},
+"likeCountIfIndifferent": {
+"a11yLabel": "19 million likes",
+"length": 9,
+"likeCount": {
+"content": "19M likes"
+}
+},
+"likeCountIfLiked": {
+"a11yLabel": "19 million likes",
+"length": 9,
+"likeCount": {
+"content": "19M likes"
+}
+},
+"likeStatusEntity": {
+"key": "EgtkUXc0dzlXZ1hjUSA-KAE%3D",
+"likeStatus": "INDIFFERENT"
+},
+"shouldPrefixSubtitle": true,
+"style": "VIDEO_SUBTITLE_VIEW_MODEL_STYLE_COMPACT",
+"subtitle": {
+"content": "@RickAstleyYT"
+},
+"subtitleLength": 13,
+"truncationText": {
+"content": "more"
+},
+"truncationTextLength": 4,
+"truncationTextOnTap": {
+"innertubeCommand": {
+"showEngagementPanelEndpoint": {
+"engagementPanelPresentationConfigs": {
+"engagementPanelPopupPresentationConfig": {
+"popupType": "PANEL_POPUP_TYPE_DIALOG"
+}
+},
+"forcePortrait": false,
+"panelIdentifier": "video-description-ep-identifier"
+}
+}
+},
+"uploadTimeEntity": {
+"key": "unset_upload_time_entity_key"
+},
+"videoType": "VIEW_COUNT_VIDEO_TYPE_VOD",
+"viewCount": {
+"content": "1.8B views"
+},
+"viewCountEntity": {
+"key": "unset_view_count_entity_key"
+},
+"viewCountLength": 10
+}
+}
+}
+},
+{
+"compactifyVideoActionBarViewModel": {
+"barStyle": "VIDEO_ACTION_BAR_STYLE_SEPARATED",
+"buttons": [
+{
+"buttonViewModel": {
+"likeButtonViewModel": {
+"likeStatusEntity": {
+"key": "EgtkUXc0dzlXZ1hjUSA-KAE%3D",
+"likeStatus": "INDIFFERENT"
+},
+"likeStatusEntityKey": "EgtkUXc0dzlXZ1hjUSA-KAE%3D",
+"toggleButtonViewModel": {
+"toggleButtonViewModel": {
+"defaultButtonViewModel": {
+"buttonViewModel": {
+"accessibilityId": "id.video.like.button",
+"accessibilityText": "like this video along with 19,610,910 other people",
+"buttonSize": "BUTTON_VIEW_MODEL_SIZE_LARGE",
+"iconName": "LIKE",
+"isFullWidth": false,
+"onTap": {
+"serialCommand": {
+"commands": [
+{
+"logGestureCommand": {
+"gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+}
+},
+{
+"innertubeCommand": {}
+}
+]
+}
+},
+"style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+"type": "BUTTON_VIEW_MODEL_TYPE_TEXT"
+}
+},
+"identifier": "watch-like",
+"isTogglingDisabled": true,
+"toggledButtonViewModel": {
+"buttonViewModel": {
+"accessibilityId": "id.video.like.button",
+"accessibilityText": "like this video along with 19,610,910 other people",
+"buttonSize": "BUTTON_VIEW_MODEL_SIZE_LARGE",
+"iconName": "LIKE",
+"isFullWidth": false,
+"onTap": {
+"serialCommand": {
+"commands": [
+{
+"logGestureCommand": {
+"gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+}
+},
+{
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/like/removelike",
+"sendPost": true
+}
+},
+"likeEndpoint": {
+"removeLikeParams": "Cg0KC2RRdzR3OVdnWGNRGAAqDAju9drZBhDazKK6Aw%3D%3D",
+"status": "INDIFFERENT",
+"target": {
+"videoId": "dQw4w9WgXcQ"
+}
+}
+}
+}
+]
+}
+},
+"style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+"type": "BUTTON_VIEW_MODEL_TYPE_TEXT"
+}
+}
+}
+}
+}
+}
+},
+{
+"buttonViewModel": {
+"dislikeButtonViewModel": {
+"dislikeEntityKey": "EgtkUXc0dzlXZ1hjUSA-KAE%3D",
+"toggleButtonViewModel": {
+"toggleButtonViewModel": {
+"defaultButtonViewModel": {
+"buttonViewModel": {
+"accessibilityId": "id.video.dislike.button",
+"accessibilityText": "Dislike this video",
+"buttonSize": "BUTTON_VIEW_MODEL_SIZE_LARGE",
+"iconName": "DISLIKE",
+"isFullWidth": false,
+"onTap": {
+"serialCommand": {
+"commands": [
+{
+"logGestureCommand": {
+"gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+}
+},
+{
+"innertubeCommand": {}
+}
+]
+}
+},
+"style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+"type": "BUTTON_VIEW_MODEL_TYPE_TEXT"
+}
+},
+"isTogglingDisabled": true,
+"toggledButtonViewModel": {
+"buttonViewModel": {
+"accessibilityId": "id.video.dislike.button",
+"accessibilityText": "Dislike this video",
+"buttonSize": "BUTTON_VIEW_MODEL_SIZE_LARGE",
+"iconName": "DISLIKE_SELECTED",
+"isFullWidth": false,
+"onTap": {
+"serialCommand": {
+"commands": [
+{
+"logGestureCommand": {
+"gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+}
+},
+{
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/like/removelike",
+"sendPost": true
+}
+},
+"likeEndpoint": {
+"removeLikeParams": "Cg0KC2RRdzR3OVdnWGNRGAAqDAju9drZBhDelaa6Aw%3D%3D",
+"status": "INDIFFERENT",
+"target": {
+"videoId": "dQw4w9WgXcQ"
+}
+}
+}
+}
+]
+}
+},
+"style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+"type": "BUTTON_VIEW_MODEL_TYPE_TEXT"
+}
+}
+}
+}
+}
+}
+},
+{
+"buttonViewModel": {
+"buttonViewModel": {
+"accessibilityId": "id.video.share.button",
+"accessibilityText": "Share",
+"buttonSize": "BUTTON_VIEW_MODEL_SIZE_LARGE",
+"iconName": "SHARE_ARROW",
+"isFullWidth": false,
+"onTap": {
+"serialCommand": {
+"commands": [
+{
+"logGestureCommand": {
+"gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+}
+},
+{
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"ignoreNavigation": true
+}
+},
+"shareEntityEndpoint": {
+"serializedShareEntity": "CgtkUXc0dzlXZ1hjUaABAQ%3D%3D",
+"sharePanelType": "SHARE_PANEL_TYPE_UNIFIED_SHARE_PANEL"
+}
+}
+}
+]
+}
+},
+"state": "BUTTON_VIEW_MODEL_STATE_ACTIVE",
+"style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+"type": "BUTTON_VIEW_MODEL_TYPE_TEXT"
+}
+}
+},
+{
+"buttonViewModel": {
+"overflowMenuButtonViewModel": {
+"button": {
+"buttonViewModel": {
+"accessibilityText": "More actions",
+"buttonSize": "BUTTON_VIEW_MODEL_SIZE_LARGE",
+"iconName": "MORE_HORIZ",
+"isFullWidth": false,
+"onTap": {
+"innertubeCommand": {
+"showSheetCommand": {
+"panelLoadingStrategy": {
+"inlineContent": {
+"sheetViewModel": {
+"content": {
+"listViewModel": {
+"listItems": [
+{
+"toggleableListItemViewModel": {
+"defaultListItem": {
+"listItemViewModel": {
+"accessibilityId": "id.video.like.button",
+"leadingImage": {
+"sources": [
+{
+"clientResource": {
+"imageName": "LIKE"
+}
+}
+]
+},
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"serialCommand": {
+"commands": [
+{
+"logGestureCommand": {
+"gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+}
+},
+{
+"innertubeCommand": {}
+}
+]
+}
+}
+},
+"loggingContext": {}
+},
+"title": {
+"content": "Like"
+}
+}
+},
+"entityKey": "EgtkUXc0dzlXZ1hjUSA-KAE%3D",
+"entitySelectorType": "TOGGLEABLE_LIST_ITEM_ENTITY_SELECTOR_TYPE_LIKE_STATUS_ENTITY_LIKE",
+"toggledListItem": {
+"listItemViewModel": {
+"accessibilityId": "id.video.like.button",
+"leadingImage": {
+"sources": [
+{
+"clientResource": {
+"imageName": "LIKE"
+}
+}
+]
+},
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"serialCommand": {
+"commands": [
+{
+"logGestureCommand": {
+"gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+}
+},
+{
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/like/removelike",
+"sendPost": true
+}
+},
+"likeEndpoint": {
+"removeLikeParams": "Cg0KC2RRdzR3OVdnWGNRGAAqDAju9drZBhCggLC6Aw%3D%3D",
+"status": "INDIFFERENT",
+"target": {
+"videoId": "dQw4w9WgXcQ"
+}
+}
+}
+}
+]
+}
+}
+},
+"loggingContext": {}
+},
+"title": {
+"content": "Like"
+}
+}
+}
+}
+},
+{
+"toggleableListItemViewModel": {
+"defaultListItem": {
+"listItemViewModel": {
+"accessibilityId": "id.video.dislike.button",
+"leadingImage": {
+"sources": [
+{
+"clientResource": {
+"imageName": "DISLIKE"
+}
+}
+]
+},
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"serialCommand": {
+"commands": [
+{
+"logGestureCommand": {
+"gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+}
+},
+{
+"innertubeCommand": {}
+}
+]
+}
+}
+},
+"loggingContext": {}
+},
+"title": {
+"content": "Dislike"
+}
+}
+},
+"entityKey": "EgtkUXc0dzlXZ1hjUSA-KAE%3D",
+"entitySelectorType": "TOGGLEABLE_LIST_ITEM_ENTITY_SELECTOR_TYPE_LIKE_STATUS_ENTITY_DISLIKE",
+"toggledListItem": {
+"listItemViewModel": {
+"accessibilityId": "id.video.dislike.button",
+"leadingImage": {
+"sources": [
+{
+"clientResource": {
+"imageName": "DISLIKE_SELECTED"
+}
+}
+]
+},
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"serialCommand": {
+"commands": [
+{
+"logGestureCommand": {
+"gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+}
+},
+{
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/like/removelike",
+"sendPost": true
+}
+},
+"likeEndpoint": {
+"removeLikeParams": "Cg0KC2RRdzR3OVdnWGNRGAAqDAju9drZBhCgn7O6Aw%3D%3D",
+"status": "INDIFFERENT",
+"target": {
+"videoId": "dQw4w9WgXcQ"
+}
+}
+}
+}
+]
+}
+}
+},
+"loggingContext": {}
+},
+"title": {
+"content": "Dislike"
+}
+}
+}
+}
+},
+{
+"listItemViewModel": {
+"accessibilityId": "id.video.share.button",
+"leadingImage": {
+"sources": [
+{
+"clientResource": {
+"imageName": "SHARE_ARROW"
+}
+}
+]
+},
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"serialCommand": {
+"commands": [
+{
+"logGestureCommand": {
+"gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+}
+},
+{
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"ignoreNavigation": true
+}
+},
+"shareEntityEndpoint": {
+"serializedShareEntity": "CgtkUXc0dzlXZ1hjUaABAQ%3D%3D",
+"sharePanelType": "SHARE_PANEL_TYPE_UNIFIED_SHARE_PANEL"
+}
+}
+}
+]
+}
+}
+},
+"loggingContext": {}
+},
+"title": {
+"content": "Share"
+}
+}
+},
+{
+"toggleableListItemViewModel": {
+"defaultListItem": {
+"listItemViewModel": {
+"accessibilityId": "id.video.add_to.button",
+"leadingImage": {
+"sources": [
+{
+"clientResource": {
+"imageName": "BOOKMARK"
+}
+}
+]
+},
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"serialCommand": {
+"commands": [
+{
+"logGestureCommand": {
+"gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+}
+},
+{
+"innertubeCommand": {}
+}
+]
+}
+}
+},
+"loggingContext": {}
+},
+"title": {
+"content": "Save"
+}
+}
+},
+"entityKey": "EgtkUXc0dzlXZ1hjUSDnASgB",
+"entitySelectorType": "TOGGLEABLE_LIST_ITEM_ENTITY_SELECTOR_TYPE_SAVE_TO_PLAYLIST_LIST_ENTITY",
+"toggledListItem": {
+"listItemViewModel": {
+"accessibilityId": "id.video.add_to.button",
+"leadingImage": {
+"sources": [
+{
+"clientResource": {
+"imageName": "PLAYLIST_ADD_CHECK"
+}
+}
+]
+},
+"rendererContext": {
+"loggingContext": {}
+},
+"title": {
+"content": "Saved"
+}
+}
+}
+}
+},
+{
+"listItemViewModel": {
+"leadingImage": {
+"sources": [
+{
+"clientResource": {
+"imageName": "FLAG"
+}
+}
+]
+},
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"serialCommand": {
+"commands": [
+{
+"logGestureCommand": {
+"gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+}
+},
+{
+"innertubeCommand": {
+"showEngagementPanelEndpoint": {
+"globalConfiguration": {
+"initialState": {
+"engagementPanelSectionListRenderer": {
+"allowedSnapStates": [
+"ENGAGEMENT_PANEL_SNAP_STATE_BELOW_THE_PLAYER"
+],
+"content": {
+"contentLoadingRenderer": {
+"useSpinner": true
+}
+},
+"header": {
+"engagementPanelTitleHeaderRenderer": {
+"visibilityButton": {
+"buttonRenderer": {
+"command": {
+"changeEngagementPanelVisibilityAction": {
+"targetId": "PAabuse_report",
+"visibility": "ENGAGEMENT_PANEL_VISIBILITY_HIDDEN"
+}
+},
+"icon": {
+"iconType": "CLOSE"
+}
+}
+}
+}
+},
+"identifier": {
+"tag": "PAabuse_report"
+},
+"resizability": "ENGAGEMENT_PANEL_RESIZABILITY_SNAP",
+"visibility": "ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"
+}
+},
+"params": "qgdxCAESC2RRdzR3OVdnWGNRGmBFZ3RrVVhjMGR6bFhaMWhqVVVBQldBQjRCWklCTWdvd0VpNW9kSFJ3Y3pvdkwya3VlWFJwYldjdVkyOXRMM1pwTDJSUmR6UjNPVmRuV0dOUkwyUmxabUYxYkhRdWFuQm4%3D"
+},
+"identifier": {
+"tag": "PAabuse_report"
+}
+}
+}
+}
+]
+}
+}
+},
+"loggingContext": {}
+},
+"title": {
+"content": "Report"
+}
+}
+}
+]
+}
+}
+}
+}
+}
+}
+}
+},
+"style": "BUTTON_VIEW_MODEL_STYLE_UNKNOWN",
+"type": "BUTTON_VIEW_MODEL_TYPE_TEXT"
+}
+},
+"forceEnablePushoverOverflowMenuItems": true,
+"overflowMenuItems": [
+{
+"toggleableListItemViewModel": {
+"defaultListItem": {
+"listItemViewModel": {
+"accessibilityId": "id.video.add_to.button",
+"leadingImage": {
+"sources": [
+{
+"clientResource": {
+"imageName": "BOOKMARK"
+}
+}
+]
+},
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"serialCommand": {
+"commands": [
+{
+"logGestureCommand": {
+"gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+}
+},
+{
+"innertubeCommand": {}
+}
+]
+}
+}
+},
+"loggingContext": {}
+},
+"title": {
+"content": "Save"
+}
+}
+},
+"entityKey": "EgtkUXc0dzlXZ1hjUSDnASgB",
+"entitySelectorType": "TOGGLEABLE_LIST_ITEM_ENTITY_SELECTOR_TYPE_SAVE_TO_PLAYLIST_LIST_ENTITY",
+"toggledListItem": {
+"listItemViewModel": {
+"accessibilityId": "id.video.add_to.button",
+"leadingImage": {
+"sources": [
+{
+"clientResource": {
+"imageName": "PLAYLIST_ADD_CHECK"
+}
+}
+]
+},
+"rendererContext": {
+"loggingContext": {}
+},
+"title": {
+"content": "Saved"
+}
+}
+}
+}
+},
+{
+"listItemViewModel": {
+"leadingImage": {
+"sources": [
+{
+"clientResource": {
+"imageName": "FLAG"
+}
+}
+]
+},
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"serialCommand": {
+"commands": [
+{
+"logGestureCommand": {
+"gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+}
+},
+{
+"innertubeCommand": {
+"showEngagementPanelEndpoint": {
+"globalConfiguration": {
+"initialState": {
+"engagementPanelSectionListRenderer": {
+"allowedSnapStates": [
+"ENGAGEMENT_PANEL_SNAP_STATE_BELOW_THE_PLAYER"
+],
+"content": {
+"contentLoadingRenderer": {
+"useSpinner": true
+}
+},
+"header": {
+"engagementPanelTitleHeaderRenderer": {
+"visibilityButton": {
+"buttonRenderer": {
+"command": {
+"changeEngagementPanelVisibilityAction": {
+"targetId": "PAabuse_report",
+"visibility": "ENGAGEMENT_PANEL_VISIBILITY_HIDDEN"
+}
+},
+"icon": {
+"iconType": "CLOSE"
+}
+}
+}
+}
+},
+"identifier": {
+"tag": "PAabuse_report"
+},
+"resizability": "ENGAGEMENT_PANEL_RESIZABILITY_SNAP",
+"visibility": "ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"
+}
+},
+"params": "qgdxCAESC2RRdzR3OVdnWGNRGmBFZ3RrVVhjMGR6bFhaMWhqVVVBQldBQjRCWklCTWdvd0VpNW9kSFJ3Y3pvdkwya3VlWFJwYldjdVkyOXRMM1pwTDJSUmR6UjNPVmRuV0dOUkwyUmxabUYxYkhRdWFuQm4%3D"
+},
+"identifier": {
+"tag": "PAabuse_report"
+}
+}
+}
+}
+]
+}
+}
+},
+"loggingContext": {}
+},
+"title": {
+"content": "Report"
+}
+}
+}
+],
+"pushoverOverflowMenuItems": [
+{
+"toggleableListItemViewModel": {
+"defaultListItem": {
+"listItemViewModel": {
+"accessibilityId": "id.video.like.button",
+"leadingImage": {
+"sources": [
+{
+"clientResource": {
+"imageName": "LIKE"
+}
+}
+]
+},
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"serialCommand": {
+"commands": [
+{
+"logGestureCommand": {
+"gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+}
+},
+{
+"innertubeCommand": {}
+}
+]
+}
+}
+},
+"loggingContext": {}
+},
+"title": {
+"content": "Like"
+}
+}
+},
+"entityKey": "EgtkUXc0dzlXZ1hjUSA-KAE%3D",
+"entitySelectorType": "TOGGLEABLE_LIST_ITEM_ENTITY_SELECTOR_TYPE_LIKE_STATUS_ENTITY_LIKE",
+"toggledListItem": {
+"listItemViewModel": {
+"accessibilityId": "id.video.like.button",
+"leadingImage": {
+"sources": [
+{
+"clientResource": {
+"imageName": "LIKE"
+}
+}
+]
+},
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"serialCommand": {
+"commands": [
+{
+"logGestureCommand": {
+"gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+}
+},
+{
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/like/removelike",
+"sendPost": true
+}
+},
+"likeEndpoint": {
+"removeLikeParams": "Cg0KC2RRdzR3OVdnWGNRGAAqDAju9drZBhCggLC6Aw%3D%3D",
+"status": "INDIFFERENT",
+"target": {
+"videoId": "dQw4w9WgXcQ"
+}
+}
+}
+}
+]
+}
+}
+},
+"loggingContext": {}
+},
+"title": {
+"content": "Like"
+}
+}
+}
+}
+},
+{
+"toggleableListItemViewModel": {
+"defaultListItem": {
+"listItemViewModel": {
+"accessibilityId": "id.video.dislike.button",
+"leadingImage": {
+"sources": [
+{
+"clientResource": {
+"imageName": "DISLIKE"
+}
+}
+]
+},
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"serialCommand": {
+"commands": [
+{
+"logGestureCommand": {
+"gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+}
+},
+{
+"innertubeCommand": {}
+}
+]
+}
+}
+},
+"loggingContext": {}
+},
+"title": {
+"content": "Dislike"
+}
+}
+},
+"entityKey": "EgtkUXc0dzlXZ1hjUSA-KAE%3D",
+"entitySelectorType": "TOGGLEABLE_LIST_ITEM_ENTITY_SELECTOR_TYPE_LIKE_STATUS_ENTITY_DISLIKE",
+"toggledListItem": {
+"listItemViewModel": {
+"accessibilityId": "id.video.dislike.button",
+"leadingImage": {
+"sources": [
+{
+"clientResource": {
+"imageName": "DISLIKE_SELECTED"
+}
+}
+]
+},
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"serialCommand": {
+"commands": [
+{
+"logGestureCommand": {
+"gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+}
+},
+{
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/like/removelike",
+"sendPost": true
+}
+},
+"likeEndpoint": {
+"removeLikeParams": "Cg0KC2RRdzR3OVdnWGNRGAAqDAju9drZBhCgn7O6Aw%3D%3D",
+"status": "INDIFFERENT",
+"target": {
+"videoId": "dQw4w9WgXcQ"
+}
+}
+}
+}
+]
+}
+}
+},
+"loggingContext": {}
+},
+"title": {
+"content": "Dislike"
+}
+}
+}
+}
+},
+{
+"listItemViewModel": {
+"accessibilityId": "id.video.share.button",
+"leadingImage": {
+"sources": [
+{
+"clientResource": {
+"imageName": "SHARE_ARROW"
+}
+}
+]
+},
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"serialCommand": {
+"commands": [
+{
+"logGestureCommand": {
+"gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+}
+},
+{
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"ignoreNavigation": true
+}
+},
+"shareEntityEndpoint": {
+"serializedShareEntity": "CgtkUXc0dzlXZ1hjUaABAQ%3D%3D",
+"sharePanelType": "SHARE_PANEL_TYPE_UNIFIED_SHARE_PANEL"
+}
+}
+}
+]
+}
+}
+},
+"loggingContext": {}
+},
+"title": {
+"content": "Share"
+}
+}
+}
+]
+}
+}
+}
+],
+"channelBar": {
+"compactChannelBarViewModel": {
+"channelBarHeader": {
+"channelBarHeaderViewModel": {
+"avatar": {
+"avatarViewModel": {
+"avatarImageSize": "AVATAR_SIZE_S",
+"image": {
+"sources": [
+{
+"url": "https://yt3.ggpht.com/Od7ZmAf1AgokI-aygRM5iE01svBlRo-FKTWycN8WQVX5IM4fZ-TUTbB8q7vEXI9tEP9l2NdOeuE=s88-c-k-c0x00ffffff-no-rj"
+}
+]
+}
+}
+},
+"onTap": {
+"innertubeCommand": {
+"browseEndpoint": {
+"browseId": "UCuAXFkgsw1L7xaCfnd5JJOw",
+"canonicalBaseUrl": "/@RickAstleyYT"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@RickAstleyYT",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+}
+},
+"showSubtitle": true,
+"style": "CHANNEL_BAR_HEADER_STYLE_SHOW_ONLY_AVATAR",
+"subtitle": "4.57M",
+"title": "Rick Astley",
+"titleAccessibilityText": "Rick Astley 4.57M subscribers"
+}
+},
+"channelBarStyle": "CHANNEL_BAR_STYLE_AVATAR_ONLY_WITH_ACTIONS",
+"compactChannelBarAnimatedButtonsData": {
+"enableCompactChannelBarInnerRefactor": false
+},
+"enableCompactChannelBarInnerRefactor": false,
+"height": 48,
+"subscribeButton": {
+"subscribeButtonViewModel": {
+"backgroundStyle": "SUBSCRIBE_BUTTON_VIEW_MODEL_BACKGROUND_STYLE_UNKNOWN",
+"buttonStyle": {
+"buttonSize": "SUBSCRIBE_BUTTON_VIEW_MODEL_SIZE_XSMALL",
+"subscribeButtonAnimationStyle": "SUBSCRIBE_BUTTON_VIEW_MODEL_ANIMATION_STYLE_CAIRO",
+"subscribedStateStyle": "SUBSCRIBE_BUTTON_VIEW_MODEL_SUBSCRIBED_STATE_STYLE_UNKNOWN",
+"unsubscribedStateStyle": "SUBSCRIBE_BUTTON_VIEW_MODEL_UNSUBSCRIBED_STATE_STYLE_PILL"
+},
+"channelId": "UCuAXFkgsw1L7xaCfnd5JJOw",
+"disableNotificationBell": true,
+"disableSubscribeButton": false,
+"enableSubscribeButtonPostClickAnimation": true,
+"isSignedOut": true,
+"stateEntityStoreKey": "EhhVQ3VBWEZrZ3N3MUw3eGFDZm5kNUpKT3cgMygB",
+"subscribeButtonContent": {
+"accessibilityText": "Subscribe to Rick Astley.",
+"buttonText": "Subscribe",
+"imageName": "ic_video_youtube",
+"onTapCommand": {
+"innertubeCommand": {}
+},
+"subscribeState": {
+"key": "EhhVQ3VBWEZrZ3N3MUw3eGFDZm5kNUpKT3cgMygB",
+"subscribed": false
+}
+},
+"unsubscribeButtonContent": {
+"accessibilityText": "Unsubscribe from Rick Astley.",
+"buttonText": "Subscribed",
+"imageName": "ic_video_youtube",
+"onTapCommand": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"sendPost": true
+}
+},
+"signalServiceEndpoint": {
+"actions": [
+{
+"openPopupAction": {
+"popup": {
+"confirmDialogRenderer": {
+"cancelButton": {
+"buttonRenderer": {
+"isDisabled": false,
+"size": "SIZE_DEFAULT",
+"style": "STYLE_TEXT",
+"text": {
+"runs": [
+{
+"text": "Cancel"
+}
+]
+}
+}
+},
+"confirmButton": {
+"buttonRenderer": {
+"isDisabled": false,
+"serviceEndpoint": {
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/subscription/unsubscribe",
+"sendPost": true
+}
+},
+"unsubscribeEndpoint": {
+"channelIds": [
+"UCuAXFkgsw1L7xaCfnd5JJOw"
+],
+"params": "CgIIAxILZFF3NHc5V2dYY1EYAA%3D%3D"
+}
+},
+"size": "SIZE_DEFAULT",
+"style": "STYLE_BRAND",
+"text": {
+"runs": [
+{
+"text": "Unsubscribe"
+}
+]
+}
+}
+},
+"dialogMessages": [
+{
+"runs": [
+{
+"text": "Unsubscribe from "
+},
+{
+"text": "Rick Astley"
+},
+{
+"text": "?"
+}
+]
+}
+],
+"primaryIsCancel": false
+}
+},
+"popupType": "DIALOG"
+}
+}
+],
+"signal": "CLIENT_SIGNAL"
+}
+}
+},
+"subscribeState": {
+"key": "EhhVQ3VBWEZrZ3N3MUw3eGFDZm5kNUpKT3cgMygB",
+"subscribed": true
+}
+}
+}
+}
+}
+},
+"experiments": {
+"disableAssistantPushover": false,
+"enableCompactifyVabMarginStartAdjustment": true,
+"useChannelAnimatedButtonsInActionBar": false
+}
+}
+}
+],
+"videoId": "dQw4w9WgXcQ"
+}
+}
+],
+"continuations": [
+{
+"reloadContinuationData": {
+"continuation": "CAASDRILZFF3NHc5V2dYY1EYAQ%3D%3D"
+}
+}
+]
+}
+}
+}
+},
+"engagementPanels": [
+{
+"engagementPanelSectionListRenderer": {
+"content": {
+"sectionListRenderer": {
+"contents": [
+{
+"itemSectionRenderer": {
+"contents": [
+{
+"continuationItemRenderer": {
+"continuationEndpoint": {
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/next",
+"sendPost": true
+}
+},
+"continuationCommand": {
+"request": "CONTINUATION_REQUEST_TYPE_WATCH_NEXT",
+"token": "Eg0SC2RRdzR3OVdnWGNRGAYyWCIxIgtkUXc0dzlXZ1hjUTAAeAKqAhpVZ3lXNGtmdzRJZUlQMlNWUDZONEFhQUJBZ_ADATABQiFlbmdhZ2VtZW50LXBhbmVsLWNvbW1lbnRzLXNlY3Rpb24%3D"
+}
+},
+"trigger": "CONTINUATION_TRIGGER_ON_ITEM_SHOWN"
+}
+}
+],
+"sectionIdentifier": "comment-item-section",
+"targetId": "engagement-panel-comments-section"
+}
+}
+]
+}
+},
+"header": {
+"engagementPanelTitleHeaderRenderer": {
+"contextualInfo": {
+"runs": [
+{
+"text": "2.4M"
+}
+]
+},
+"title": {
+"runs": [
+{
+"text": "Comments"
+}
+]
+},
+"visibilityButton": {
+"buttonRenderer": {
+"command": {
+"hideEngagementPanelEndpoint": {
+"panelIdentifier": "engagement-panel-comments-section"
+}
+},
+"icon": {
+"iconType": "CLOSE"
+},
+"size": "SIZE_DEFAULT",
+"style": "STYLE_DEFAULT"
+}
+}
+}
+},
+"panelIdentifier": "engagement-panel-comments-section",
+"resizability": "ENGAGEMENT_PANEL_RESIZABILITY_NOT_RESIZABLE",
+"targetId": "engagement-panel-comments-section",
+"veType": 76278,
+"visibility": "ENGAGEMENT_PANEL_VISIBILITY_HIDDEN"
+}
+},
+{
+"engagementPanelSectionListRenderer": {
+"content": {
+"structuredDescriptionContentRenderer": {
+"items": [
+{
+"videoDescriptionHeaderRenderer": {
+"backgroundColorStyle": "BACKGROUND_COLOR_STYLE_COLOR_SAMPLED_ADDITIVE",
+"channel": {
+"runs": [
+{
+"text": "Rick Astley"
+}
+]
+},
+"channelNavigationEndpoint": {
+"browseEndpoint": {
+"browseId": "UCuAXFkgsw1L7xaCfnd5JJOw",
+"canonicalBaseUrl": "/@RickAstleyYT"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@RickAstleyYT",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+},
+"channelThumbnail": {
+"thumbnails": [
+{
+"url": "https://yt3.ggpht.com/Od7ZmAf1AgokI-aygRM5iE01svBlRo-FKTWycN8WQVX5IM4fZ-TUTbB8q7vEXI9tEP9l2NdOeuE=s88-c-k-c0x00ffffff-no-rj"
+}
+]
+},
+"clickableMetadataButtons": [
+{
+"buttonViewModel": {
+"accessibilityText": "#RickAstley",
+"buttonSize": "BUTTON_VIEW_MODEL_SIZE_COMPACT",
+"isFullWidth": false,
+"onTap": {
+"innertubeCommand": {
+"browseEndpoint": {
+"browseId": "FEhashtag",
+"params": "6gUOCgpyaWNrYXN0bGV5GAE%3D"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 6827,
+"url": "/hashtag/rickastley",
+"webPageType": "WEB_PAGE_TYPE_BROWSE"
+}
+}
+}
+},
+"state": "BUTTON_VIEW_MODEL_STATE_ACTIVE",
+"style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+"title": "#RickAstley",
+"type": "BUTTON_VIEW_MODEL_TYPE_TONAL"
+}
+},
+{
+"buttonViewModel": {
+"accessibilityText": "#NeverGonnaGiveYouUp",
+"buttonSize": "BUTTON_VIEW_MODEL_SIZE_COMPACT",
+"isFullWidth": false,
+"onTap": {
+"innertubeCommand": {
+"browseEndpoint": {
+"browseId": "FEhashtag",
+"params": "6gUXChNuZXZlcmdvbm5hZ2l2ZXlvdXVwGAE%3D"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 6827,
+"url": "/hashtag/nevergonnagiveyouup",
+"webPageType": "WEB_PAGE_TYPE_BROWSE"
+}
+}
+}
+},
+"state": "BUTTON_VIEW_MODEL_STATE_ACTIVE",
+"style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+"title": "#NeverGonnaGiveYouUp",
+"type": "BUTTON_VIEW_MODEL_TYPE_TONAL"
+}
+},
+{
+"buttonViewModel": {
+"accessibilityText": "#OfficialMusicVideo",
+"buttonSize": "BUTTON_VIEW_MODEL_SIZE_COMPACT",
+"isFullWidth": false,
+"onTap": {
+"innertubeCommand": {
+"browseEndpoint": {
+"browseId": "FEhashtag",
+"params": "6gUWChJvZmZpY2lhbG11c2ljdmlkZW8YAQ%3D%3D"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 6827,
+"url": "/hashtag/officialmusicvideo",
+"webPageType": "WEB_PAGE_TYPE_BROWSE"
+}
+}
+}
+},
+"state": "BUTTON_VIEW_MODEL_STATE_ACTIVE",
+"style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+"title": "#OfficialMusicVideo",
+"type": "BUTTON_VIEW_MODEL_TYPE_TONAL"
+}
+}
+],
+"enableClickableMetadataColorSampledText": false,
+"factoid": [
+{
+"sentimentFactoidRenderer": {
+"factoidIfDisliked": {
+"factoidRenderer": {
+"accessibilityText": "19 million likes",
+"backgroundColorStyle": "BACKGROUND_COLOR_STYLE_COLOR_SAMPLED_ADDITIVE",
+"enableColorSampledText": false,
+"label": {
+"runs": [
+{
+"text": "Likes"
+}
+]
+},
+"position": "FACTOID_POSITION_FIRST",
+"value": {
+"runs": [
+{
+"text": "19M"
+}
+]
+}
+}
+},
+"factoidIfIndifferent": {
+"factoidRenderer": {
+"accessibilityText": "19 million likes",
+"backgroundColorStyle": "BACKGROUND_COLOR_STYLE_COLOR_SAMPLED_ADDITIVE",
+"enableColorSampledText": false,
+"label": {
+"runs": [
+{
+"text": "Likes"
+}
+]
+},
+"position": "FACTOID_POSITION_FIRST",
+"value": {
+"runs": [
+{
+"text": "19M"
+}
+]
+}
+}
+},
+"factoidIfLiked": {
+"factoidRenderer": {
+"accessibilityText": "19 million likes",
+"backgroundColorStyle": "BACKGROUND_COLOR_STYLE_COLOR_SAMPLED_ADDITIVE",
+"enableColorSampledText": false,
+"label": {
+"runs": [
+{
+"text": "Likes"
+}
+]
+},
+"position": "FACTOID_POSITION_FIRST",
+"value": {
+"runs": [
+{
+"text": "19M"
+}
+]
+}
+}
+},
+"likeCountEntity": {
+"key": "unset_like_count_entity_key"
+},
+"likeStatusEntity": {
+"key": "EgtkUXc0dzlXZ1hjUSA-KAE%3D",
+"likeStatus": "INDIFFERENT"
+}
+}
+},
+{
+"factoidRenderer": {
+"accessibilityText": "1,851,662,130 views",
+"backgroundColorStyle": "BACKGROUND_COLOR_STYLE_COLOR_SAMPLED_ADDITIVE",
+"enableColorSampledText": false,
+"label": {
+"runs": [
+{
+"text": "Views"
+}
+]
+},
+"value": {
+"runs": [
+{
+"text": "1,851,662,130"
+}
+]
+}
+}
+},
+{
+"factoidRenderer": {
+"accessibilityText": "Oct 24, 2009",
+"backgroundColorStyle": "BACKGROUND_COLOR_STYLE_COLOR_SAMPLED_ADDITIVE",
+"enableColorSampledText": false,
+"label": {
+"runs": [
+{
+"text": "Oct 24"
+}
+]
+},
+"position": "FACTOID_POSITION_LAST",
+"value": {
+"runs": [
+{
+"text": "2009"
+}
+]
+}
+}
+}
+],
+"publishDate": {
+"runs": [
+{
+"text": "Oct 24, 2009"
+}
+]
+},
+"title": {
+"runs": [
+{
+"text": "Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)"
+}
+]
+},
+"views": {
+"runs": [
+{
+"text": "1,851,662,130 views"
+}
+]
+}
+}
+},
+{
+"expandableVideoDescriptionBodyRenderer": {
+"attributedDescriptionBodyText": {
+"commandRuns": [
+{
+"length": 16,
+"onTap": {
+"innertubeCommand": {
+"browseEndpoint": {
+"browseId": "FEhashtag",
+"params": "6gUTCg9yaWNrYXN0bGV5bmV2ZXIYAQ%3D%3D"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 6827,
+"url": "/hashtag/rickastleynever",
+"webPageType": "WEB_PAGE_TYPE_BROWSE"
+}
+}
+}
+},
+"startIndex": 180
+},
+{
+"length": 20,
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hZ2VnUExEM2c0OFBLekxrUXBsak9oT3xBTnNnTVlRejVTamgwVGpGQUtwSmNXSWdUcjgyXzNtQmdISDJBV3BwUDIzcTFJY1RNMmdmZmpmOWJocDBienJzVnEyXzJ6WWd5S2VrdmU5djFBNTZyeDNhbURsWXpWVmt2UVRv&q=https%3A%2F%2Flinktr.ee%2Frickastleynever&v=dQw4w9WgXcQ",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"nofollow": true,
+"target": "TARGET_NEW_WINDOW",
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hZ2VnUExEM2c0OFBLekxrUXBsak9oT3xBTnNnTVlRejVTamgwVGpGQUtwSmNXSWdUcjgyXzNtQmdISDJBV3BwUDIzcTFJY1RNMmdmZmpmOWJocDBienJzVnEyXzJ6WWd5S2VrdmU5djFBNTZyeDNhbURsWXpWVmt2UVRv&q=https%3A%2F%2Flinktr.ee%2Frickastleynever&v=dQw4w9WgXcQ"
+}
+}
+},
+"startIndex": 197
+},
+{
+"length": 20,
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1haE43MGktaFY3WnVYazNkSzRLeWhKd3xBTnNnTVlRcWxLbVJycnpfdjFzYm9ldmRVQWVSbTFJMmdfSVFMa0VodWxNemlBQUhRcmJWdGNBY2pQamM2OGJwUnpxWUlCbGs3eWZySm05OU1pZ25JaVdHQncwSE9wV2x5SDBC&q=https%3A%2F%2FRickAstley.lnk.to%2FYTSubID&v=dQw4w9WgXcQ",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"nofollow": true,
+"target": "TARGET_NEW_WINDOW",
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1haE43MGktaFY3WnVYazNkSzRLeWhKd3xBTnNnTVlRcWxLbVJycnpfdjFzYm9ldmRVQWVSbTFJMmdfSVFMa0VodWxNemlBQUhRcmJWdGNBY2pQamM2OGJwUnpxWUlCbGs3eWZySm05OU1pZ25JaVdHQncwSE9wV2x5SDBC&q=https%3A%2F%2FRickAstley.lnk.to%2FYTSubID&v=dQw4w9WgXcQ"
+}
+}
+},
+"startIndex": 972
+},
+{
+"length": 20,
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1haFRONml3UzBvTUtFVzhDVFVjeXNIdnxBTnNnTVlUWXpPMXEtOURISllldTdQY0lnaTRNSnFROUlMaVplekJjQnNCRW5mOU45TG1SOEFsbVZuOFp4ejBhM3M0WmFfNjZKVFlzVEw0RjFLa2lzdDRVWVl0X0o4aDRhLW9N&q=https%3A%2F%2FRickAstley.lnk.to%2FFBFollowID&v=dQw4w9WgXcQ",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"nofollow": true,
+"target": "TARGET_NEW_WINDOW",
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1haFRONml3UzBvTUtFVzhDVFVjeXNIdnxBTnNnTVlUWXpPMXEtOURISllldTdQY0lnaTRNSnFROUlMaVplekJjQnNCRW5mOU45TG1SOEFsbVZuOFp4ejBhM3M0WmFfNjZKVFlzVEw0RjFLa2lzdDRVWVl0X0o4aDRhLW9N&q=https%3A%2F%2FRickAstley.lnk.to%2FFBFollowID&v=dQw4w9WgXcQ"
+}
+}
+},
+"startIndex": 1024
+},
+{
+"length": 20,
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1haWU0VFBkM3ZqMklYc1Z6X0pBdmtpRXxBTnNnTVlRUnZrTWdLZ20yd3l6aHBTNlg3WEJDWVNkZl9HZE5Ya01jTGQ0b1V4S1hfc1RNbVZwSmxqS1k0ZXBSSXk2RTJhdTJ3dUxzRmk2V0Q4NjEwMmlGQVpvSWRyVWl6ZzZR&q=https%3A%2F%2FRickAstley.lnk.to%2FTwitterID&v=dQw4w9WgXcQ",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"nofollow": true,
+"target": "TARGET_NEW_WINDOW",
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1haWU0VFBkM3ZqMklYc1Z6X0pBdmtpRXxBTnNnTVlRUnZrTWdLZ20yd3l6aHBTNlg3WEJDWVNkZl9HZE5Ya01jTGQ0b1V4S1hfc1RNbVZwSmxqS1k0ZXBSSXk2RTJhdTJ3dUxzRmk2V0Q4NjEwMmlGQVpvSWRyVWl6ZzZR&q=https%3A%2F%2FRickAstley.lnk.to%2FTwitterID&v=dQw4w9WgXcQ"
+}
+}
+},
+"startIndex": 1055
+},
+{
+"length": 20,
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hZ2gtR0RZOUFpaWw0UkZJYXNuQ3Fic3xBTnNnTVlTeTQ3eWZ4bEIwendCU1BJNjVvTUpIMzZ1TVZHb2JETGpkSEZqajFLbXRFUS1Dd2ZCRkdvdXgwc3djTjBFMldXNGRZeDEwQmIzMEtDLS1mcWI1QmNQQzl0U3l3eXpX&q=https%3A%2F%2FRickAstley.lnk.to%2FInstagramID&v=dQw4w9WgXcQ",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"nofollow": true,
+"target": "TARGET_NEW_WINDOW",
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hZ2gtR0RZOUFpaWw0UkZJYXNuQ3Fic3xBTnNnTVlTeTQ3eWZ4bEIwendCU1BJNjVvTUpIMzZ1TVZHb2JETGpkSEZqajFLbXRFUS1Dd2ZCRkdvdXgwc3djTjBFMldXNGRZeDEwQmIzMEtDLS1mcWI1QmNQQzl0U3l3eXpX&q=https%3A%2F%2FRickAstley.lnk.to%2FInstagramID&v=dQw4w9WgXcQ"
+}
+}
+},
+"startIndex": 1088
+},
+{
+"length": 20,
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1haWNtRHNCSGEtbEFpMjE4WFY2VGIxZHxBTnNnTVlTREVIemFmemlvZTFUMlVwcE5lTUdqXzk2R01JZ0tmeTc0ZWxjVzFoQ21iMmEwNm1EUnFUc0dSdTNYdllUN0VPZ1lRU2J1SVY0Z25qaVRYTzRvTlBjSmZZbVE1V2l3&q=https%3A%2F%2FRickAstley.lnk.to%2FstoreID&v=dQw4w9WgXcQ",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"nofollow": true,
+"target": "TARGET_NEW_WINDOW",
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1haWNtRHNCSGEtbEFpMjE4WFY2VGIxZHxBTnNnTVlTREVIemFmemlvZTFUMlVwcE5lTUdqXzk2R01JZ0tmeTc0ZWxjVzFoQ21iMmEwNm1EUnFUc0dSdTNYdllUN0VPZ1lRU2J1SVY0Z25qaVRYTzRvTlBjSmZZbVE1V2l3&q=https%3A%2F%2FRickAstley.lnk.to%2FstoreID&v=dQw4w9WgXcQ"
+}
+}
+},
+"startIndex": 1119
+},
+{
+"length": 20,
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hZ1NUSU05S3MySVJhdDNFLVdDR1B4Z3xBTnNnTVlSWkpMd0stQmpNaU1JOTBGZ0VPX1Y5SDhVcVE2TGFuMEc1ZXRYeVNTYkZUdnU0bUVUZHp2eGpPcnhkLW5Kc3J4OUwyTHlhUTV4NzIxNE1fbGt2a0hkOWpvQVlhM0dn&q=https%3A%2F%2FRickAstley.lnk.to%2FTikTokID&v=dQw4w9WgXcQ",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"nofollow": true,
+"target": "TARGET_NEW_WINDOW",
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hZ1NUSU05S3MySVJhdDNFLVdDR1B4Z3xBTnNnTVlSWkpMd0stQmpNaU1JOTBGZ0VPX1Y5SDhVcVE2TGFuMEc1ZXRYeVNTYkZUdnU0bUVUZHp2eGpPcnhkLW5Kc3J4OUwyTHlhUTV4NzIxNE1fbGt2a0hkOWpvQVlhM0dn&q=https%3A%2F%2FRickAstley.lnk.to%2FTikTokID&v=dQw4w9WgXcQ"
+}
+}
+},
+"startIndex": 1149
+},
+{
+"length": 20,
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hajlMOE1YYUw2LVZHcE1aSXNGbEt0S3xBTnNnTVlUZFRKWmxRNmlTZ1ppa2dWdVFZVUZ6VDhEZVNIQXhMT1FGU0IwWkNkWFF5QzVIeXZaYVcxTXhaNDJrYWtwa2RBekx2MEZicm11enRoTk5yVzRCRXNleUZnQVVFQXBF&q=https%3A%2F%2FRickAstley.lnk.to%2FSpotifyID&v=dQw4w9WgXcQ",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"nofollow": true,
+"target": "TARGET_NEW_WINDOW",
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hajlMOE1YYUw2LVZHcE1aSXNGbEt0S3xBTnNnTVlUZFRKWmxRNmlTZ1ppa2dWdVFZVUZ6VDhEZVNIQXhMT1FGU0IwWkNkWFF5QzVIeXZaYVcxTXhaNDJrYWtwa2RBekx2MEZicm11enRoTk5yVzRCRXNleUZnQVVFQXBF&q=https%3A%2F%2FRickAstley.lnk.to%2FSpotifyID&v=dQw4w9WgXcQ"
+}
+}
+},
+"startIndex": 1203
+},
+{
+"length": 20,
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hamdCUkRrVkppSXN5MVptQUVlNExFcXxBTnNnTVlSZjgtSVQycjl1WGhjWndsTElyQUxDcG8tS01tc0pna2hDX2Q2MDZDdV9oTTdvVVYzamdzaU5sUy1nZ1FkVDNRcktMWmJXMWNaclZWMDNaZnMyeWtwQ1pYSGhfYzcy&q=https%3A%2F%2FRickAstley.lnk.to%2FAppleMusicID&v=dQw4w9WgXcQ",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"nofollow": true,
+"target": "TARGET_NEW_WINDOW",
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hamdCUkRrVkppSXN5MVptQUVlNExFcXxBTnNnTVlSZjgtSVQycjl1WGhjWndsTElyQUxDcG8tS01tc0pna2hDX2Q2MDZDdV9oTTdvVVYzamdzaU5sUy1nZ1FkVDNRcktMWmJXMWNaclZWMDNaZnMyeWtwQ1pYSGhfYzcy&q=https%3A%2F%2FRickAstley.lnk.to%2FAppleMusicID&v=dQw4w9WgXcQ"
+}
+}
+},
+"startIndex": 1238
+},
+{
+"length": 20,
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hZ0x0MlROckJkUV9Da21kc3lQMEtHR3xBTnNnTVlSU1lQU3NYMWJScDBUQXRiWk1PQlUyWjJNQzd4QU1CeE9rbXl1ODJTN1M1a2UtZHlrM2JYM1o4VHZPWlZUOHVwaDlnRkxEUlUzVkNfTkVrcEF3cXlDVGpMU0tLUlc3&q=https%3A%2F%2FRickAstley.lnk.to%2FAmazonMusicID&v=dQw4w9WgXcQ",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"nofollow": true,
+"target": "TARGET_NEW_WINDOW",
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hZ0x0MlROckJkUV9Da21kc3lQMEtHR3xBTnNnTVlSU1lQU3NYMWJScDBUQXRiWk1PQlUyWjJNQzd4QU1CeE9rbXl1ODJTN1M1a2UtZHlrM2JYM1o4VHZPWlZUOHVwaDlnRkxEUlUzVkNfTkVrcEF3cXlDVGpMU0tLUlc3&q=https%3A%2F%2FRickAstley.lnk.to%2FAmazonMusicID&v=dQw4w9WgXcQ"
+}
+}
+},
+"startIndex": 1274
+},
+{
+"length": 20,
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hZ21nZ0NqZkZsNnEtVmZFLWNqZEpVcXxBTnNnTVlTRkl1NEkzYkRXOWpSVV9SM3lOZVR5eWdrQnRjU0FMblljNnE0cklDcW1LUzhURmxyeDM2ekZlT1hiSWVKYXQwVm9pU0ZDYklmcktXVm03SnhRQU5icXdBcFRKengz&q=https%3A%2F%2FRickAstley.lnk.to%2FDeezerID&v=dQw4w9WgXcQ",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"nofollow": true,
+"target": "TARGET_NEW_WINDOW",
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hZ21nZ0NqZkZsNnEtVmZFLWNqZEpVcXxBTnNnTVlTRkl1NEkzYkRXOWpSVV9SM3lOZVR5eWdrQnRjU0FMblljNnE0cklDcW1LUzhURmxyeDM2ekZlT1hiSWVKYXQwVm9pU0ZDYklmcktXVm03SnhRQU5icXdBcFRKengz&q=https%3A%2F%2FRickAstley.lnk.to%2FDeezerID&v=dQw4w9WgXcQ"
+}
+}
+},
+"startIndex": 1304
+},
+{
+"length": 11,
+"onTap": {
+"innertubeCommand": {
+"browseEndpoint": {
+"browseId": "FEhashtag",
+"params": "6gUOCgpyaWNrYXN0bGV5GAE%3D"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 6827,
+"url": "/hashtag/rickastley",
+"webPageType": "WEB_PAGE_TYPE_BROWSE"
+}
+}
+}
+},
+"startIndex": 2132
+},
+{
+"length": 20,
+"onTap": {
+"innertubeCommand": {
+"browseEndpoint": {
+"browseId": "FEhashtag",
+"params": "6gUXChNuZXZlcmdvbm5hZ2l2ZXlvdXVwGAE%3D"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 6827,
+"url": "/hashtag/nevergonnagiveyouup",
+"webPageType": "WEB_PAGE_TYPE_BROWSE"
+}
+}
+}
+},
+"startIndex": 2144
+},
+{
+"length": 24,
+"onTap": {
+"innertubeCommand": {
+"browseEndpoint": {
+"browseId": "FEhashtag",
+"params": "6gUbChd3aGVuZXZlcnlvdW5lZWRzb21lYm9keRgB"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 6827,
+"url": "/hashtag/wheneveryouneedsomebody",
+"webPageType": "WEB_PAGE_TYPE_BROWSE"
+}
+}
+}
+},
+"startIndex": 2165
+},
+{
+"length": 19,
+"onTap": {
+"innertubeCommand": {
+"browseEndpoint": {
+"browseId": "FEhashtag",
+"params": "6gUWChJvZmZpY2lhbG11c2ljdmlkZW8YAQ%3D%3D"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 6827,
+"url": "/hashtag/officialmusicvideo",
+"webPageType": "WEB_PAGE_TYPE_BROWSE"
+}
+}
+}
+},
+"startIndex": 2190
+}
+],
+"content": "The official video for “Never Gonna Give You Up” by Rick Astley. \n\nNever: The Autobiography 📚 OUT NOW! \nFollow this link to get your copy and listen to Rick’s ‘Never’ playlist ❤️ #RickAstleyNever\nhttps://linktr.ee...\n\n“Never Gonna Give You Up” was a global smash on its release in July 1987, topping the charts in 25 countries including Rick’s native UK and the US Billboard Hot 100.  It also won the Brit Award for Best single in 1988. Stock Aitken and Waterman wrote and produced the track which was the lead-off single and lead track from Rick’s debut LP “Whenever You Need Somebody”.  The album was itself a UK number one and would go on to sell over 15 million copies worldwide.\n\nThe legendary video was directed by Simon West – who later went on to make Hollywood blockbusters such as Con Air, Lara Croft – Tomb Raider and The Expendables 2.  The video passed the 1bn YouTube views milestone on 28 July 2021.\n\nSubscribe to the official Rick Astley YouTube channel: https://RickAstle...\n\nFollow Rick Astley:\nFacebook: https://RickAstle... \nTwitter: https://RickAstle... \nInstagram: https://RickAstle... \nWebsite: https://RickAstle... \nTikTok: https://RickAstle...\n\nListen to Rick Astley:\nSpotify: https://RickAstle... \nApple Music: https://RickAstle... \nAmazon Music: https://RickAstle... \nDeezer: https://RickAstle... \n\nLyrics:\nWe’re no strangers to love\nYou know the rules and so do I\nA full commitment’s what I’m thinking of\nYou wouldn’t get this from any other guy\n\nI just wanna tell you how I’m feeling\nGotta make you understand\n\nNever gonna give you up\nNever gonna let you down\nNever gonna run around and desert you\nNever gonna make you cry\nNever gonna say goodbye\nNever gonna tell a lie and hurt you\n\nWe’ve known each other for so long\nYour heart’s been aching but you’re too shy to say it\nInside we both know what’s been going on\nWe know the game and we’re gonna play it\n\nAnd if you ask me how I’m feeling\nDon’t tell me you’re too blind to see\n\nNever gonna give you up\nNever gonna let you down\nNever gonna run around and desert you\nNever gonna make you cry\nNever gonna say goodbye\nNever gonna tell a lie and hurt you\n\n#RickAstley #NeverGonnaGiveYouUp #WheneverYouNeedSomebody #OfficialMusicVideo"
+},
+"backgroundColorStyle": "BACKGROUND_COLOR_STYLE_COLOR_SAMPLED_ADDITIVE",
+"colorSampledDescriptionBodyText": {
+"commandRuns": [
+{
+"length": 16,
+"onTap": {
+"innertubeCommand": {
+"browseEndpoint": {
+"browseId": "FEhashtag",
+"params": "6gUTCg9yaWNrYXN0bGV5bmV2ZXIYAQ%3D%3D"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 6827,
+"url": "/hashtag/rickastleynever",
+"webPageType": "WEB_PAGE_TYPE_BROWSE"
+}
+}
+}
+},
+"startIndex": 180
+},
+{
+"length": 20,
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hZ0p0aVoyQi1VVDduZ2RWaUo4WlFfQ3xBTnNnTVlSOVM1aE1lSDhIakVqMXFuYUFjQ3B3OXRqZFVUY2Q2S0ZOTU1NdXptblU0c0xQWkQwVnpIYm1vRVdKWUxzT3doSXpYX2VKSFo4ZGxpdm44NVRZZXJrUWprOWFCTzRT&q=https%3A%2F%2Flinktr.ee%2Frickastleynever&v=dQw4w9WgXcQ",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"nofollow": true,
+"target": "TARGET_NEW_WINDOW",
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hZ0p0aVoyQi1VVDduZ2RWaUo4WlFfQ3xBTnNnTVlSOVM1aE1lSDhIakVqMXFuYUFjQ3B3OXRqZFVUY2Q2S0ZOTU1NdXptblU0c0xQWkQwVnpIYm1vRVdKWUxzT3doSXpYX2VKSFo4ZGxpdm44NVRZZXJrUWprOWFCTzRT&q=https%3A%2F%2Flinktr.ee%2Frickastleynever&v=dQw4w9WgXcQ"
+}
+}
+},
+"startIndex": 197
+},
+{
+"length": 20,
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1haVZoOXVtUEhyR0o2VDh2cDZxNHpBSnxBTnNnTVlUdEtrSXN1ZlhPX1hhb1BUYXltY3BnUHFuUzhMQk1YbFNtX2RQdmVIX1o5dXg3dVJYY1FjbWFmLUNGOUdtSGdndnAydW5fdDg4bUNRYVZqMWRQc2pmRmozMU1rbWda&q=https%3A%2F%2FRickAstley.lnk.to%2FYTSubID&v=dQw4w9WgXcQ",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"nofollow": true,
+"target": "TARGET_NEW_WINDOW",
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1haVZoOXVtUEhyR0o2VDh2cDZxNHpBSnxBTnNnTVlUdEtrSXN1ZlhPX1hhb1BUYXltY3BnUHFuUzhMQk1YbFNtX2RQdmVIX1o5dXg3dVJYY1FjbWFmLUNGOUdtSGdndnAydW5fdDg4bUNRYVZqMWRQc2pmRmozMU1rbWda&q=https%3A%2F%2FRickAstley.lnk.to%2FYTSubID&v=dQw4w9WgXcQ"
+}
+}
+},
+"startIndex": 972
+},
+{
+"length": 20,
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1haDJ6bjV4dGpxTjVsVlhpOGx5dUlOb3xBTnNnTVlURHJyem52SkUzdmc0TnowaTZEdFpfbGs1YlpTQnNObnUzNVRkc1djRjkzeElmZS1PTDF1TlhuUmpkc3RqTVQ1NzNvUFNyNjViMnd6bEZQOExIQVk0bGxYamk2M0pq&q=https%3A%2F%2FRickAstley.lnk.to%2FFBFollowID&v=dQw4w9WgXcQ",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"nofollow": true,
+"target": "TARGET_NEW_WINDOW",
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1haDJ6bjV4dGpxTjVsVlhpOGx5dUlOb3xBTnNnTVlURHJyem52SkUzdmc0TnowaTZEdFpfbGs1YlpTQnNObnUzNVRkc1djRjkzeElmZS1PTDF1TlhuUmpkc3RqTVQ1NzNvUFNyNjViMnd6bEZQOExIQVk0bGxYamk2M0pq&q=https%3A%2F%2FRickAstley.lnk.to%2FFBFollowID&v=dQw4w9WgXcQ"
+}
+}
+},
+"startIndex": 1024
+},
+{
+"length": 20,
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hZ2hMSlNxa19HQ3FOMkN1SmVUNXk1WHxBTnNnTVlUclJPR3NyMVhXNS1JMkdrWEs1OEJlMDBHZVpwSjJaUHRmLW5vMUtqQWpCNkV0NDRpMUpNLUxPSWhSWDVidmZEelBmcDFSZkM3TGJlSmdlZXRpbWtfakhQcUFsVDdR&q=https%3A%2F%2FRickAstley.lnk.to%2FTwitterID&v=dQw4w9WgXcQ",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"nofollow": true,
+"target": "TARGET_NEW_WINDOW",
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hZ2hMSlNxa19HQ3FOMkN1SmVUNXk1WHxBTnNnTVlUclJPR3NyMVhXNS1JMkdrWEs1OEJlMDBHZVpwSjJaUHRmLW5vMUtqQWpCNkV0NDRpMUpNLUxPSWhSWDVidmZEelBmcDFSZkM3TGJlSmdlZXRpbWtfakhQcUFsVDdR&q=https%3A%2F%2FRickAstley.lnk.to%2FTwitterID&v=dQw4w9WgXcQ"
+}
+}
+},
+"startIndex": 1055
+},
+{
+"length": 20,
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hZ1BtMWQzOGZycm53RU1qdGUzU0xXWHxBTnNnTVlTV3VyMV94eEZHZG1XdlNDZnNacEtrRUota1pwd1M1Ty1DQlp5TFBITjlVOVBDMHFCVlhQX1RnSDU2R2NQeDR0V2hHLVlRb0hKLVEtaUVrM2hiMTB2c2Y2WERKcUtj&q=https%3A%2F%2FRickAstley.lnk.to%2FInstagramID&v=dQw4w9WgXcQ",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"nofollow": true,
+"target": "TARGET_NEW_WINDOW",
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hZ1BtMWQzOGZycm53RU1qdGUzU0xXWHxBTnNnTVlTV3VyMV94eEZHZG1XdlNDZnNacEtrRUota1pwd1M1Ty1DQlp5TFBITjlVOVBDMHFCVlhQX1RnSDU2R2NQeDR0V2hHLVlRb0hKLVEtaUVrM2hiMTB2c2Y2WERKcUtj&q=https%3A%2F%2FRickAstley.lnk.to%2FInstagramID&v=dQw4w9WgXcQ"
+}
+}
+},
+"startIndex": 1088
+},
+{
+"length": 20,
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hZ3NyZk1qZ3RGcWZNbGZ1ZXdNRWc0c3xBTnNnTVlUbno2TnBFai1WQy1zQkhJLXRsTVdJWUN3dGR3bzdEYi1MNXQ4WC1zUXF4MGdFRTgyM09lRFVlMWZCZFoydlE2RnZVamlGcEg2MDBkUVY1OFd0RzRQU0RNb0pwTmF3&q=https%3A%2F%2FRickAstley.lnk.to%2FstoreID&v=dQw4w9WgXcQ",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"nofollow": true,
+"target": "TARGET_NEW_WINDOW",
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hZ3NyZk1qZ3RGcWZNbGZ1ZXdNRWc0c3xBTnNnTVlUbno2TnBFai1WQy1zQkhJLXRsTVdJWUN3dGR3bzdEYi1MNXQ4WC1zUXF4MGdFRTgyM09lRFVlMWZCZFoydlE2RnZVamlGcEg2MDBkUVY1OFd0RzRQU0RNb0pwTmF3&q=https%3A%2F%2FRickAstley.lnk.to%2FstoreID&v=dQw4w9WgXcQ"
+}
+}
+},
+"startIndex": 1119
+},
+{
+"length": 20,
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hakRYbUJXemZfRnVaaDdmNE82bVR4c3xBTnNnTVlRTjFGaFZGZHNjdXdNMHh1UnR4VHJ5R3o5NUw1NnpDajJjZTlNU0laRnFRd1c2SUVJWmFxaHEyczRiTThZX09pcnpEaFNXaEhNajRBY00yMUJySzUxVjlCZmIwTVJU&q=https%3A%2F%2FRickAstley.lnk.to%2FTikTokID&v=dQw4w9WgXcQ",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"nofollow": true,
+"target": "TARGET_NEW_WINDOW",
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hakRYbUJXemZfRnVaaDdmNE82bVR4c3xBTnNnTVlRTjFGaFZGZHNjdXdNMHh1UnR4VHJ5R3o5NUw1NnpDajJjZTlNU0laRnFRd1c2SUVJWmFxaHEyczRiTThZX09pcnpEaFNXaEhNajRBY00yMUJySzUxVjlCZmIwTVJU&q=https%3A%2F%2FRickAstley.lnk.to%2FTikTokID&v=dQw4w9WgXcQ"
+}
+}
+},
+"startIndex": 1149
+},
+{
+"length": 20,
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1haUhWZ1RVUG0weGE5ci1BWDhTQUNsVHxBTnNnTVlSanpVZ0hOSmszVktpQVZaZ2xXbGF4SUw0ZzcydmdDQ2ItOGpRVVhEVkZhVDkzcVFTVHNSa3I2RUhCdHBibmcyY3YyanRDNjBkRE92MUwxQ1c0RXhuYk9PZk9ERlA3&q=https%3A%2F%2FRickAstley.lnk.to%2FSpotifyID&v=dQw4w9WgXcQ",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"nofollow": true,
+"target": "TARGET_NEW_WINDOW",
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1haUhWZ1RVUG0weGE5ci1BWDhTQUNsVHxBTnNnTVlSanpVZ0hOSmszVktpQVZaZ2xXbGF4SUw0ZzcydmdDQ2ItOGpRVVhEVkZhVDkzcVFTVHNSa3I2RUhCdHBibmcyY3YyanRDNjBkRE92MUwxQ1c0RXhuYk9PZk9ERlA3&q=https%3A%2F%2FRickAstley.lnk.to%2FSpotifyID&v=dQw4w9WgXcQ"
+}
+}
+},
+"startIndex": 1203
+},
+{
+"length": 20,
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1haVBDUVRCN2dRNmQwaVR3Y3BhZWI5TnxBTnNnTVlRanJTN1YxaDVERGRSVTgyWGx1Q3pPcDEwZkRDYkVjeW9vcGdlMjMyeDBKQ2lnOTY1eXZUSTg1MjFfRDlJeFpkM05yczEwQW5LOUNQYXhuLWN3WFo3MC1QVEUwVFlq&q=https%3A%2F%2FRickAstley.lnk.to%2FAppleMusicID&v=dQw4w9WgXcQ",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"nofollow": true,
+"target": "TARGET_NEW_WINDOW",
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1haVBDUVRCN2dRNmQwaVR3Y3BhZWI5TnxBTnNnTVlRanJTN1YxaDVERGRSVTgyWGx1Q3pPcDEwZkRDYkVjeW9vcGdlMjMyeDBKQ2lnOTY1eXZUSTg1MjFfRDlJeFpkM05yczEwQW5LOUNQYXhuLWN3WFo3MC1QVEUwVFlq&q=https%3A%2F%2FRickAstley.lnk.to%2FAppleMusicID&v=dQw4w9WgXcQ"
+}
+}
+},
+"startIndex": 1238
+},
+{
+"length": 20,
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1haEVHR0F6SFExQmVORWVKWUI3aGZELXxBTnNnTVlUZlE1SHZDMlZlUWo3Y3Nsb3FWS1NVTFo2UWE5MFQ3TjFoX0tQMnpEYzllNWlKbmwxV2JfempSTzJQVktnYzNYalp1RVIySXdla3ZIVHA3V0gwdGthQktpMTdNTW9u&q=https%3A%2F%2FRickAstley.lnk.to%2FAmazonMusicID&v=dQw4w9WgXcQ",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"nofollow": true,
+"target": "TARGET_NEW_WINDOW",
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1haEVHR0F6SFExQmVORWVKWUI3aGZELXxBTnNnTVlUZlE1SHZDMlZlUWo3Y3Nsb3FWS1NVTFo2UWE5MFQ3TjFoX0tQMnpEYzllNWlKbmwxV2JfempSTzJQVktnYzNYalp1RVIySXdla3ZIVHA3V0gwdGthQktpMTdNTW9u&q=https%3A%2F%2FRickAstley.lnk.to%2FAmazonMusicID&v=dQw4w9WgXcQ"
+}
+}
+},
+"startIndex": 1274
+},
+{
+"length": 20,
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hamFOcjRNRGZrOXJrYlN1LWhqTWg4NHxBTnNnTVlTM1N5b0FlU1FubE5vSnM4RXRBYzJKU3BGUV9ZS3ZrNmNWWXE3eXEySzU1a3FreTJkM3hnZmRBTGViYnVZSVpHbTdsNW42MV9rbUgyekw4TWxhdmdNdG1fVHBBcGFt&q=https%3A%2F%2FRickAstley.lnk.to%2FDeezerID&v=dQw4w9WgXcQ",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"nofollow": true,
+"target": "TARGET_NEW_WINDOW",
+"url": "https://www.youtube.com/redirect?event=video_description&redir_token=QVBBeU1hamFOcjRNRGZrOXJrYlN1LWhqTWg4NHxBTnNnTVlTM1N5b0FlU1FubE5vSnM4RXRBYzJKU3BGUV9ZS3ZrNmNWWXE3eXEySzU1a3FreTJkM3hnZmRBTGViYnVZSVpHbTdsNW42MV9rbUgyekw4TWxhdmdNdG1fVHBBcGFt&q=https%3A%2F%2FRickAstley.lnk.to%2FDeezerID&v=dQw4w9WgXcQ"
+}
+}
+},
+"startIndex": 1304
+},
+{
+"length": 11,
+"onTap": {
+"innertubeCommand": {
+"browseEndpoint": {
+"browseId": "FEhashtag",
+"params": "6gUOCgpyaWNrYXN0bGV5GAE%3D"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 6827,
+"url": "/hashtag/rickastley",
+"webPageType": "WEB_PAGE_TYPE_BROWSE"
+}
+}
+}
+},
+"startIndex": 2132
+},
+{
+"length": 20,
+"onTap": {
+"innertubeCommand": {
+"browseEndpoint": {
+"browseId": "FEhashtag",
+"params": "6gUXChNuZXZlcmdvbm5hZ2l2ZXlvdXVwGAE%3D"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 6827,
+"url": "/hashtag/nevergonnagiveyouup",
+"webPageType": "WEB_PAGE_TYPE_BROWSE"
+}
+}
+}
+},
+"startIndex": 2144
+},
+{
+"length": 24,
+"onTap": {
+"innertubeCommand": {
+"browseEndpoint": {
+"browseId": "FEhashtag",
+"params": "6gUbChd3aGVuZXZlcnlvdW5lZWRzb21lYm9keRgB"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 6827,
+"url": "/hashtag/wheneveryouneedsomebody",
+"webPageType": "WEB_PAGE_TYPE_BROWSE"
+}
+}
+}
+},
+"startIndex": 2165
+},
+{
+"length": 19,
+"onTap": {
+"innertubeCommand": {
+"browseEndpoint": {
+"browseId": "FEhashtag",
+"params": "6gUWChJvZmZpY2lhbG11c2ljdmlkZW8YAQ%3D%3D"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 6827,
+"url": "/hashtag/officialmusicvideo",
+"webPageType": "WEB_PAGE_TYPE_BROWSE"
+}
+}
+}
+},
+"startIndex": 2190
+}
+],
+"content": "The official video for “Never Gonna Give You Up” by Rick Astley. \n\nNever: The Autobiography 📚 OUT NOW! \nFollow this link to get your copy and listen to Rick’s ‘Never’ playlist ❤️ #RickAstleyNever\nhttps://linktr.ee...\n\n“Never Gonna Give You Up” was a global smash on its release in July 1987, topping the charts in 25 countries including Rick’s native UK and the US Billboard Hot 100.  It also won the Brit Award for Best single in 1988. Stock Aitken and Waterman wrote and produced the track which was the lead-off single and lead track from Rick’s debut LP “Whenever You Need Somebody”.  The album was itself a UK number one and would go on to sell over 15 million copies worldwide.\n\nThe legendary video was directed by Simon West – who later went on to make Hollywood blockbusters such as Con Air, Lara Croft – Tomb Raider and The Expendables 2.  The video passed the 1bn YouTube views milestone on 28 July 2021.\n\nSubscribe to the official Rick Astley YouTube channel: https://RickAstle...\n\nFollow Rick Astley:\nFacebook: https://RickAstle... \nTwitter: https://RickAstle... \nInstagram: https://RickAstle... \nWebsite: https://RickAstle... \nTikTok: https://RickAstle...\n\nListen to Rick Astley:\nSpotify: https://RickAstle... \nApple Music: https://RickAstle... \nAmazon Music: https://RickAstle... \nDeezer: https://RickAstle... \n\nLyrics:\nWe’re no strangers to love\nYou know the rules and so do I\nA full commitment’s what I’m thinking of\nYou wouldn’t get this from any other guy\n\nI just wanna tell you how I’m feeling\nGotta make you understand\n\nNever gonna give you up\nNever gonna let you down\nNever gonna run around and desert you\nNever gonna make you cry\nNever gonna say goodbye\nNever gonna tell a lie and hurt you\n\nWe’ve known each other for so long\nYour heart’s been aching but you’re too shy to say it\nInside we both know what’s been going on\nWe know the game and we’re gonna play it\n\nAnd if you ask me how I’m feeling\nDon’t tell me you’re too blind to see\n\nNever gonna give you up\nNever gonna let you down\nNever gonna run around and desert you\nNever gonna make you cry\nNever gonna say goodbye\nNever gonna tell a lie and hurt you\n\n#RickAstley #NeverGonnaGiveYouUp #WheneverYouNeedSomebody #OfficialMusicVideo"
+},
+"enableColorSampledDescriptionBodyText": false,
+"headerRuns": [
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 180,
+"startIndex": 0
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 16,
+"startIndex": 180
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 1,
+"startIndex": 196
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 20,
+"startIndex": 197
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 755,
+"startIndex": 217
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 20,
+"startIndex": 972
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 32,
+"startIndex": 992
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 20,
+"startIndex": 1024
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 11,
+"startIndex": 1044
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 20,
+"startIndex": 1055
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 13,
+"startIndex": 1075
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 20,
+"startIndex": 1088
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 11,
+"startIndex": 1108
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 20,
+"startIndex": 1119
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 10,
+"startIndex": 1139
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 20,
+"startIndex": 1149
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 34,
+"startIndex": 1169
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 20,
+"startIndex": 1203
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 15,
+"startIndex": 1223
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 20,
+"startIndex": 1238
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 16,
+"startIndex": 1258
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 20,
+"startIndex": 1274
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 10,
+"startIndex": 1294
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 20,
+"startIndex": 1304
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 808,
+"startIndex": 1324
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 11,
+"startIndex": 2132
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 1,
+"startIndex": 2143
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 20,
+"startIndex": 2144
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 1,
+"startIndex": 2164
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 24,
+"startIndex": 2165
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 1,
+"startIndex": 2189
+},
+{
+"headerMapping": "ATTRIBUTED_STRING_HEADER_MAPPING_UNSPECIFIED",
+"length": 19,
+"startIndex": 2190
+}
+],
+"showLessText": {
+"runs": [
+{
+"text": "Show less"
+}
+]
+},
+"showMoreText": {
+"runs": [
+{
+"text": "...more"
+}
+]
+}
+}
+},
+{
+"itemSectionRenderer": {
+"contents": [
+{
+"cardViewModel": {
+"accessibilityId": "music_album_hero_card",
+"background": {
+"heroCardBackgroundViewModel": {
+"image": {
+"contentMode": "CONTENT_MODE_SCALE_ASPECT_FILL",
+"sources": [
+{
+"height": 0,
+"url": "https://yt3.googleusercontent.com/eC9DfRcYSk4FE-fvDCJSu_4xsKdVMKxwmFTYFZwP8OqB7R4TKxAjKoR-Kp1lXeRi2WddPFYulSte4eW-",
+"width": 0
+}
+]
+}
+}
+},
+"bodyContent": {
+"heroCardBodyViewModel": {
+"bodyContent": {
+"linearLayoutViewModel": {
+"items": [
+{
+"contentMetadataViewModel": {
+"metadataRows": [
+{
+"a11yLabel": "Whenever You Need Somebody",
+"metadataParts": [
+{
+"colorToken": {
+"ytSysColorBaselineReference": "YT_SYS_COLOR_BASELINE_REFERENCE_OVERLAY_TEXT_PRIMARY"
+},
+"maxLines": 2,
+"text": {
+"content": "Whenever You Need Somebody"
+},
+"typographyToken": {
+"ytSysTypographyTypestackReference": "YT_SYS_TYPOGRAPHY_TYPESTACK_REFERENCE_HEADLINE_L_HEAVY"
+}
+}
+]
+},
+{
+"a11yLabel": "Rick Astley",
+"metadataParts": [
+{
+"colorToken": {
+"ytSysColorBaselineReference": "YT_SYS_COLOR_BASELINE_REFERENCE_OVERLAY_TEXT_SECONDARY"
+},
+"text": {
+"content": "Rick Astley"
+},
+"typographyToken": {
+"ytSysTypographyTypestackReference": "YT_SYS_TYPOGRAPHY_TYPESTACK_REFERENCE_BODY_M_HEAVY"
+}
+}
+]
+}
+]
+}
+}
+],
+"linearLayoutContainerConfiguration": {
+"justifyContent": "JUSTIFY_CONTENT_FLEX_END"
+}
+}
+},
+"topContent": {
+"thumbnailBadgeViewModel": {
+"badgeStyle": "THUMBNAIL_OVERLAY_BADGE_STYLE_DEFAULT",
+"icon": {
+"sources": [
+{
+"clientResource": {
+"imageName": "YTICON_FILL_AUDIO_S24"
+}
+}
+]
+},
+"text": "Album"
+}
+}
+}
+},
+"cardStyle": "CARD_STYLE_TONAL",
+"disableBodyContentPadding": true,
+"disableTopContentPadding": false,
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 3832,
+"url": "/playlist?list=OLAK5uy_nXAVoaa-qQkMOj5heXM-nlb3QbyPYjlvQ&playnext=1&index=1",
+"webPageType": "WEB_PAGE_TYPE_WATCH"
+}
+},
+"watchPlaylistEndpoint": {
+"playlistId": "OLAK5uy_nXAVoaa-qQkMOj5heXM-nlb3QbyPYjlvQ"
+}
+}
+}
+},
+"loggingContext": {}
+}
+}
+}
+],
+"sectionIdentifier": "hero-card"
+}
+},
+{
+"videoDescriptionInfocardsSectionRenderer": {
+"channelAvatar": {
+"thumbnails": [
+{
+"url": "https://yt3.ggpht.com/Od7ZmAf1AgokI-aygRM5iE01svBlRo-FKTWycN8WQVX5IM4fZ-TUTbB8q7vEXI9tEP9l2NdOeuE=s88-c-k-c0x00ffffff-no-rj"
+}
+]
+},
+"channelEndpoint": {
+"browseEndpoint": {
+"browseId": "UCuAXFkgsw1L7xaCfnd5JJOw",
+"canonicalBaseUrl": "/@RickAstleyYT"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@RickAstleyYT",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+},
+"creatorAboutButton": {
+"buttonRenderer": {
+"command": {
+"browseEndpoint": {
+"browseId": "UCuAXFkgsw1L7xaCfnd5JJOw",
+"params": "EgVhYm91dPIGBgoCMgBKAA%3D%3D"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/channel/UCuAXFkgsw1L7xaCfnd5JJOw/about",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+},
+"icon": {
+"iconType": "ACCOUNT_BOX"
+},
+"isDisabled": false,
+"size": "SIZE_DEFAULT",
+"style": "STYLE_INACTIVE_OUTLINE",
+"text": {
+"simpleText": "About"
+}
+}
+},
+"creatorCustomUrlButtons": [
+{
+"buttonViewModel": {
+"buttonSize": "BUTTON_VIEW_MODEL_SIZE_DEFAULT",
+"iconImage": {
+"height": 16,
+"url": "https://www.gstatic.com/youtube/img/watch/social_media/instagram_1x.png",
+"width": 16
+},
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://www.youtube.com/redirect?event=Watch_SD_EP&redir_token=QVBBeU1hakloRXpLZ0VtalBnLVNyQkhjazdBN3xBTnNnTVlSUmpfWTZtTTE2Q3htNmNKdzVXc2I4RTBzY3VCZUd5X09pZU5RNjREX200OW1GZ19qTzB1WDZBa1FMaUZoYnJiWV9JS3B0VVh2WjVFaS1MVm5HX2RsdVM2cURwRHRT&q=https%3A%2F%2Fwww.instagram.com%2Fofficialrickastley%2F",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"target": "TARGET_NEW_WINDOW",
+"url": "https://www.youtube.com/redirect?event=Watch_SD_EP&redir_token=QVBBeU1hakloRXpLZ0VtalBnLVNyQkhjazdBN3xBTnNnTVlSUmpfWTZtTTE2Q3htNmNKdzVXc2I4RTBzY3VCZUd5X09pZU5RNjREX200OW1GZ19qTzB1WDZBa1FMaUZoYnJiWV9JS3B0VVh2WjVFaS1MVm5HX2RsdVM2cURwRHRT&q=https%3A%2F%2Fwww.instagram.com%2Fofficialrickastley%2F"
+}
+}
+},
+"style": "BUTTON_VIEW_MODEL_STYLE_CUSTOM",
+"title": "Instagram",
+"type": "BUTTON_VIEW_MODEL_TYPE_OUTLINE"
+}
+},
+{
+"buttonViewModel": {
+"buttonSize": "BUTTON_VIEW_MODEL_SIZE_DEFAULT",
+"iconImage": {
+"height": 16,
+"url": "https://www.gstatic.com/youtube/img/watch/social_media/tiktok_1x.png",
+"width": 16
+},
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://www.youtube.com/redirect?event=Watch_SD_EP&redir_token=QVBBeU1haHpfREY0V1U1bjlMYkVXLUMtNklEWHxBTnNnTVlUVS1DZXBndjVaRThVQUU3cTdiZmJ3OTZ1Qmg0RmlZb2VfczZ4Sk9uakhXUjR5c0EwalFvbFVuMEg1VXRDd0pTVzZlejkzcDc1ZEY4UkxyNGVJdXNEcjcybHNYZFhP&q=https%3A%2F%2Fwww.tiktok.com%2F%40rickastleyofficial",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"target": "TARGET_NEW_WINDOW",
+"url": "https://www.youtube.com/redirect?event=Watch_SD_EP&redir_token=QVBBeU1haHpfREY0V1U1bjlMYkVXLUMtNklEWHxBTnNnTVlUVS1DZXBndjVaRThVQUU3cTdiZmJ3OTZ1Qmg0RmlZb2VfczZ4Sk9uakhXUjR5c0EwalFvbFVuMEg1VXRDd0pTVzZlejkzcDc1ZEY4UkxyNGVJdXNEcjcybHNYZFhP&q=https%3A%2F%2Fwww.tiktok.com%2F%40rickastleyofficial"
+}
+}
+},
+"style": "BUTTON_VIEW_MODEL_STYLE_CUSTOM",
+"title": "TikTok",
+"type": "BUTTON_VIEW_MODEL_TYPE_OUTLINE"
+}
+},
+{
+"buttonViewModel": {
+"buttonSize": "BUTTON_VIEW_MODEL_SIZE_DEFAULT",
+"iconImage": {
+"height": 16,
+"url": "https://www.gstatic.com/youtube/img/watch/social_media/facebook_1x.png",
+"width": 16
+},
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://www.youtube.com/redirect?event=Watch_SD_EP&redir_token=QVBBeU1haFdnaWIxM1ZLbVE0MkRfR3dwQS10VHxBTnNnTVlSSjk4ZENabFA0TXBESjRGbXlHY1VHay1VRlE0SnVmcnpoTEc3dllqZ0k0dHZTdjJwSTBBRkphbjMyOHhVblEtME03ZzJPNG03Z3lxb2pnYy1RdkZocDBwaHVkZ0hv&q=https%3A%2F%2Fwww.facebook.com%2FRickAstley%2F",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"target": "TARGET_NEW_WINDOW",
+"url": "https://www.youtube.com/redirect?event=Watch_SD_EP&redir_token=QVBBeU1haFdnaWIxM1ZLbVE0MkRfR3dwQS10VHxBTnNnTVlSSjk4ZENabFA0TXBESjRGbXlHY1VHay1VRlE0SnVmcnpoTEc3dllqZ0k0dHZTdjJwSTBBRkphbjMyOHhVblEtME03ZzJPNG03Z3lxb2pnYy1RdkZocDBwaHVkZ0hv&q=https%3A%2F%2Fwww.facebook.com%2FRickAstley%2F"
+}
+}
+},
+"style": "BUTTON_VIEW_MODEL_STYLE_CUSTOM",
+"title": "Facebook",
+"type": "BUTTON_VIEW_MODEL_TYPE_OUTLINE"
+}
+},
+{
+"buttonViewModel": {
+"buttonSize": "BUTTON_VIEW_MODEL_SIZE_DEFAULT",
+"iconImage": {
+"height": 16,
+"url": "https://www.gstatic.com/youtube/img/watch/yt_favicon_square_ringo2.png",
+"width": 16
+},
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://music.youtube.com/channel/UCwZEU0wAwIyZb4x5G_KJp2w",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"target": "TARGET_NEW_WINDOW",
+"url": "https://music.youtube.com/channel/UCwZEU0wAwIyZb4x5G_KJp2w"
+}
+}
+},
+"style": "BUTTON_VIEW_MODEL_STYLE_CUSTOM",
+"title": "YouTube Music",
+"type": "BUTTON_VIEW_MODEL_TYPE_OUTLINE"
+}
+}
+],
+"creatorVideosButton": {
+"buttonRenderer": {
+"command": {
+"browseEndpoint": {
+"browseId": "UCuAXFkgsw1L7xaCfnd5JJOw",
+"params": "EgZ2aWRlb3PyBgkKBzoAogECCAE%3D"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/channel/UCuAXFkgsw1L7xaCfnd5JJOw/videos",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+},
+"icon": {
+"iconType": "MY_VIDEOS"
+},
+"isDisabled": false,
+"size": "SIZE_DEFAULT",
+"style": "STYLE_INACTIVE_OUTLINE",
+"text": {
+"simpleText": "Videos"
+}
+}
+},
+"infocards": [
+{
+"compactInfocardRenderer": {
+"content": {
+"mediaLockupRenderer": {
+"disableEndpoint": true,
+"enableSubtitleLaunchIcon": true,
+"endpoint": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://www.youtube.com/redirect?event=infocard&redir_token=QVBBeU1hak52dE9YMUJPRkltWGltUVVDVWt4LXxBTnNnTVlSOE1PN09jOFIyYlJiN3l4TDdBMGFvdjBuVnJtUnBNaVNMQ2E0bF9yZnN6X3VKdkk4YURFazJ2OUNkQ1dCZlRqNWVVQUJKbkthaTJCMzZjQnFRU2Zqdkg4dDZKUm5q&q=https%3A%2F%2FRickAstley.lnk.to%2FAreWeThereYetFA%2Fitunes",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"urlEndpoint": {
+"target": "TARGET_NEW_WINDOW",
+"url": "https://www.youtube.com/redirect?event=infocard&redir_token=QVBBeU1hak52dE9YMUJPRkltWGltUVVDVWt4LXxBTnNnTVlSOE1PN09jOFIyYlJiN3l4TDdBMGFvdjBuVnJtUnBNaVNMQ2E0bF9yZnN6X3VKdkk4YURFazJ2OUNkQ1dCZlRqNWVVQUJKbkthaTJCMzZjQnFRU2Zqdkg4dDZKUm5q&q=https%3A%2F%2FRickAstley.lnk.to%2FAreWeThereYetFA%2Fitunes"
+}
+},
+"maxLinesSubtitle": 1,
+"maxLinesTitle": 2,
+"subtitle": {
+"runs": [
+{
+"text": "DOWNLOAD ARE WE THERE YET?"
+}
+]
+},
+"thumbnailDetails": {
+"thumbnails": [
+{
+"height": 64,
+"url": "https://i.ytimg.com/an/dQw4w9WgXcQ/18082120152609386497_mq.jpg?v=653111c5",
+"width": 112
+},
+{
+"height": 128,
+"url": "https://i.ytimg.com/an/dQw4w9WgXcQ/18082120152609386497_mq.jpg?v=653111c5",
+"width": 224
+}
+]
+},
+"title": {
+"runs": [
+{
+"text": "Rick Astley - Are We There Yet?"
+}
+]
+},
+"uiTweaks": {
+"thumbnailHeight": 62.99567,
+"thumbnailWidth": 112,
+"useZeroPadding": true
+}
+}
+}
+}
+}
+],
+"sectionSubtitle": {
+"runs": [
+{
+"text": "4.57M subscribers"
+}
+]
+},
+"sectionTitle": {
+"runs": [
+{
+"text": "Rick Astley"
+}
+]
+}
+}
+},
+{
+"itemSectionRenderer": {
+"contents": [
+{
+"linearLayoutViewModel": {
+"items": [
+{
+"sectionHeaderViewModel": {
+"disableHorizontalPadding": true,
+"headline": {
+"content": "Video details"
+},
+"sectionHeaderSize": "SECTION_HEADER_SIZE_LARGE"
+}
+},
+{
+"listViewModel": {
+"listItems": [
+{
+"listItemViewModel": {
+"disableHorizontalPadding": true,
+"elcShouldLogExplicitGestures": false,
+"labelTextColorToken": {
+"ytSysColorBaselineReference": "YT_SYS_COLOR_BASELINE_REFERENCE_TEXT_SECONDARY"
+},
+"leadingAssetAccessorySize": {
+"ytSysMeasurementReference": "YT_SYS_MEASUREMENT_REFERENCE_ICON_SIZE_STANDARD"
+},
+"leadingIconAccessorySize": "LIST_ITEM_ICON_ACCESSORY_SIZE_XSMALL",
+"leadingIconColorToken": {
+"ytSysColorBaselineReference": "YT_SYS_COLOR_BASELINE_REFERENCE_TEXT_SECONDARY"
+},
+"leadingImage": {
+"sources": [
+{
+"customImageSource": {
+"youtubeIconSource": {
+"clientResource": {
+"icon": "YTICON_OUTLINE_CALENDAR_S24"
+}
+}
+}
+}
+]
+},
+"leadingImageAccessoryType": "LIST_ITEM_IMAGE_ACCESSORY_TYPE_ICON",
+"title": {
+"content": "Date"
+},
+"titleMaxLines": 1,
+"titleTypographyToken": {
+"ytSysTypographyTypestackReference": "YT_SYS_TYPOGRAPHY_TYPESTACK_REFERENCE_BODY_M_DEFAULT"
+},
+"trailingLabel": {
+"content": "Oct 24, 2009"
+},
+"trailingLabelTypographyToken": {
+"ytSysTypographyTypestackReference": "YT_SYS_TYPOGRAPHY_TYPESTACK_REFERENCE_BODY_M_HEAVY"
+}
+}
+},
+{
+"listItemViewModel": {
+"disableHorizontalPadding": true,
+"elcShouldLogExplicitGestures": false,
+"labelTextColorToken": {
+"ytSysColorBaselineReference": "YT_SYS_COLOR_BASELINE_REFERENCE_TEXT_SECONDARY"
+},
+"leadingAssetAccessorySize": {
+"ytSysMeasurementReference": "YT_SYS_MEASUREMENT_REFERENCE_ICON_SIZE_STANDARD"
+},
+"leadingIconAccessorySize": "LIST_ITEM_ICON_ACCESSORY_SIZE_XSMALL",
+"leadingIconColorToken": {
+"ytSysColorBaselineReference": "YT_SYS_COLOR_BASELINE_REFERENCE_TEXT_SECONDARY"
+},
+"leadingImage": {
+"sources": [
+{
+"customImageSource": {
+"youtubeIconSource": {
+"clientResource": {
+"icon": "YTICON_OUTLINE_VIDEO_S24"
+}
+}
+}
+}
+]
+},
+"leadingImageAccessoryType": "LIST_ITEM_IMAGE_ACCESSORY_TYPE_ICON",
+"title": {
+"content": "Views"
+},
+"titleMaxLines": 1,
+"titleTypographyToken": {
+"ytSysTypographyTypestackReference": "YT_SYS_TYPOGRAPHY_TYPESTACK_REFERENCE_BODY_M_DEFAULT"
+},
+"trailingLabel": {
+"content": "1,851,662,130"
+},
+"trailingLabelTypographyToken": {
+"ytSysTypographyTypestackReference": "YT_SYS_TYPOGRAPHY_TYPESTACK_REFERENCE_BODY_M_HEAVY"
+}
+}
+},
+{
+"listItemViewModel": {
+"disableHorizontalPadding": true,
+"elcShouldLogExplicitGestures": false,
+"labelTextColorToken": {
+"ytSysColorBaselineReference": "YT_SYS_COLOR_BASELINE_REFERENCE_TEXT_SECONDARY"
+},
+"leadingAssetAccessorySize": {
+"ytSysMeasurementReference": "YT_SYS_MEASUREMENT_REFERENCE_ICON_SIZE_STANDARD"
+},
+"leadingIconAccessorySize": "LIST_ITEM_ICON_ACCESSORY_SIZE_XSMALL",
+"leadingIconColorToken": {
+"ytSysColorBaselineReference": "YT_SYS_COLOR_BASELINE_REFERENCE_TEXT_SECONDARY"
+},
+"leadingImage": {
+"sources": [
+{
+"customImageSource": {
+"youtubeIconSource": {
+"clientResource": {
+"icon": "YTICON_OUTLINE_THUMB_UP_S24"
+}
+}
+}
+}
+]
+},
+"leadingImageAccessoryType": "LIST_ITEM_IMAGE_ACCESSORY_TYPE_ICON",
+"title": {
+"content": "Likes"
+},
+"titleMaxLines": 1,
+"titleTypographyToken": {
+"ytSysTypographyTypestackReference": "YT_SYS_TYPOGRAPHY_TYPESTACK_REFERENCE_BODY_M_DEFAULT"
+},
+"trailingAccessoriesList": {
+"trailingAccessories": [
+{
+"listItemLikeCountViewModel": {
+"countEntityKey": "EgtkUXc0dzlXZ1hjUSC9AygB",
+"statusEntityKey": "EgtkUXc0dzlXZ1hjUSA-KAE%3D",
+"typographyToken": {
+"ytSysTypographyTypestackReference": "YT_SYS_TYPOGRAPHY_TYPESTACK_REFERENCE_BODY_M_HEAVY"
+},
+"valueIfDisliked": "19,610,910",
+"valueIfIndifferent": "19,610,910",
+"valueIfLiked": "19,610,911"
+}
+}
+]
+},
+"trailingLabelTypographyToken": {
+"ytSysTypographyTypestackReference": "YT_SYS_TYPOGRAPHY_TYPESTACK_REFERENCE_BODY_M_HEAVY"
+}
+}
+},
+{
+"listItemViewModel": {
+"disableHorizontalPadding": true,
+"elcShouldLogExplicitGestures": true,
+"labelTextColorToken": {
+"ytSysColorBaselineReference": "YT_SYS_COLOR_BASELINE_REFERENCE_TEXT_SECONDARY"
+},
+"leadingAssetAccessorySize": {
+"ytSysMeasurementReference": "YT_SYS_MEASUREMENT_REFERENCE_ICON_SIZE_STANDARD"
+},
+"leadingIconAccessorySize": "LIST_ITEM_ICON_ACCESSORY_SIZE_XSMALL",
+"leadingIconColorToken": {
+"ytSysColorBaselineReference": "YT_SYS_COLOR_BASELINE_REFERENCE_TEXT_SECONDARY"
+},
+"leadingImage": {
+"sources": [
+{
+"customImageSource": {
+"youtubeIconSource": {
+"clientResource": {
+"icon": "YTICON_OUTLINE_MUSIC_VIDEO_S24"
+}
+}
+}
+}
+]
+},
+"leadingImageAccessoryType": "LIST_ITEM_IMAGE_ACCESSORY_TYPE_ICON",
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"innertubeCommand": {
+"showSheetCommand": {
+"panelLoadingStrategy": {
+"inlineContent": {
+"sheetViewModel": {
+"content": {
+"listViewModel": {
+"listItems": [
+{
+"listItemViewModel": {
+"elcShouldLogExplicitGestures": true,
+"leadingImage": {
+"sources": [
+{
+"url": "https://yt3.googleusercontent.com/eC9DfRcYSk4FE-fvDCJSu_4xsKdVMKxwmFTYFZwP8OqB7R4TKxAjKoR-Kp1lXeRi2WddPFYulSte4eW-"
+}
+]
+},
+"leadingImageAccessoryType": "LIST_ITEM_IMAGE_ACCESSORY_TYPE_ASSET",
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"parallelCommand": {
+"commands": [
+{
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 3832,
+"url": "/watch?v=lYBUbBu4W08",
+"webPageType": "WEB_PAGE_TYPE_WATCH"
+}
+},
+"watchEndpoint": {
+"videoId": "lYBUbBu4W08"
+}
+}
+},
+{
+"dismissBottomSheetCommand": {
+"hack": true
+}
+}
+]
+}
+}
+},
+"loggingContext": {}
+},
+"subtitle": {
+"content": "Rick Astley"
+},
+"title": {
+"content": "Never Gonna Give You Up (7\" Mix)"
+},
+"trailingImage": {
+"sources": [
+{
+"customImageSource": {
+"youtubeIconSource": {
+"clientResource": {
+"icon": "YTICON_OUTLINE_CHEVRON_RIGHT_S24"
+}
+}
+}
+}
+]
+}
+}
+},
+{
+"listItemViewModel": {
+"elcShouldLogExplicitGestures": true,
+"leadingImage": {
+"sources": [
+{
+"customImageSource": {
+"youtubeIconSource": {
+"clientResource": {
+"icon": "YTICON_OUTLINE_MIX_S24"
+}
+}
+}
+}
+]
+},
+"leadingImageAccessoryType": "LIST_ITEM_IMAGE_ACCESSORY_TYPE_ICON",
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"parallelCommand": {
+"commands": [
+{
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 3832,
+"url": "/watch?v=lYBUbBu4W08&list=RDlYBUbBu4W08",
+"webPageType": "WEB_PAGE_TYPE_WATCH"
+}
+},
+"watchEndpoint": {
+"loggingContext": {
+"vssLoggingContext": {
+"serializedContextData": "Gg1SRGxZQlViQnU0VzA4"
+}
+},
+"playlistId": "RDlYBUbBu4W08",
+"videoId": "lYBUbBu4W08"
+}
+}
+},
+{
+"dismissBottomSheetCommand": {
+"hack": true
+}
+}
+]
+}
+}
+},
+"loggingContext": {}
+},
+"title": {
+"content": "Start mix"
+}
+}
+},
+{
+"listItemViewModel": {
+"elcShouldLogExplicitGestures": true,
+"leadingImage": {
+"sources": [
+{
+"customImageSource": {
+"youtubeIconSource": {
+"clientResource": {
+"icon": "YTICON_OUTLINE_PERSON_CIRCLE_S24"
+}
+}
+}
+}
+]
+},
+"leadingImageAccessoryType": "LIST_ITEM_IMAGE_ACCESSORY_TYPE_ICON",
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"innertubeCommand": {
+"browseEndpoint": {
+"browseId": "UCuAXFkgsw1L7xaCfnd5JJOw",
+"canonicalBaseUrl": "/channel/UCuAXFkgsw1L7xaCfnd5JJOw"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/channel/UCuAXFkgsw1L7xaCfnd5JJOw",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+}
+}
+},
+"loggingContext": {}
+},
+"title": {
+"content": "Go to artist"
+}
+}
+},
+{
+"listItemViewModel": {
+"elcShouldLogExplicitGestures": true,
+"leadingImage": {
+"sources": [
+{
+"customImageSource": {
+"youtubeIconSource": {
+"clientResource": {
+"icon": "YTICON_OUTLINE_ALBUM_S24"
+}
+}
+}
+}
+]
+},
+"leadingImageAccessoryType": "LIST_ITEM_IMAGE_ACCESSORY_TYPE_ICON",
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"parallelCommand": {
+"commands": [
+{
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 3832,
+"url": "/playlist?list=OLAK5uy_nXAVoaa-qQkMOj5heXM-nlb3QbyPYjlvQ&playnext=1&index=1",
+"webPageType": "WEB_PAGE_TYPE_WATCH"
+}
+},
+"watchPlaylistEndpoint": {
+"playlistId": "OLAK5uy_nXAVoaa-qQkMOj5heXM-nlb3QbyPYjlvQ"
+}
+}
+},
+{
+"dismissBottomSheetCommand": {
+"hack": true
+}
+}
+]
+}
+}
+},
+"loggingContext": {}
+},
+"title": {
+"content": "Go to album"
+}
+}
+}
+]
+}
+}
+}
+}
+}
+}
+}
+}
+},
+"loggingContext": {}
+},
+"title": {
+"content": "Music"
+},
+"titleMaxLines": 1,
+"titleTypographyToken": {
+"ytSysTypographyTypestackReference": "YT_SYS_TYPOGRAPHY_TYPESTACK_REFERENCE_BODY_M_DEFAULT"
+},
+"trailingLabel": {
+"commandRuns": [
+{
+"length": 6,
+"onTap": {
+"innertubeCommand": {
+"showSheetCommand": {
+"panelLoadingStrategy": {
+"inlineContent": {
+"sheetViewModel": {
+"content": {
+"listViewModel": {
+"listItems": [
+{
+"listItemViewModel": {
+"elcShouldLogExplicitGestures": true,
+"leadingImage": {
+"sources": [
+{
+"url": "https://yt3.googleusercontent.com/eC9DfRcYSk4FE-fvDCJSu_4xsKdVMKxwmFTYFZwP8OqB7R4TKxAjKoR-Kp1lXeRi2WddPFYulSte4eW-"
+}
+]
+},
+"leadingImageAccessoryType": "LIST_ITEM_IMAGE_ACCESSORY_TYPE_ASSET",
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"parallelCommand": {
+"commands": [
+{
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 3832,
+"url": "/watch?v=lYBUbBu4W08",
+"webPageType": "WEB_PAGE_TYPE_WATCH"
+}
+},
+"watchEndpoint": {
+"videoId": "lYBUbBu4W08"
+}
+}
+},
+{
+"dismissBottomSheetCommand": {
+"hack": true
+}
+}
+]
+}
+}
+},
+"loggingContext": {}
+},
+"subtitle": {
+"content": "Rick Astley"
+},
+"title": {
+"content": "Never Gonna Give You Up (7\" Mix)"
+},
+"trailingImage": {
+"sources": [
+{
+"customImageSource": {
+"youtubeIconSource": {
+"clientResource": {
+"icon": "YTICON_OUTLINE_CHEVRON_RIGHT_S24"
+}
+}
+}
+}
+]
+}
+}
+},
+{
+"listItemViewModel": {
+"elcShouldLogExplicitGestures": true,
+"leadingImage": {
+"sources": [
+{
+"customImageSource": {
+"youtubeIconSource": {
+"clientResource": {
+"icon": "YTICON_OUTLINE_MIX_S24"
+}
+}
+}
+}
+]
+},
+"leadingImageAccessoryType": "LIST_ITEM_IMAGE_ACCESSORY_TYPE_ICON",
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"parallelCommand": {
+"commands": [
+{
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 3832,
+"url": "/watch?v=lYBUbBu4W08&list=RDlYBUbBu4W08",
+"webPageType": "WEB_PAGE_TYPE_WATCH"
+}
+},
+"watchEndpoint": {
+"loggingContext": {
+"vssLoggingContext": {
+"serializedContextData": "Gg1SRGxZQlViQnU0VzA4"
+}
+},
+"playlistId": "RDlYBUbBu4W08",
+"videoId": "lYBUbBu4W08"
+}
+}
+},
+{
+"dismissBottomSheetCommand": {
+"hack": true
+}
+}
+]
+}
+}
+},
+"loggingContext": {}
+},
+"title": {
+"content": "Start mix"
+}
+}
+},
+{
+"listItemViewModel": {
+"elcShouldLogExplicitGestures": true,
+"leadingImage": {
+"sources": [
+{
+"customImageSource": {
+"youtubeIconSource": {
+"clientResource": {
+"icon": "YTICON_OUTLINE_PERSON_CIRCLE_S24"
+}
+}
+}
+}
+]
+},
+"leadingImageAccessoryType": "LIST_ITEM_IMAGE_ACCESSORY_TYPE_ICON",
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"innertubeCommand": {
+"browseEndpoint": {
+"browseId": "UCuAXFkgsw1L7xaCfnd5JJOw",
+"canonicalBaseUrl": "/channel/UCuAXFkgsw1L7xaCfnd5JJOw"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/channel/UCuAXFkgsw1L7xaCfnd5JJOw",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+}
+}
+},
+"loggingContext": {}
+},
+"title": {
+"content": "Go to artist"
+}
+}
+},
+{
+"listItemViewModel": {
+"elcShouldLogExplicitGestures": true,
+"leadingImage": {
+"sources": [
+{
+"customImageSource": {
+"youtubeIconSource": {
+"clientResource": {
+"icon": "YTICON_OUTLINE_ALBUM_S24"
+}
+}
+}
+}
+]
+},
+"leadingImageAccessoryType": "LIST_ITEM_IMAGE_ACCESSORY_TYPE_ICON",
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"parallelCommand": {
+"commands": [
+{
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 3832,
+"url": "/playlist?list=OLAK5uy_nXAVoaa-qQkMOj5heXM-nlb3QbyPYjlvQ&playnext=1&index=1",
+"webPageType": "WEB_PAGE_TYPE_WATCH"
+}
+},
+"watchPlaylistEndpoint": {
+"playlistId": "OLAK5uy_nXAVoaa-qQkMOj5heXM-nlb3QbyPYjlvQ"
+}
+}
+},
+{
+"dismissBottomSheetCommand": {
+"hack": true
+}
+}
+]
+}
+}
+},
+"loggingContext": {}
+},
+"title": {
+"content": "Go to album"
+}
+}
+}
+]
+}
+}
+}
+}
+}
+}
+}
+},
+"startIndex": 0
+}
+],
+"content": "1 song"
+},
+"trailingLabelTypographyToken": {
+"ytSysTypographyTypestackReference": "YT_SYS_TYPOGRAPHY_TYPESTACK_REFERENCE_BODY_M_HEAVY"
+}
+}
+}
+]
+}
+}
+],
+"rendererContext": {
+"loggingContext": {}
+}
+}
+}
+],
+"sectionIdentifier": "video-details-section"
+}
+}
+]
+}
+},
+"header": {
+"engagementPanelTitleHeaderRenderer": {
+"title": {
+"runs": [
+{
+"text": "Description"
+}
+]
+},
+"visibilityButton": {
+"buttonRenderer": {
+"command": {
+"changeEngagementPanelVisibilityAction": {
+"targetId": "video-description-ep-identifier",
+"visibility": "ENGAGEMENT_PANEL_VISIBILITY_HIDDEN"
+}
+},
+"icon": {
+"iconType": "CLOSE"
+}
+}
+}
+}
+},
+"panelIdentifier": "video-description-ep-identifier",
+"veType": 124975,
+"visibility": "ENGAGEMENT_PANEL_VISIBILITY_HIDDEN"
+}
+}
+]
+}

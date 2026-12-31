@@ -29,6 +29,7 @@
       paused: video.paused,
       buffering: !video.paused && video.readyState < 3,
       ended: video.ended,
+      floating: video.webkitPresentationMode === 'picture-in-picture',
       rate: video.playbackRate,
       // Qualities are named after the shorter side, even for vertical videos.
       height: Math.min(video.videoWidth, video.videoHeight),
@@ -36,7 +37,8 @@
   }
 
   for (const event of ['timeupdate', 'play', 'playing', 'pause', 'waiting', 'seeked',
-    'ended', 'ratechange', 'durationchange', 'resize']) {
+    'ended', 'ratechange', 'durationchange', 'resize',
+    'webkitpresentationmodechanged']) {
     document.addEventListener(event, send, true);
   }
 
@@ -48,5 +50,9 @@
     else if (action === 'seek') video.currentTime = value;
     else if (action === 'rate') video.playbackRate = value;
     else if (action === 'mute') video.muted = value > 0;
+    else if (action === 'float') {
+      video.disablePictureInPicture = false;
+      video.webkitSetPresentationMode?.(value > 0 ? 'picture-in-picture' : 'inline');
+    }
   };
 })();

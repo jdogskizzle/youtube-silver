@@ -1,0 +1,981 @@
+{
+"contents": {
+"singleColumnBrowseResultsRenderer": {
+"tabs": [
+{
+"tabRenderer": {
+"content": {
+"sectionListRenderer": {
+"contents": [
+{
+"itemSectionRenderer": {
+"contents": [
+{
+"lockupViewModel": {
+"contentId": "gTD22Bztcfk",
+"contentImage": {
+"thumbnailViewModel": {
+"image": {
+"sources": [
+{
+"height": 90,
+"url": "https://i.ytimg.com/vi/gTD22Bztcfk/default.jpg",
+"width": 120
+},
+{
+"height": 180,
+"url": "https://i.ytimg.com/vi/gTD22Bztcfk/mqdefault.jpg",
+"width": 320
+},
+{
+"height": 360,
+"url": "https://i.ytimg.com/vi/gTD22Bztcfk/hqdefault.jpg",
+"width": 480
+},
+{
+"height": 480,
+"url": "https://i.ytimg.com/vi/gTD22Bztcfk/sddefault.jpg",
+"width": 640
+},
+{
+"height": 386,
+"url": "https://i.ytimg.com/vi/gTD22Bztcfk/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDKz8497BAWdvSLaTUEdlIOkVjvhA",
+"width": 686
+}
+]
+},
+"overlays": [
+{
+"thumbnailBottomOverlayViewModel": {
+"badges": [
+{
+"thumbnailBadgeViewModel": {
+"badgeStyle": "THUMBNAIL_OVERLAY_BADGE_STYLE_DEFAULT",
+"rendererContext": {},
+"text": "7:32"
+}
+}
+]
+}
+}
+]
+}
+},
+"contentType": "LOCKUP_CONTENT_TYPE_VIDEO",
+"metadata": {
+"lockupMetadataViewModel": {
+"image": {
+"decoratedAvatarViewModel": {
+"a11yLabel": "Go to channel Techquickie",
+"avatar": {
+"avatarViewModel": {
+"avatarImageSize": "AVATAR_SIZE_M",
+"image": {
+"sources": [
+{
+"height": 68,
+"url": "https://yt3.ggpht.com/qbmTjtDFUcc76O6RxBX-uIsLfJL1v3_KwwySH8QiunsvyGeJTvOE1R938iDAQ6eAdNycDVIg3A=s68-c-k-c0x00ffffff-no-rj",
+"width": 68
+}
+]
+}
+}
+},
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"innertubeCommand": {
+"browseEndpoint": {
+"browseId": "UC0vBXGSyV14uvJ4hECDOl0Q",
+"canonicalBaseUrl": "/@techquickie"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@techquickie",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+}
+}
+}
+}
+}
+},
+"metadata": {
+"contentMetadataViewModel": {
+"delimiter": " • ",
+"metadataRows": [
+{
+"metadataParts": [
+{
+"text": {
+"content": "Techquickie"
+}
+}
+]
+},
+{
+"metadataParts": [
+{
+"text": {
+"content": "371K views"
+}
+},
+{
+"accessibilityLabel": "6 days ago",
+"text": {
+"content": "6 days ago"
+}
+}
+]
+}
+]
+}
+},
+"title": {
+"content": "What is Proxmox?"
+}
+}
+},
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 3832,
+"url": "/watch?v=gTD22Bztcfk&list=PLQMVnqe4XbictUtFZK1-gBYvyUzTWJnOk&index=1&pp=iAQB",
+"webPageType": "WEB_PAGE_TYPE_WATCH"
+}
+},
+"watchEndpoint": {
+"index": 0,
+"loggingContext": {
+"vssLoggingContext": {
+"serializedContextData": "GiJQTFFNVm5xZTRYYmljdFV0RlpLMS1nQll2eVV6VFdKbk9r"
+}
+},
+"params": "OAI%3D",
+"playerParams": "iAQB",
+"playlistId": "PLQMVnqe4XbictUtFZK1-gBYvyUzTWJnOk",
+"videoId": "gTD22Bztcfk"
+}
+}
+}
+},
+"loggingContext": {}
+}
+}
+},
+{
+"lockupViewModel": {
+"contentId": "tcPHuM2u1iQ",
+"contentImage": {
+"thumbnailViewModel": {
+"image": {
+"sources": [
+{
+"height": 90,
+"url": "https://i.ytimg.com/vi/tcPHuM2u1iQ/default.jpg",
+"width": 120
+},
+{
+"height": 180,
+"url": "https://i.ytimg.com/vi/tcPHuM2u1iQ/mqdefault.jpg",
+"width": 320
+},
+{
+"height": 360,
+"url": "https://i.ytimg.com/vi/tcPHuM2u1iQ/hqdefault.jpg",
+"width": 480
+},
+{
+"height": 480,
+"url": "https://i.ytimg.com/vi/tcPHuM2u1iQ/sddefault.jpg",
+"width": 640
+},
+{
+"height": 386,
+"url": "https://i.ytimg.com/vi/tcPHuM2u1iQ/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDg8Yh-PzPIAWGC203toChDB-zzzw",
+"width": 686
+}
+]
+},
+"overlays": [
+{
+"thumbnailBottomOverlayViewModel": {
+"badges": [
+{
+"thumbnailBadgeViewModel": {
+"badgeStyle": "THUMBNAIL_OVERLAY_BADGE_STYLE_DEFAULT",
+"rendererContext": {},
+"text": "8:51"
+}
+}
+]
+}
+}
+]
+}
+},
+"contentType": "LOCKUP_CONTENT_TYPE_VIDEO",
+"metadata": {
+"lockupMetadataViewModel": {
+"image": {
+"decoratedAvatarViewModel": {
+"a11yLabel": "Go to channel Techquickie",
+"avatar": {
+"avatarViewModel": {
+"avatarImageSize": "AVATAR_SIZE_M",
+"image": {
+"sources": [
+{
+"height": 68,
+"url": "https://yt3.ggpht.com/qbmTjtDFUcc76O6RxBX-uIsLfJL1v3_KwwySH8QiunsvyGeJTvOE1R938iDAQ6eAdNycDVIg3A=s68-c-k-c0x00ffffff-no-rj",
+"width": 68
+}
+]
+}
+}
+},
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"innertubeCommand": {
+"browseEndpoint": {
+"browseId": "UC0vBXGSyV14uvJ4hECDOl0Q",
+"canonicalBaseUrl": "/@techquickie"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@techquickie",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+}
+}
+}
+}
+}
+},
+"metadata": {
+"contentMetadataViewModel": {
+"delimiter": " • ",
+"metadataRows": [
+{
+"metadataParts": [
+{
+"text": {
+"content": "Techquickie"
+}
+}
+]
+},
+{
+"metadataParts": [
+{
+"text": {
+"content": "290K views"
+}
+},
+{
+"accessibilityLabel": "3 weeks ago",
+"text": {
+"content": "3 weeks ago"
+}
+}
+]
+}
+]
+}
+},
+"title": {
+"content": "What is Nvidia, really?"
+}
+}
+},
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 3832,
+"url": "/watch?v=tcPHuM2u1iQ&list=PLQMVnqe4XbictUtFZK1-gBYvyUzTWJnOk&index=2&pp=iAQB",
+"webPageType": "WEB_PAGE_TYPE_WATCH"
+}
+},
+"watchEndpoint": {
+"index": 1,
+"loggingContext": {
+"vssLoggingContext": {
+"serializedContextData": "GiJQTFFNVm5xZTRYYmljdFV0RlpLMS1nQll2eVV6VFdKbk9r"
+}
+},
+"params": "OAI%3D",
+"playerParams": "iAQB",
+"playlistId": "PLQMVnqe4XbictUtFZK1-gBYvyUzTWJnOk",
+"videoId": "tcPHuM2u1iQ"
+}
+}
+}
+},
+"loggingContext": {}
+}
+}
+},
+{
+"continuationItemViewModel": {
+"continuationCommand": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"sendPost": true
+}
+},
+"continuationCommand": {
+"request": "CONTINUATION_REQUEST_TYPE_BROWSE",
+"token": "4qmFsgKBARIkVkxQTFFNVm5xZTRYYmljdFV0RlpLMS1nQll2eVV6VFdKbk9rGjRDQUY2SGxCVU9rTkNVV2xGUkZVMVQwVlpNazFVYXpCUlZWWkdVa1ZXUlZGVVl3JTNEJTNEmgIiUExRTVZucWU0WGJpY3RVdEZaSzEtZ0JZdnlVelRXSm5Paw%3D%3D"
+}
+}
+},
+"trigger": "CONTINUATION_TRIGGER_ON_ITEM_SHOWN"
+}
+}
+],
+"targetId": "PLQMVnqe4XbictUtFZK1-gBYvyUzTWJnOk"
+}
+}
+],
+"sectionListLayoutConfiguration": {
+"layoutConfiguration": {
+"responsiveContainerConfiguration": {
+"responsiveMap": [
+{
+"columnAdder": 0,
+"columnMultiplier": 1,
+"containerSize": "CONTAINER_SIZE_NARROW",
+"containerType": "CONTAINER_TYPE_VERTICAL_LIST",
+"maxColumnCount": 1,
+"maxWidth": 599,
+"minColumnCount": 1,
+"minColumnSize": 310,
+"spacingConfiguration": {
+"columnGap": 12,
+"containerMarginBottom": 12,
+"containerMarginEnd": 12,
+"containerMarginStart": 12,
+"containerMarginTop": 12,
+"rowGap": 12
+}
+},
+{
+"columnAdder": 0,
+"columnMultiplier": 1,
+"containerSize": "CONTAINER_SIZE_MEDIUM",
+"containerType": "CONTAINER_TYPE_VERTICAL_LIST",
+"maxColumnCount": 1,
+"maxWidth": 1023,
+"minColumnCount": 1,
+"minColumnSize": 310,
+"spacingConfiguration": {
+"columnGap": 12,
+"containerMarginBottom": 16,
+"containerMarginEnd": 16,
+"containerMarginStart": 16,
+"containerMarginTop": 16,
+"rowGap": 12
+}
+},
+{
+"columnAdder": 0,
+"columnMultiplier": 1,
+"containerSize": "CONTAINER_SIZE_WIDE",
+"containerType": "CONTAINER_TYPE_VERTICAL_LIST",
+"maxColumnCount": 1,
+"maxWidth": 2047,
+"minColumnCount": 1,
+"minColumnSize": 310,
+"spacingConfiguration": {
+"columnGap": 12,
+"containerMarginBottom": 16,
+"containerMarginEnd": 16,
+"containerMarginStart": 16,
+"containerMarginTop": 16,
+"rowGap": 12
+}
+}
+],
+"responsiveSize": "RESPONSIVE_SIZE_COMPACT"
+}
+}
+},
+"webComponentHint": {
+"componentVersion": "WEB_COMPONENT_VERSION_SHARED"
+}
+}
+},
+"selected": true,
+"tabIdentifier": "PL"
+}
+}
+]
+}
+},
+"header": {
+"pageHeaderRenderer": {
+"content": {
+"pageHeaderViewModel": {
+"actions": {
+"flexibleActionsViewModel": {
+"actionsRows": [
+{
+"actions": [
+{
+"buttonViewModel": {
+"accessibilityText": "Play all",
+"buttonSize": "BUTTON_VIEW_MODEL_SIZE_DEFAULT",
+"iconName": "PLAY_ARROW",
+"isFullWidth": false,
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 3832,
+"url": "/watch?v=gTD22Bztcfk&list=PLQMVnqe4XbictUtFZK1-gBYvyUzTWJnOk&pp=iAQB",
+"webPageType": "WEB_PAGE_TYPE_WATCH"
+}
+},
+"watchEndpoint": {
+"loggingContext": {
+"vssLoggingContext": {
+"serializedContextData": "GiJQTFFNVm5xZTRYYmljdFV0RlpLMS1nQll2eVV6VFdKbk9r"
+}
+},
+"playerParams": "iAQB",
+"playlistId": "PLQMVnqe4XbictUtFZK1-gBYvyUzTWJnOk",
+"videoId": "gTD22Bztcfk"
+}
+}
+},
+"style": "BUTTON_VIEW_MODEL_STYLE_OVERLAY",
+"title": "Play all",
+"type": "BUTTON_VIEW_MODEL_TYPE_FILLED"
+}
+},
+{
+"toggleButtonViewModel": {
+"defaultButtonViewModel": {
+"buttonViewModel": {
+"accessibilityText": "Save playlist",
+"buttonSize": "BUTTON_VIEW_MODEL_SIZE_DEFAULT",
+"iconName": "LIBRARY_ADD",
+"isFullWidth": false,
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"ignoreNavigation": true
+}
+},
+"modalEndpoint": {
+"modal": {
+"modalWithTitleAndButtonRenderer": {
+"button": {
+"buttonRenderer": {
+"isDisabled": false,
+"navigationEndpoint": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 83769,
+"url": "https://accounts.google.com/ServiceLogin?service=youtube&uilel=3&passive=true&continue=https%3A%2F%2Fwww.youtube.com%2Fsignin%3Faction_handle_signin%3Dtrue%26app%3Dm%26hl%3Den%26next%3D%252Fplaylist%253Flist%253DPLQMVnqe4XbictUtFZK1-gBYvyUzTWJnOk&hl=en",
+"webPageType": "WEB_PAGE_TYPE_UNKNOWN"
+}
+},
+"signInEndpoint": {
+"nextEndpoint": {
+"browseEndpoint": {
+"browseId": "VLPLQMVnqe4XbictUtFZK1-gBYvyUzTWJnOk"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 5754,
+"url": "/playlist?list=PLQMVnqe4XbictUtFZK1-gBYvyUzTWJnOk",
+"webPageType": "WEB_PAGE_TYPE_PLAYLIST"
+}
+}
+}
+}
+},
+"size": "SIZE_DEFAULT",
+"style": "STYLE_BRAND",
+"text": {
+"runs": [
+{
+"text": "Sign in"
+}
+]
+}
+}
+},
+"content": {
+"runs": [
+{
+"text": "Sign in to save this playlist."
+}
+]
+},
+"title": {
+"runs": [
+{
+"text": "Want to save this playlist?"
+}
+]
+}
+}
+}
+}
+}
+},
+"style": "BUTTON_VIEW_MODEL_STYLE_OVERLAY",
+"type": "BUTTON_VIEW_MODEL_TYPE_TONAL"
+}
+},
+"identifier": "",
+"isToggled": false,
+"toggledButtonViewModel": {
+"buttonViewModel": {
+"accessibilityText": "Remove from Library",
+"buttonSize": "BUTTON_VIEW_MODEL_SIZE_DEFAULT",
+"iconName": "LIBRARY_REMOVE",
+"isFullWidth": false,
+"style": "BUTTON_VIEW_MODEL_STYLE_OVERLAY",
+"type": "BUTTON_VIEW_MODEL_TYPE_TONAL"
+}
+}
+}
+},
+{
+"buttonViewModel": {
+"accessibilityText": "Share",
+"buttonSize": "BUTTON_VIEW_MODEL_SIZE_DEFAULT",
+"iconName": "SHARE_ARROW",
+"isFullWidth": false,
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"ignoreNavigation": true
+}
+},
+"shareEntityEndpoint": {
+"serializedShareEntity": "EiJQTFFNVm5xZTRYYmljdFV0RlpLMS1nQll2eVV6VFdKbk9r",
+"sharePanelType": "SHARE_PANEL_TYPE_UNIFIED_SHARE_PANEL"
+}
+}
+},
+"style": "BUTTON_VIEW_MODEL_STYLE_OVERLAY",
+"type": "BUTTON_VIEW_MODEL_TYPE_TONAL"
+}
+},
+{
+"buttonViewModel": {
+"accessibilityText": "More actions",
+"buttonSize": "BUTTON_VIEW_MODEL_SIZE_DEFAULT",
+"enableIconButton": true,
+"iconName": "MORE_VERT",
+"isFullWidth": false,
+"onTap": {
+"innertubeCommand": {
+"showSheetCommand": {
+"panelLoadingStrategy": {
+"inlineContent": {
+"sheetViewModel": {
+"content": {
+"listViewModel": {
+"listItems": [
+{
+"listItemViewModel": {
+"leadingImage": {
+"sources": [
+{
+"clientResource": {
+"imageName": "SHUFFLE"
+}
+}
+]
+},
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 3832,
+"url": "/watch?v=NS1Qlu1JTOs&list=PLQMVnqe4XbictUtFZK1-gBYvyUzTWJnOk&pp=iAQB",
+"webPageType": "WEB_PAGE_TYPE_WATCH"
+}
+},
+"watchEndpoint": {
+"loggingContext": {
+"vssLoggingContext": {
+"serializedContextData": "GiJQTFFNVm5xZTRYYmljdFV0RlpLMS1nQll2eVV6VFdKbk9r"
+}
+},
+"params": "CK9HIAg%3D",
+"playerParams": "iAQB",
+"playlistId": "PLQMVnqe4XbictUtFZK1-gBYvyUzTWJnOk",
+"videoId": "NS1Qlu1JTOs"
+}
+}
+}
+},
+"loggingContext": {}
+},
+"title": {
+"content": "Shuffle"
+}
+}
+}
+]
+}
+}
+}
+}
+}
+}
+}
+},
+"state": "BUTTON_VIEW_MODEL_STATE_ACTIVE",
+"style": "BUTTON_VIEW_MODEL_STYLE_OVERLAY",
+"type": "BUTTON_VIEW_MODEL_TYPE_TONAL"
+}
+}
+]
+}
+],
+"justifyContent": "FLEXIBLE_ACTIONS_JUSTIFY_CONTENT_START",
+"minimumRowHeight": 48,
+"rendererContext": {
+"loggingContext": {}
+}
+}
+},
+"background": {
+"cinematicContainerViewModel": {
+"backgroundImageConfig": {
+"image": {
+"sources": [
+{
+"height": 180,
+"url": "https://i.ytimg.com/vi/gTD22Bztcfk/mqdefault.jpg",
+"width": 320
+},
+{
+"height": 386,
+"url": "https://i.ytimg.com/vi/gTD22Bztcfk/hq720.jpg?sqp=-oaymwEXCK4FEIIDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLD1Vr8IgsIMEb-ih1EIJ-MUSYAJWg",
+"width": 686
+}
+]
+}
+},
+"config": {
+"applyClientImageBlur": true,
+"colorSourceSizeMultiplier": 2,
+"darkThemeBackgroundColor": 4284828986,
+"lightThemeBackgroundColor": 4284828986
+},
+"gradientColorConfig": [
+{
+"darkThemeColor": 3429190970,
+"lightThemeColor": 3429190970,
+"startLocation": 0
+},
+{
+"darkThemeColor": 1281707322,
+"lightThemeColor": 1281707322,
+"startLocation": 0.33
+},
+{
+"darkThemeColor": 4279176975,
+"lightThemeColor": 3429190970,
+"startLocation": 1
+}
+]
+}
+},
+"description": {
+"descriptionPreviewViewModel": {
+"description": {
+"content": "How-To's & Educational Videos in a Few Minutes"
+},
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"innertubeCommand": {
+"showEngagementPanelEndpoint": {
+"engagementPanel": {
+"engagementPanelSectionListRenderer": {
+"content": {
+"sectionListRenderer": {
+"contents": [
+{
+"itemSectionRenderer": {
+"contents": [
+{
+"messageRenderer": {
+"style": {
+"value": "RENDER_STYLE_HORIZONTAL"
+},
+"text": {
+"runs": [
+{
+"text": "How-To's & Educational Videos in a Few Minutes"
+}
+]
+}
+}
+}
+],
+"separatorDetails": {
+"hasBottomSeparator": false
+}
+}
+}
+]
+}
+},
+"header": {
+"engagementPanelTitleHeaderRenderer": {
+"title": {
+"runs": [
+{
+"text": "Description"
+}
+]
+},
+"visibilityButton": {
+"buttonRenderer": {
+"command": {
+"changeEngagementPanelVisibilityAction": {
+"targetId": "engagement-panel-page-headers-description",
+"visibility": "ENGAGEMENT_PANEL_VISIBILITY_HIDDEN"
+}
+},
+"icon": {
+"iconType": "CLOSE"
+}
+}
+}
+}
+},
+"identifier": {
+"surface": "ENGAGEMENT_PANEL_SURFACE_BROWSE",
+"tag": "engagement-panel-page-headers-description"
+},
+"targetId": "engagement-panel-page-headers-description"
+}
+},
+"engagementPanelPresentationConfigs": {
+"engagementPanelPopupPresentationConfig": {
+"popupType": "PANEL_POPUP_TYPE_DIALOG"
+}
+},
+"identifier": {
+"surface": "ENGAGEMENT_PANEL_SURFACE_BROWSE",
+"tag": "engagement-panel-page-headers-description"
+}
+}
+}
+}
+},
+"loggingContext": {}
+},
+"truncationText": {
+"content": "...more"
+}
+}
+},
+"enableFlexibleActionsButtonsWrapper": false,
+"hasTopbarAnimation": true,
+"heroImage": {
+"contentPreviewImageViewModel": {
+"image": {
+"sources": [
+{
+"height": 180,
+"url": "https://i.ytimg.com/vi/gTD22Bztcfk/mqdefault.jpg",
+"width": 320
+},
+{
+"height": 386,
+"url": "https://i.ytimg.com/vi/gTD22Bztcfk/hq720.jpg?sqp=-oaymwEXCK4FEIIDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLD1Vr8IgsIMEb-ih1EIJ-MUSYAJWg",
+"width": 686
+}
+]
+},
+"layoutMode": "CONTENT_PREVIEW_IMAGE_LAYOUT_MODE_FULL_WIDTH",
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"innertubeCommand": {
+"commandMetadata": {
+"webCommandMetadata": {
+"rootVe": 3832,
+"url": "/watch?v=gTD22Bztcfk&list=PLQMVnqe4XbictUtFZK1-gBYvyUzTWJnOk&pp=iAQB0gcJCSIHa94AFGB0",
+"webPageType": "WEB_PAGE_TYPE_WATCH"
+}
+},
+"watchEndpoint": {
+"loggingContext": {
+"vssLoggingContext": {
+"serializedContextData": "GiJQTFFNVm5xZTRYYmljdFV0RlpLMS1nQll2eVV6VFdKbk9r"
+}
+},
+"playerParams": "iAQB0gcJCSIHa94AFGB0",
+"playlistId": "PLQMVnqe4XbictUtFZK1-gBYvyUzTWJnOk",
+"videoId": "gTD22Bztcfk"
+}
+}
+}
+},
+"loggingContext": {}
+},
+"style": "CONTENT_PREVIEW_IMAGE_STYLE_HORIZONTAL_RECTANGLE_16_BY_9"
+}
+},
+"metadata": {
+"contentMetadataViewModel": {
+"delimiter": "•",
+"metadataRows": [
+{
+"metadataParts": [
+{
+"avatarStack": {
+"avatarStackViewModel": {
+"avatars": [
+{
+"avatarViewModel": {
+"avatarImageSize": "AVATAR_SIZE_XS",
+"image": {
+"processor": {
+"borderImageProcessor": {
+"circular": true
+}
+},
+"sources": [
+{
+"height": 48,
+"url": "https://yt3.ggpht.com/qbmTjtDFUcc76O6RxBX-uIsLfJL1v3_KwwySH8QiunsvyGeJTvOE1R938iDAQ6eAdNycDVIg3A=s48-c-k-c0x00ffffff-no-rj",
+"width": 48
+}
+]
+}
+}
+}
+],
+"rendererContext": {
+"commandContext": {
+"onTap": {
+"innertubeCommand": {
+"browseEndpoint": {
+"browseId": "UC0vBXGSyV14uvJ4hECDOl0Q",
+"canonicalBaseUrl": "/@techquickie"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@techquickie",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+}
+}
+},
+"loggingContext": {}
+},
+"text": {
+"commandRuns": [
+{
+"length": 11,
+"onTap": {
+"innertubeCommand": {
+"browseEndpoint": {
+"browseId": "UC0vBXGSyV14uvJ4hECDOl0Q",
+"canonicalBaseUrl": "/@techquickie"
+},
+"commandMetadata": {
+"webCommandMetadata": {
+"apiUrl": "/youtubei/v1/browse",
+"rootVe": 3611,
+"url": "/@techquickie",
+"webPageType": "WEB_PAGE_TYPE_CHANNEL"
+}
+}
+}
+},
+"startIndex": 0
+}
+],
+"content": "Techquickie"
+}
+}
+}
+}
+]
+},
+{
+"metadataParts": [
+{
+"text": {
+"content": "Playlist"
+}
+},
+{
+"text": {
+"content": "1,151 videos"
+}
+},
+{
+"text": {
+"content": "12,819,751 views"
+}
+}
+]
+}
+],
+"rendererContext": {
+"loggingContext": {}
+}
+}
+},
+"rendererContext": {
+"loggingContext": {}
+},
+"title": {
+"dynamicTextViewModel": {
+"rendererContext": {
+"loggingContext": {}
+},
+"text": {
+"content": "As Fast As Possible"
+}
+}
+}
+}
+},
+"pageTitle": "As Fast As Possible",
+"topBarAnimation": {
+"fadeOffsetEndPercent": 1,
+"fadeOffsetStartPercent": 0.25
+}
+}
+}
+}

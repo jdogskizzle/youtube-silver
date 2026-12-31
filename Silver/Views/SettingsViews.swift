@@ -19,6 +19,18 @@ struct PlaybackSettingsView: View {
                 Text("Videos without this resolution use the closest lower one. The player's own menu changes only the video you are watching.")
             }
             Section {
+                Picker("When leaving the app", selection: $settings.values.playback.whenLeaving) {
+                    ForEach(PlaybackSettings.Leaving.allCases, id: \.self) { Text($0.title).tag($0) }
+                }
+            } footer: {
+                Text("Applies to a playing video when you close the app or lock the phone. Picture in Picture can also be started from the player.")
+            }
+            Section {
+                Toggle("Show dislikes", isOn: $settings.values.playback.showsDislikes)
+            } footer: {
+                Text("Counts come from Return YouTube Dislike (returnyoutubedislike.com), which receives the ID of each video you open.")
+            }
+            Section {
                 Toggle("Captions on", isOn: $settings.values.captions.isOn)
                 Picker("Language", selection: $settings.values.captions.language) {
                     Text("Same as iPhone").tag("")
@@ -196,7 +208,7 @@ struct DeArrowSettingsView: View {
                 }
                 .disabled(!values.replacesThumbnails)
                 Section("Switch button") {
-                    Toggle("Always show it in lists", isOn: options.alwaysShowsSwapButton)
+                    Toggle("Show it in lists", isOn: options.showsSwapButtonInLists)
                     Toggle("Include reformatted titles", isOn: options.showsSwapButtonForFormatted)
                 }
                 Section {

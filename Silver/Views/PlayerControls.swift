@@ -30,6 +30,9 @@ struct PlayerControls: View {
             } else if isVisible {
                 transport
             }
+            if playback.state.isFloating && !isVisible {
+                Text("Playing in Picture in Picture").font(.footnote)
+            }
             Group {
                 VStack {
                     topBar
@@ -90,6 +93,11 @@ struct PlayerControls: View {
                     .foregroundColor(settings.color(.highlight))
             }
             if isFullScreen { TabsButton() }
+            if isPlayable {
+                icon(playback.state.isFloating ? "pip.exit" : "pip.enter",
+                     playback.state.isFloating ? "Leave Picture in Picture" : "Picture in Picture",
+                     size: 16) { player.toggleFloating() }
+            }
             CaptionMenu()
             QualityMenu(height: playback.state.height)
             SpeedMenu(rate: playback.state.rate)

@@ -35,7 +35,7 @@ struct VideoRow: View {
                         .contentShape(Rectangle())
                     }
                     .accessibilityHidden(true)
-                    if details.canSwap, settings.values.deArrow.alwaysShowsSwapButton {
+                    if details.canSwap, settings.values.deArrow.showsSwapButtonInLists {
                         SwapButton(video: video).labelStyle(.iconOnly)
                             .foregroundColor(.secondary).frame(width: 28, height: 36)
                     }
@@ -63,6 +63,12 @@ struct VideoRow: View {
                 Label("Play in current tab", systemImage: "play.square")
             }
         }
+        Button { router.withAccount { player.saveToWatchLater(video) } } label: {
+            Label("Save to Watch later", systemImage: "clock")
+        }
+        Button { router.withAccount { router.sheet = .save(video) } } label: {
+            Label("Save to playlist", systemImage: "text.badge.plus")
+        }
         if video.channel != nil {
             Button { openChannel() } label: { Label("Go to channel", systemImage: "person.circle") }
         }
@@ -70,7 +76,7 @@ struct VideoRow: View {
     }
 
     private func openChannel() {
-        if let channel = video.channel { router.sheet = .channel(channel) }
+        if let channel = video.channel { router.open(.channel(channel)) }
     }
 }
 

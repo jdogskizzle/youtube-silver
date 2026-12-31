@@ -1,6 +1,6 @@
 import AudioToolbox
 import Combine
-import Foundation
+import UIKit
 
 struct PlaybackState {
     var time = 0.0
@@ -8,6 +8,8 @@ struct PlaybackState {
     var isPaused = true
     var isBuffering = false
     var isEnded = false
+    /// In Picture in Picture.
+    var isFloating = false
     var rate = 1.0
     /// The picture's actual height, such as 720. Zero until known.
     var height = 0
@@ -61,6 +63,10 @@ final class Player: ObservableObject {
     private var noticeTask: Task<Void, Never>?
     private var skipTask: Task<Void, Never>?
     private var settingsWatch: AnyCancellable?
+    private var appWatch: [AnyCancellable] = []
+    /// Whether leaving the app, rather than a tap, started Picture in Picture.
+    private var floatedByLeaving = false
+    private var backgroundTime = UIBackgroundTaskIdentifier.invalid
     private var infoCache: [String: WatchInfo] = [:]
     private var segments: [Segment] = []
     /// Segments already skipped or declined, so rewinding lets you watch them.
@@ -83,23 +89,27 @@ final class Player: ObservableObject {
             self?.saveProgress()
             self?.park()
         }
+        // Likes and subscriptions belong to the account.
+        page.onAccountChange = { [weak self] in self?.infoCache = [:] }
         settingsWatch = settings.$values.removeDuplicates().dropFirst()
             .receive(on: DispatchQueue.main)
             .scan((settings.values, settings.values)) { ($0.1, $1) }
             .sink { [weak self] old, new in self?.settingsChanged(from: old, to: new) }
+        watchApp()
     }
 
     // MARK: Tabs
 
     /// Switches to the video's tab, opening a new one if it has none.
-    func play(_ video: Video) {
+    func play(_ video: Video, at time: Double? = nil) {
         isExpanded = true
-        if video.id == self.video?.id {
-            if isParked || error != nil { start() }
+        if video.id == self.video?.id, !isParked, error == nil {
+            if let time = time { seek(to: time) }
             return
         }
         saveProgress()
         list.open(video)
+        if let time = time { list.setProgress(time: time, duration: 0) }
         start()
     }
 
@@ -160,6 +170,9 @@ final class Player: ObservableObject {
         prepare(tab)
         isParked = false
         isStarting = true
+        if let info = infoCache[tab.video.id] {
+            list.describe(tab.video.id, title: info.title, channel: info.channel)
+        }
         saveTabs()
         loadSegments(tab.video.id)
         startTask = Task {
@@ -215,6 +228,7 @@ final class Player: ObservableObject {
         do {
             let loaded = try await page.watchInfo(id)
             infoCache[id] = loaded
+            list.describe(id, title: loaded.title, channel: loaded.channel)
             if video?.id == id {
                 info = loaded
                 updatePlan(settings.values) // The channel may only now be known.
@@ -263,6 +277,104 @@ final class Player: ObservableObject {
     func setRate(_ rate: Double) {
         playback.state.rate = rate
         page.control("rate", rate)
+    }
+
+    // MARK: Leaving the app
+
+    private func watchApp() {
+        func on(_ name: Notification.Name, _ action: @escaping (Player) -> Void) {
+            NotificationCenter.default.publisher(for: name)
+                .sink { [weak self] _ in if let self = self { action(self) } }
+                .store(in: &appWatch)
+        }
+        on(UIApplication.willResignActiveNotification) { $0.willLeave() }
+        on(UIApplication.didEnterBackgroundNotification) { $0.didLeave() }
+        on(UIApplication.didBecomeActiveNotification) { $0.didReturn() }
+    }
+
+    private var isPlaying: Bool { video != nil && !isParked && (isStarting || !playback.state.isPaused) }
+
+    /// Picture in Picture can only start while the app is still on screen.
+    private func willLeave() {
+        guard settings.values.playback.whenLeaving == .pictureInPicture, isPlaying, !isStarting,
+              !playback.state.isFloating else { return }
+        floatedByLeaving = true
+        page.control("float", 1)
+    }
+
+    /// The system pauses web video once the app is out of sight, a moment after
+    /// this. Playing it again straight away is allowed and keeps the sound on.
+    private func didLeave() {
+        saveProgress()
+        guard settings.values.playback.whenLeaving != .pause, isPlaying else { return }
+        endBackgroundTime()
+        backgroundTime = UIApplication.shared.beginBackgroundTask { [weak self] in
+            Task { @MainActor in self?.endBackgroundTime() }
+        }
+        Task {
+            for _ in 0..<12 {
+                page.control("play")
+                try? await Task.sleep(nanoseconds: 250_000_000)
+            }
+            page.record(.background, detail: playback.state.isPaused ? "stopped" : "playing")
+            endBackgroundTime()
+        }
+    }
+
+    private func didReturn() {
+        if floatedByLeaving { page.control("float", 0) }
+        floatedByLeaving = false
+    }
+
+    private func endBackgroundTime() {
+        guard backgroundTime != .invalid else { return }
+        UIApplication.shared.endBackgroundTask(backgroundTime)
+        backgroundTime = .invalid
+    }
+
+    func toggleFloating() { page.control("float", playback.state.isFloating ? 0 : 1) }
+
+    // MARK: Votes and subscribing
+
+    /// Shows the change at once and takes it back if YouTube refuses it.
+    func rate(_ status: LikeStatus) {
+        guard let id = video?.id, let old = infoCache[id]?.likeStatus, old != status else { return }
+        change(id) { $0.likeStatus = status }
+        Task {
+            do { try await page.rate(id, status) } catch {
+                change(id) { $0.likeStatus = old }
+                page.show("Not saved. \(error.localizedDescription)")
+            }
+        }
+    }
+
+    func saveToWatchLater(_ video: Video) {
+        Task {
+            do {
+                try await page.setSaved(true, video.id, in: Playlist.watchLater.id)
+                page.show("Saved to Watch later")
+            } catch {
+                page.show("Not saved. \(error.localizedDescription)")
+            }
+        }
+    }
+
+    func setSubscribed(_ subscribed: Bool, to channel: Channel) {
+        guard let id = video?.id else { return }
+        change(id) { $0.isSubscribed = subscribed }
+        Task {
+            do { try await page.setSubscribed(subscribed, to: channel.id) } catch {
+                change(id) { $0.isSubscribed = !subscribed }
+                page.show("Not saved. \(error.localizedDescription)")
+            }
+        }
+    }
+
+    private func change(_ id: String, _ edit: (inout WatchInfo) -> Void) {
+        guard var changed = infoCache[id] else { return }
+        edit(&changed)
+        infoCache[id] = changed
+        if video?.id == id { info = changed }
     }
 
     // MARK: SponsorBlock

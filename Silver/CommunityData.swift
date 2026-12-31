@@ -48,6 +48,15 @@ final class CommunityData: ObservableObject {
         Task { _ = try? await URLSession.shared.data(for: request) }
     }
 
+    // MARK: Return YouTube Dislike
+
+    /// Looked up by the video's full ID, as the service offers no other way.
+    func votes(for id: String) async -> Votes? {
+        guard let data = try? await fetch("https://returnyoutubedislikeapi.com", "/votes",
+                                          [URLQueryItem(name: "videoId", value: id)]) else { return nil }
+        return (try? JSON(data: data)).flatMap(Votes.init)
+    }
+
     // MARK: DeArrow
 
     func cachedBranding(for id: String) -> Branding? { brandings[id] }

@@ -2,18 +2,179 @@ import Foundation
 
 enum Parser {
     private static let classic: Set<String> = [
-        "videoWithContextRenderer", "compactVideoRenderer", "videoRenderer",
+        "videoWithContextRenderer", "compactVideoRenderer", "videoRenderer", "playlistVideoRenderer",
+        "channelFeaturedVideoRenderer",
     ]
 
-    static func feed(_ response: JSON) -> FeedPage {
+    private static let playlistKeys: Set<String> = [
+        "compactPlaylistRenderer", "playlistRenderer", "gridPlaylistRenderer",
+    ]
+    private static let channelKeys: Set<String> = [
+        "channelListSubMenuAvatarRenderer", "channelListItemRenderer", "compactChannelRenderer",
+        "channelRenderer", "guideEntryRenderer",
+    ]
+
+    /// Reads any page that lists videos. Playlists and channels among them are
+    /// left out unless asked for.
+    static func feed(_ response: JSON, includesAll: Bool = false) -> FeedPage {
         // Headers and pop-up panels hold unrelated items, so skip them.
         let sections = ["contents", "onResponseReceivedCommands",
                         "onResponseReceivedActions", "onResponseReceivedEndpoints"]
             .map { response[$0] }
+        var seen = Set<String>()
+        let items = sections.flatMap { list in
+            includesAll ? self.items(in: list) : videos(in: list).map { FeedItem(id: $0.id, kind: .video($0)) }
+        }
         return FeedPage(
-            videos: sections.flatMap(videos),
-            continuation: sections.flatMap { $0.all(["continuationItemRenderer"]) }
-                .last?.value.first("continuationCommand")["token"].string)
+            items: items.filter { seen.insert($0.id).inserted },
+            title: response["header"].first("pageTitle").string,
+            continuation: sections
+                .flatMap { $0.all(["continuationItemRenderer", "continuationItemViewModel"]) }
+                .last?.value.all(["continuationCommand"])
+                .compactMap { $0.value.first("token").string }.first,
+            header: channelHeader(response), sorts: sorts(response))
+    }
+
+    /// A channel's Home tab: titled shelves of videos, playlists and channels.
+    static func channelHome(_ response: JSON) -> FeedPage {
+        let sections = response["contents"].first("sectionListRenderer")["contents"].array
+            .flatMap { $0["itemSectionRenderer"].exists ? $0["itemSectionRenderer"]["contents"].array : [$0] }
+        var items: [FeedItem] = []
+        for (index, section) in sections.enumerated() {
+            let shelf = section["shelfRenderer"]
+            // Shelves can repeat a video, and rows need distinct names.
+            let content = self.items(in: shelf.exists ? shelf["content"] : section)
+                .map { FeedItem(id: "\(index)-\($0.id)", kind: $0.kind) }
+            guard !content.isEmpty else { continue }
+            if let title = shelf["title"].text {
+                let id = shelf["endpoint"].first("browseId").string ?? ""
+                items.append(FeedItem(id: "\(index)", kind: .heading(
+                    title, id.hasPrefix("VL") ? Playlist(id: String(id.dropFirst(2)), title: title) : nil)))
+            }
+            items += content
+        }
+        return FeedPage(items: items, header: channelHeader(response))
+    }
+
+    private static func items(in json: JSON) -> [FeedItem] {
+        json.all(classic.union(playlistKeys).union(channelKeys).union(["lockupViewModel"]))
+            .compactMap { key, value in
+                if let video = key == "lockupViewModel" ? lockup(value) : classic.contains(key) ? video(value) : nil {
+                    return FeedItem(id: video.id, kind: .video(video))
+                }
+                if let playlist = playlist(key, value) {
+                    return FeedItem(id: playlist.id, kind: .playlist(playlist))
+                }
+                if channelKeys.contains(key), let channel = summary(value) {
+                    return FeedItem(id: channel.id, kind: .channel(channel))
+                }
+                return nil
+            }
+    }
+
+    static func playlists(_ response: JSON) -> [Playlist] {
+        var seen = Set<String>()
+        return response["contents"].all(playlistKeys.union(["lockupViewModel"]))
+            .compactMap(playlist).filter { seen.insert($0.id).inserted }
+    }
+
+    private static func playlist(_ key: String, _ json: JSON) -> Playlist? {
+        let found: Playlist
+        if playlistKeys.contains(key) {
+            guard let id = json["playlistId"].string, let title = json["title"].text else { return nil }
+            found = Playlist(
+                id: id, title: title,
+                detail: json["videoCountText"].text ?? json["videoCountShortText"].text,
+                thumbnail: image(json["thumbnail"]["thumbnails"].exists
+                    ? json["thumbnail"]["thumbnails"] : json.first("thumbnails")))
+        } else {
+            guard json["contentType"].string == "LOCKUP_CONTENT_TYPE_PLAYLIST",
+                  let id = json["contentId"].string,
+                  let title = json["metadata"]["lockupMetadataViewModel"]["title"].text else { return nil }
+            found = Playlist(
+                id: id, title: title,
+                detail: json["contentImage"].first("thumbnailBadgeViewModel")["text"].text,
+                thumbnail: image(json["contentImage"].first("sources")))
+        }
+        // Mixes are endless and made up on the spot, so they cannot be opened.
+        return found.id.hasPrefix("RD") ? nil : found
+    }
+
+    static func channels(_ response: JSON) -> [ChannelSummary] {
+        var seen = Set<String>()
+        return response.all(channelKeys).compactMap { summary($0.value) }
+            .filter { seen.insert($0.id).inserted }
+    }
+
+    private static func summary(_ json: JSON) -> ChannelSummary? {
+        let ids = [json["channelId"].string] + json.all(["browseId"]).map { $0.value.string }
+        let label = json["accessibility"].first("label").string ?? json["thumbnail"].first("label").string
+        guard let id = ids.compactMap({ $0 }).first(where: { $0.hasPrefix("UC") }),
+              let name = json["title"].text ?? json["displayName"].text ?? json["formattedTitle"].text ?? label
+        else { return nil }
+        return ChannelSummary(
+            channel: Channel(id: id, name: name), avatar: image(json["thumbnail"]["thumbnails"]),
+            detail: json["videoCountText"].text ?? json["subscriberCountText"].text,
+            hasNew: json["hasNewContent"].raw as? Bool
+                ?? (json["presentationStyle"].string == "GUIDE_ENTRY_PRESENTATION_STYLE_NEW_CONTENT"))
+    }
+
+    private static func channelHeader(_ response: JSON) -> ChannelHeader? {
+        let header = response["header"]["pageHeaderRenderer"]
+        let details = response["metadata"]["channelMetadataRenderer"]
+        guard let name = details["title"].string else { return nil }
+        return ChannelHeader(
+            name: name,
+            avatar: image(header.first("avatarViewModel")["image"]["sources"])
+                ?? image(details["avatar"]["thumbnails"]),
+            banner: image(header.first("imageBannerViewModel")["image"]["sources"]),
+            details: header.first("metadataRows").array
+                .flatMap { $0["metadataParts"].array.compactMap { $0["text"].text } },
+            isSubscribed: isSubscribed(header, in: response))
+    }
+
+    /// The Videos tab's sort menu. Told apart from its other menus by having
+    /// tokens, and from its languages by position: newest, popular, oldest.
+    private static func sorts(_ response: JSON) -> [String] {
+        let grid = response["contents"].first("richGridRenderer")["header"]
+        func tokens(_ key: String) -> [String] {
+            grid.all([key]).compactMap { $0.value.first("continuationCommand")["token"].string }
+        }
+        let menu = tokens("listItemViewModel"), chips = tokens("chipCloudChipRenderer")
+        return menu.count == 3 ? menu : chips.count == 3 ? chips : []
+    }
+
+    private static func isSubscribed(_ scope: JSON, in response: JSON) -> Bool? {
+        let state = scope.first("subscribeState")
+        // The state can also arrive separately, under the same key.
+        let update = response["frameworkUpdates"].all(["subscriptionStateEntity"])
+            .first { $0.value["key"].string == state["key"].string }?.value
+        return update?["subscribed"].raw as? Bool ?? state["subscribed"].raw as? Bool
+            ?? scope.first("subscribeButtonRenderer")["subscribed"].raw as? Bool
+    }
+
+    static func saveOptions(_ response: JSON) -> [SaveOption] {
+        response.all(["playlistAddToOptionRenderer"]).compactMap { _, option in
+            guard let id = option["playlistId"].string, let title = option["title"].text else { return nil }
+            return SaveOption(id: id, title: title, isSaved: option["containsSelectedVideos"].string == "ALL")
+        }
+    }
+
+    /// Names the building blocks of a page this could not read, so the reason
+    /// can be found. Contains nothing personal.
+    static func outline(_ response: JSON) -> String {
+        var names = Set<String>()
+        func walk(_ value: Any) {
+            if let list = value as? [Any] { return list.forEach(walk) }
+            for (key, child) in value as? [String: Any] ?? [:] {
+                if key.hasSuffix("Renderer") || key.hasSuffix("ViewModel") { names.insert(key) }
+                walk(child)
+            }
+        }
+        for key in ["contents", "items", "onResponseReceivedActions"] {
+            if let raw = response[key].raw { walk(raw) }
+        }
+        return names.sorted().joined(separator: ", ")
     }
 
     static func watch(_ response: JSON) -> WatchInfo {
@@ -24,14 +185,25 @@ enum Parser {
         let name = header["channel"].text
         let channelID = section.all(["browseId"]).compactMap { $0.value.string }
             .first { $0.hasPrefix("UC") }
+        let comments = response["engagementPanels"].array.map { $0["engagementPanelSectionListRenderer"] }
+            .first { $0["panelIdentifier"].string == "engagement-panel-comments-section" } ?? JSON(nil)
+        let initial = section.first("likeStatusEntity")
+        let status = response["frameworkUpdates"].all(["likeStatusEntity"])
+            .first { $0.value["key"].string == initial["key"].string }?.value ?? initial
 
         return WatchInfo(
             title: metadata["title"].text ?? header["title"].text,
             channel: channelID.flatMap { id in name.map { Channel(id: id, name: $0) } },
             avatar: image(section.first("avatarViewModel")["image"]["sources"]),
             details: [header["views"].text, header["publishDate"].text].compactMap { $0 },
-            description: response["engagementPanels"].first("attributedDescriptionBodyText").text,
-            related: videos(in: contents))
+            description: RichText(response["engagementPanels"].first("attributedDescriptionBodyText")),
+            related: videos(in: contents),
+            likes: header.first("factoidIfIndifferent").first("value").text
+                ?? header.first("factoidIfLiked").first("value").text,
+            likeStatus: status["likeStatus"].string.flatMap(LikeStatus.init) ?? .none,
+            isSubscribed: isSubscribed(section, in: response),
+            commentCount: comments["header"].first("contextualInfo").text,
+            commentsToken: comments["content"].first("continuationCommand")["token"].string)
     }
 
     static func accounts(_ response: JSON) -> [Account] {
@@ -105,7 +277,7 @@ enum Parser {
         return Channel(id: id, name: name)
     }
 
-    private static func image(_ sources: JSON) -> URL? {
+    static func image(_ sources: JSON) -> URL? {
         sources.array.last?["url"].string
             .map { $0.hasPrefix("//") ? "https:" + $0 : $0 }
             .flatMap(URL.init(string:))
