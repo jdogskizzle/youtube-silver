@@ -47,6 +47,9 @@ jobs:
           mkdir Payload
           cp -R Silver.xcarchive/Products/Applications/Silver.app Payload/
           zip -qry Silver.ipa Payload
+          # What App Store Connect checks, for the log.
+          ls Payload/Silver.app
+          plutil -p Payload/Silver.app/Info.plist
       - uses: actions/upload-artifact@v4
         with:
           name: Silver-unsigned-ipa
