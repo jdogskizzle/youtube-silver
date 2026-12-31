@@ -23,7 +23,26 @@ picture quality from the player's size.
 - `Silver/Resources/adblock.js`: ad removal.
 - `Silver/CommunityData.swift`: the SponsorBlock, DeArrow and dislike servers.
 - `Silver/YouTubeAPI.swift`: every request made to YouTube.
+- `Silver/Core/TabSync.swift`: how changes made on several devices are merged.
+- `Silver/CloudSync.swift` and `Silver/TabStore.swift`: exchange them through iCloud.
 - `Silver/Router.swift`: which page is open, and where links lead.
+
+## The same tabs on all devices
+
+Open videos, positions and recently closed videos are kept in the person's private
+iCloud storage. While in use, the apps ask for news every few seconds. The device
+that last started playing a video decides its position, so late reports from the
+other are ignored. When one device starts a video that another is playing, the other
+stops.
+
+This needs the following in the developer account:
+
+- An iCloud container, `iCloud.com.jdogskizzle.silver`, turned on for the App IDs of
+  both apps.
+- In the container's production schema, a record type `Tab` with a field `data` of
+  type Bytes.
+- A Developer ID provisioning profile for `com.jdogskizzle.silver.mac`, as base64 in
+  the repository secret `MAC_PROFILE`.
 
 ## Install on iPhone
 
