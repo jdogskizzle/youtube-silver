@@ -1,5 +1,6 @@
 # Asks App Store Connect about the app before any slow build, so that a problem
-# with the key or the app's record is reported in plain words.
+# with the key or the app's record is reported in plain words. Build logs are
+# public, so this never names any other app in the account.
 require 'base64'
 require 'json'
 require 'net/http'
@@ -48,16 +49,14 @@ def get(path)
 end
 
 apps = get('apps?limit=200')
-puts "The key can see #{apps.length} app(s)."
 app = apps.find { |item| item['attributes']['bundleId'] == BUNDLE }
 unless app
   ids = get("bundleIds?filter[identifier]=#{BUNDLE}&limit=200")
   registered = ids.find { |item| item['attributes']['identifier'] == BUNDLE }
-  puts "Bundle IDs of those apps: #{apps.map { |item| item['attributes']['bundleId'] }.join(', ')}"
   stop registered ? "#{BUNDLE} is registered, but no app in App Store Connect uses it yet." \
                   : "#{BUNDLE} is not registered in this developer account."
 end
-puts "Found the app: #{app['attributes']['name']}"
+puts "Found the app."
 platforms = get("apps/#{app['id']}/appStoreVersions?limit=50").map { |item| item['attributes']['platform'] }.uniq
 puts "Platforms: #{platforms.join(', ')}"
 stop 'The app has no iOS version in App Store Connect.' unless platforms.include?('IOS')
