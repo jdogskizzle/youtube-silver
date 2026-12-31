@@ -32,8 +32,18 @@ targets:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
+  SilverUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [tests/UI]
+    dependencies: [{target: Silver}]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
 schemes:
   Silver:
     build:
       targets:
         Silver: all
+    test:
+      targets: [SilverUITests]

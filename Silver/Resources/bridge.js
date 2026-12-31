@@ -1,0 +1,36 @@
+// Runs in an isolated world. Connects the native controls to the video.
+(() => {
+  'use strict';
+  if (location.hostname !== 'm.youtube.com') return;
+
+  const current = () => document.querySelector('video.html5-main-video');
+
+  function send() {
+    const video = current();
+    if (!video) return;
+    window.webkit.messageHandlers.silver.postMessage({
+      type: 'state',
+      time: video.currentTime,
+      // Live streams report an infinite duration, which cannot be sent.
+      duration: Number.isFinite(video.duration) ? video.duration : 0,
+      paused: video.paused,
+      buffering: !video.paused && video.readyState < 3,
+      ended: video.ended,
+      rate: video.playbackRate,
+    }).catch(() => {});
+  }
+
+  for (const event of ['timeupdate', 'play', 'playing', 'pause', 'waiting', 'seeked',
+    'ended', 'ratechange', 'durationchange']) {
+    document.addEventListener(event, send, true);
+  }
+
+  window.__silverControl = (action, value) => {
+    const video = current();
+    if (!video) return;
+    if (action === 'play') video.play().catch(() => {});
+    else if (action === 'pause') video.pause();
+    else if (action === 'seek') video.currentTime = value;
+    else if (action === 'rate') video.playbackRate = value;
+  };
+})();

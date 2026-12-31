@@ -10,6 +10,9 @@
   let segments = [];
 
   function currentVideoID() {
+    // Set by player.js, because the warm player never changes the address.
+    const playing = document.documentElement.dataset.silverVideo;
+    if (playing) return playing;
     const url = new URL(location.href);
     if (url.pathname === '/watch') return url.searchParams.get('v');
     return url.pathname.match(/^\/shorts\/([\w-]+)/)?.[1] ?? null;

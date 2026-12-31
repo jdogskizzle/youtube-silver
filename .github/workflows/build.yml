@@ -2,9 +2,14 @@ name: Build
 
 on:
   workflow_dispatch:
+    inputs:
+      ui_tests:
+        description: Also run the app in a simulator against YouTube
+        type: boolean
+        default: false
   push:
     branches: [main]
-    paths: ["Silver/**", "tests/**", "project.yml", ".github/workflows/build.yml"]
+    paths: ["Silver/**", "tests/**", "project.yml", "Package.swift", ".github/workflows/build.yml"]
 
 permissions:
   contents: read
@@ -19,6 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: node --test tests/*.test.js
+      - run: swift test
 
   ipa:
     needs: test
@@ -43,3 +49,23 @@ jobs:
           name: Silver-unsigned-ipa
           path: Silver.ipa
           if-no-files-found: error
+
+  ui:
+    if: inputs.ui_tests
+    needs: test
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: which xcodegen || brew install xcodegen
+      - run: xcodegen generate
+      - name: Run in simulator
+        run: |
+          xcodebuild test -project Silver.xcodeproj -scheme Silver \
+            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            -derivedDataPath build -resultBundlePath UI.xcresult CODE_SIGNING_ALLOWED=NO
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-test-results
+          path: UI.xcresult

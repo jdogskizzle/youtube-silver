@@ -1,10 +1,19 @@
 # Silver
 
-A personal iOS YouTube client: YouTube's mobile site in a native shell, with
-ad blocking and SponsorBlock. Requires iOS 15 or later.
+A personal iOS YouTube client with native screens, ad blocking and
+SponsorBlock. Requires iOS 15 or later.
 
-**Status:** one-tab prototype, to prove sign-in, watch history, ad removal and
-segment skipping work before building further.
+## How it works
+
+Feeds, search, the watch screen and the player controls are native. Behind them
+is one YouTube web page, kept loaded and showing only the video. It makes the
+data requests and plays the video, so YouTube's own player still handles
+playback checks and reports watch history.
+
+- `Silver/Core`: reads YouTube's responses. Has no iOS code, so it tests on Linux.
+- `Silver/Resources/player.js`: data requests and starting videos.
+- `Silver/Resources/bridge.js`: links the native controls to the video.
+- `Silver/Resources/adblock.js`, `sponsorblock.js`: ad removal and skipping.
 
 ## Install
 
@@ -12,22 +21,20 @@ segment skipping work before building further.
 2. Unzip it to get `Silver.ipa`.
 3. Sign and install it with AltStore, SideStore or Sideloadly.
 
-## Check the prototype
+## Check it works
 
-The stethoscope button shows live results for each of these:
-
-1. Sign in through YouTube's own page. A throwaway account is safest.
-2. Watch a video for a minute, then look for it in your history on another device.
-3. Play several videos that normally have ads.
-4. Play a video with a known sponsor segment and see if it skips.
+The account menu has a Diagnostics screen showing how long each video took to
+start, watch-time reports, ads removed and segments skipped.
 
 ## Develop
 
-Run the script tests with `node --test tests/*.test.js`. On a Mac, run
-`xcodegen generate` and open `Silver.xcodeproj`, which is not committed.
+Run `node --test tests/*.test.js` and `swift test`. On a Mac, run
+`xcodegen generate` and open `Silver.xcodeproj`, which is not committed. Running
+the Build workflow by hand can also test the app in a simulator against YouTube.
 
 ## Planned
 
-Tabs, DeArrow, SponsorBlock categories, background audio and Picture in Picture.
+Tabs, DeArrow, SponsorBlock categories, background audio, Picture in Picture,
+Shorts, comments, likes, subscribing, captions and quality selection.
 
 Segment data comes from [SponsorBlock](https://sponsor.ajay.app).
