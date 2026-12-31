@@ -5,7 +5,7 @@ final class MacUITests: XCTestCase {
     private let app = XCUIApplication()
 
     override func setUp() {
-        continueAfterFailure = false
+        continueAfterFailure = true
         app.launch()
     }
 

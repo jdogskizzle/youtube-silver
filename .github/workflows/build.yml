@@ -13,7 +13,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["Silver/**", "SilverMac/**", "tests/**", "project.yml", "Package.swift", ".github/workflows/build.yml", ".github/ExportOptions.plist", ".github/check-app-store.rb"]
+    paths: ["Silver/**", "SilverMac/**", "scripts/**", "tests/**", "project.yml", "Package.swift", ".github/workflows/build.yml", ".github/ExportOptions.plist", ".github/check-app-store.rb"]
 
 permissions:
   contents: read
@@ -141,3 +141,102 @@ jobs:
         with:
           name: ui-test-results-mac
           path: MacUI.xcresult
+
+  mac-update:
+    if: inputs.mac_tests
+    needs: test
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: which xcodegen || brew install xcodegen
+      - run: xcodegen generate
+      - run: tests/mac-update.sh
+
+  mac:
+    needs: test
+    runs-on: macos-26
+    timeout-minutes: 40
+    permissions:
+      contents: write # Publishes the release.
+    steps:
+      - uses: actions/checkout@v5
+      - run: which xcodegen || brew install xcodegen
+      - run: xcodegen generate
+      - name: Get the signing certificate
+        id: signing
+        if: github.ref == 'refs/heads/main'
+        env:
+          CERTIFICATE: ${{ secrets.DEVELOPER_ID_CERTIFICATE }}
+          PASSWORD: ${{ secrets.DEVELOPER_ID_PASSWORD }}
+          UPDATE_KEY: ${{ secrets.UPDATE_KEY }}
+        run: |
+          if [ -z "$CERTIFICATE" ] || [ -z "$PASSWORD" ] || [ -z "$UPDATE_KEY" ]; then
+            echo "::warning::Not releasing the Mac app: its signing secrets are missing. See the README."
+            exit 0
+          fi
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          own=$(openssl rand -hex 16)
+          printf '%s' "$CERTIFICATE" | base64 -D > "$RUNNER_TEMP/certificate.p12"
+          security create-keychain -p "$own" "$keychain"
+          security set-keychain-settings -lut 3600 "$keychain"
+          security unlock-keychain -p "$own" "$keychain"
+          security import "$RUNNER_TEMP/certificate.p12" -k "$keychain" -P "$PASSWORD" -f pkcs12 -T /usr/bin/codesign
+          rm "$RUNNER_TEMP/certificate.p12"
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$own" "$keychain" > /dev/null
+          security list-keychains -d user -s "$keychain" login.keychain-db
+          security find-identity -v -p codesigning "$keychain" | grep -q "Developer ID Application" ||
+            { echo "::error::The certificate is not a valid Developer ID Application certificate."; exit 1; }
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - name: Choose the version
+        id: version
+        run: |
+          base=$(awk -F'"' '/MARKETING_VERSION/ {print $2; exit}' project.yml)
+          echo "name=${base%.*}.$GITHUB_RUN_NUMBER" >> "$GITHUB_OUTPUT"
+          echo "build=$GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - name: Build
+        env:
+          DEVELOPER_ID: ${{ steps.signing.outputs.ready == 'true' && 'Developer ID Application' || '' }}
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          UPDATE_KEY: ${{ steps.signing.outputs.ready == 'true' && secrets.UPDATE_KEY || '' }}
+          UPDATE_FEED: https://github.com/${{ github.repository }}/releases/latest/download/appcast.xml
+        run: scripts/build-mac.sh "${{ steps.version.outputs.name }}" "${{ steps.version.outputs.build }}"
+      - name: Have Apple check the app
+        if: steps.signing.outputs.ready == 'true'
+        env:
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          KEY: ${{ secrets.APP_STORE_CONNECT_KEY }}
+        run: |
+          key="$RUNNER_TEMP/NotaryKey.p8"
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$KEY" > "$key"
+          login=(--key "$key" --key-id "$KEY_ID" --issuer "$ISSUER_ID")
+          ditto -c -k --keepParent dist/Silver.app dist/Silver.zip
+          xcrun notarytool submit dist/Silver.zip "${login[@]}" --wait --timeout 20m --output-format json | tee dist/notary.json
+          if [ "$(plutil -extract status raw dist/notary.json)" != Accepted ]; then
+            xcrun notarytool log "$(plutil -extract id raw dist/notary.json)" "${login[@]}"
+            exit 1
+          fi
+          xcrun stapler staple dist/Silver.app
+          spctl --assess --type execute --verbose dist/Silver.app
+      - name: Make the disk image
+        run: scripts/make-dmg.sh dist/Silver.app dist/Silver.dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Silver-mac
+          path: dist/Silver.dmg
+          if-no-files-found: error
+      - name: Release
+        if: steps.signing.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPDATE_KEY: ${{ secrets.UPDATE_KEY }}
+          NAME: ${{ steps.version.outputs.name }}
+          BUILD: ${{ steps.version.outputs.build }}
+        run: |
+          tag="v$BUILD"
+          scripts/make-appcast.sh dist/Silver.dmg \
+            "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/Silver.dmg" "$NAME" "$BUILD" > dist/appcast.xml
+          gh release create "$tag" dist/Silver.dmg dist/appcast.xml --latest \
+            --target "$GITHUB_SHA" --title "Silver $NAME for Mac" --notes "Open Silver.dmg and drag Silver to Applications. It updates itself from then on."
