@@ -27,7 +27,7 @@ picture quality from the player's size.
 
 Every change to the app on `main` is signed and sent to TestFlight, for the
 developer's own team only. This needs an app in App Store Connect with the bundle
-ID `com.jdogskizzle.silver`, and these repository secrets for Actions:
+ID `com.jdogskizzle.silver.<Team ID>`, and these repository secrets for Actions:
 
 | Secret | Value |
 |---|---|
