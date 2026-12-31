@@ -125,7 +125,7 @@ function loadPlayer({ config = {}, response = {}, cookie = '' } = {}) {
   const media = video({ paused: true, readyState: 0, pause() { this.paused = true; } });
   const player = {
     id: null,
-    loadVideoById(id) { this.id = id; },
+    loadVideoById(id, time) { this.id = id; this.time = time; },
     getVideoData() { return { video_id: this.id }; },
     getPlayerResponse: () => player.response,
     response: {},
@@ -217,4 +217,29 @@ test('closing a video that is still starting keeps it from playing', async () =>
   document.dispatchEvent(event);
   assert.equal(media.paused, true);
   assert.equal((await result).status, 'superseded');
+});
+
+test('reopens a tab at its own position', async () => {
+  const { silver, player, start } = loadPlayer();
+  const result = silver.play('one', true, 42);
+  setTimeout(start, 60);
+  await result;
+  assert.equal(player.time, 42);
+});
+
+test('lists the qualities that can be played, without duplicates', () => {
+  const { silver, player } = loadPlayer();
+  player.getAvailableQualityData = () => [
+    { quality: 'hd1080', qualityLabel: '1080p Premium', paygatedQualityDetails: {} },
+    { quality: 'hd1080', qualityLabel: '1080p60', isPlayable: true },
+    { quality: 'hd1080', qualityLabel: '1080p60' },
+    { quality: 'hd720', qualityLabel: '720p60', isPlayable: false },
+    { quality: 'auto', qualityLabel: 'Auto' },
+    { quality: 'large' },
+  ];
+  assert.equal(JSON.stringify(silver.quality().levels),
+    '[{"id":"hd1080","label":"1080p60"},{"id":"large","label":"480p"}]');
+  player.getAvailableQualityData = undefined;
+  player.getAvailableQualityLevels = () => ['hd720', 'auto'];
+  assert.equal(JSON.stringify(silver.quality().levels), '[{"id":"hd720","label":"720p"}]');
 });

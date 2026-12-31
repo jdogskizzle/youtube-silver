@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Shows whether each prototype feature is actually doing something on the page.
+/// Shows whether each feature is actually doing something on the page.
 struct DiagnosticsView: View {
     @EnvironmentObject private var page: YouTubePage
     @Environment(\.dismiss) private var dismiss

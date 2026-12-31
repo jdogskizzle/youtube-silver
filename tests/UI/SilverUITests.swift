@@ -9,6 +9,11 @@ final class SilverUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Sign in"].waitForExistence(timeout: 40), "Home should offer sign-in")
         capture(app, "home")
 
+        app.buttons["Account"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Open YouTube"].waitForExistence(timeout: 5))
+        capture(app, "account")
+        app.buttons["Done"].tap()
+
         app.tabBars.buttons["Search"].tap()
         let field = app.searchFields.firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 10))
@@ -35,10 +40,30 @@ final class SilverUITests: XCTestCase {
         capture(app, "watch")
 
         app.buttons["Minimize"].tap()
-        XCTAssertTrue(app.buttons["Close video"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Close tab"].waitForExistence(timeout: 5))
         capture(app, "mini")
-        app.buttons["Close video"].tap()
-        XCTAssertTrue(video.waitForExistence(timeout: 5))
+
+        app.buttons["More"].firstMatch.tap()
+        let newTab = app.buttons["Open in new tab"]
+        if !newTab.waitForExistence(timeout: 5) { print("SCREEN", app.debugDescription) }
+        newTab.tap()
+        app.buttons["Tabs"].tap()
+        let tabs = app.buttons.matching(identifier: "tab")
+        XCTAssertTrue(tabs.element(boundBy: 1).waitForExistence(timeout: 5))
+        XCTAssertEqual(tabs.count, 2)
+        capture(app, "tabs")
+        tabs.element(boundBy: 1).tap()
+        XCTAssertTrue(heading.waitForExistence(timeout: 5))
+
+        // Tabs survive a restart without starting to play.
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.buttons["Tabs"].waitForExistence(timeout: 20))
+        XCTAssertEqual(app.buttons["Tabs"].value as? String, "2")
+        app.buttons["Close tab"].tap()
+        XCTAssertEqual(app.buttons["Tabs"].value as? String, "1")
+        app.buttons["Close tab"].tap()
+        XCTAssertFalse(app.buttons["Close tab"].isHittable)
     }
 
     private func capture(_ app: XCUIApplication, _ name: String) {

@@ -23,6 +23,13 @@ extension YouTubePage {
         return Parser.feed(try await request(endpoint, body))
     }
 
+    func accountList() async throws -> [Account] {
+        Parser.accounts(try await request("account/accounts_list", [
+            "requestType": "ACCOUNTS_LIST_REQUEST_TYPE_CHANNEL_SWITCHER",
+            "callCircumstance": "SWITCHING_USERS_FULL",
+        ]))
+    }
+
     func watchInfo(_ id: String) async throws -> WatchInfo {
         Parser.watch(try await request("next", ["videoId": id]))
     }

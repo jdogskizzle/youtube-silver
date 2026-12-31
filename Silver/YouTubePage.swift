@@ -10,6 +10,7 @@ struct PageEvent: Identifiable {
         case segmentsLoaded = "segments-loaded"
         case segmentSkipped = "segment-skipped"
         case started
+        case quality
         case error
     }
 
@@ -29,6 +30,9 @@ struct PageError: LocalizedError {
 @MainActor
 final class YouTubePage: NSObject, ObservableObject {
     static let home = URL(string: "https://m.youtube.com/")!
+    /// The page always believes it is this wide and is scaled to fit on screen.
+    /// YouTube picks quality from the player's size, so a small one looks bad.
+    static let width: CGFloat = 854
     private static let maxEvents = 200
 
     let webView: WKWebView
@@ -39,6 +43,7 @@ final class YouTubePage: NSObject, ObservableObject {
     @Published private(set) var isSignedIn = false
     /// Changes when the account does, so feeds know to reload.
     @Published private(set) var session = 0
+    @Published private(set) var accounts: [Account] = []
     @Published private(set) var events: [PageEvent] = []
     @Published private(set) var counts: [PageEvent.Kind: Int] = [:]
     @Published private(set) var toast: String?
@@ -51,13 +56,16 @@ final class YouTubePage: NSObject, ObservableObject {
     }
 
     private var isLoaded = false
+    private var login: String?
     private var toastTask: Task<Void, Never>?
 
     override init() {
         blocksAds = UserDefaults.standard.object(forKey: "blocksAds") as? Bool ?? true
         let config = Self.configuration()
         config.mediaTypesRequiringUserActionForPlayback = []
-        webView = WKWebView(frame: .zero, configuration: config)
+        webView = WKWebView(
+            frame: CGRect(x: 0, y: 0, width: Self.width, height: Self.width * 9 / 16),
+            configuration: config)
         super.init()
 
         // Isolated from the page, which can neither see nor call it.
@@ -116,16 +124,53 @@ final class YouTubePage: NSObject, ObservableObject {
         webView.load(URLRequest(url: url))
     }
 
+    // MARK: Account
+
+    static func loginCookie() async -> String? {
+        await WKWebsiteDataStore.default().httpCookieStore.allCookies()
+            .first { $0.name == "LOGIN_INFO" && $0.domain.hasSuffix("youtube.com") }?.value
+    }
+
+    /// Call before showing YouTube's site, where the account can be changed.
+    func willShowSite() async { login = await Self.loginCookie() }
+
     /// Reloads only if the account changed, to avoid interrupting a video.
-    func accountMayHaveChanged() async {
-        let cookies = await webView.configuration.websiteDataStore.httpCookieStore.allCookies()
-        let signedIn = cookies.contains {
-            $0.name == "LOGIN_INFO" && $0.domain.hasSuffix("youtube.com")
-        }
-        guard signedIn != isSignedIn else { return }
-        isSignedIn = signedIn
-        loadHome()
+    func didShowSite() async {
+        if await Self.loginCookie() != login { await accountChanged() }
+    }
+
+    func accountChanged(opening url: URL? = nil) async {
+        login = await Self.loginCookie()
+        isSignedIn = login != nil
+        accounts = []
+        onReset?()
+        load(url ?? Self.home)
         session += 1
+    }
+
+    func switchTo(_ account: Account) async {
+        guard let path = account.switchPath,
+              let url = URL(string: path, relativeTo: Self.home)?.absoluteURL else { return }
+        await accountChanged(opening: url)
+    }
+
+    /// Forgets every account by clearing all website data on this device.
+    func signOut() async {
+        await WKWebsiteDataStore.default().removeData(
+            ofTypes: WKWebsiteDataStore.allWebsiteDataTypes(), modifiedSince: .distantPast)
+        await accountChanged()
+    }
+
+    func refreshAccounts() async {
+        guard isSignedIn else { return accounts = [] }
+        do {
+            let list = try await accountList()
+            if !Task.isCancelled { accounts = list }
+        } catch {
+            if !Task.isCancelled {
+                record(.error, detail: "Accounts: \(error.localizedDescription)")
+            }
+        }
     }
 
     private func call(
@@ -163,16 +208,16 @@ final class YouTubePage: NSObject, ObservableObject {
 
     /// Starts a video, reusing the loaded player when possible because a full
     /// page load is the slowest part of starting one.
-    func play(_ id: String) async throws {
+    func play(_ id: String, at time: Double) async throws {
         let start = Date()
         var method = "warm player"
-        var reply = try? await call("return await window.__silver.play(id, true)", ["id": id])
+        var reply = try? await call("return await window.__silver.play(id, true, time)", ["id": id, "time": time])
         try Task.checkCancellation()
 
         if reply == nil || ["no-player", "timeout"].contains(reply?["status"].string) {
             method = "full page"
-            load(URL(string: "https://m.youtube.com/watch?v=\(id)")!)
-            reply = try await call("return await window.__silver.play(id, false)", ["id": id])
+            load(URL(string: "https://m.youtube.com/watch?v=\(id)&t=\(Int(time))s")!)
+            reply = try await call("return await window.__silver.play(id, false, time)", ["id": id, "time": time])
             try Task.checkCancellation()
         }
 
@@ -200,6 +245,26 @@ final class YouTubePage: NSObject, ObservableObject {
         }
     }
 
+    func qualities() async -> [Quality] {
+        let reply = try? await call("return window.__silver.quality()")
+        return reply?["levels"].array.compactMap { level in
+            guard let id = level["id"].string, let label = level["label"].string else { return nil }
+            return Quality(id: id, label: label)
+        } ?? []
+    }
+
+    func setQuality(_ id: String) async {
+        _ = try? await call("window.__silver.setQuality(id); return true", ["id": id])
+    }
+
+    /// Logs what YouTube offered and delivered, to explain a poor picture.
+    func recordQuality() async {
+        guard let reply = try? await call("return window.__silver.quality()") else { return }
+        let labels = reply["levels"].array.compactMap { $0["label"].string }.joined(separator: " ")
+        record(.quality, detail: "\(reply["picture"].string ?? "?"), \(reply["source"].string ?? "?"), "
+            + "player \(reply["player"].string ?? "?"), offered: \(labels.isEmpty ? "none" : labels)")
+    }
+
     // MARK: Diagnostics
 
     func record(_ kind: PageEvent.Kind, detail: String = "") {
@@ -209,7 +274,7 @@ final class YouTubePage: NSObject, ObservableObject {
         if kind == .segmentSkipped { show("Skipped \(detail)") }
     }
 
-    private func show(_ message: String) {
+    func show(_ message: String) {
         toast = message
         toastTask?.cancel()
         toastTask = Task { [weak self] in

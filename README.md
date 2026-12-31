@@ -10,6 +10,10 @@ is one YouTube web page, kept loaded and showing only the video. It makes the
 data requests and plays the video, so YouTube's own player still handles
 playback checks and reports watch history.
 
+Tabs share that one player. Each remembers its position, and switching reopens
+the video there. The page always believes it is large, because YouTube chooses
+picture quality from the player's size.
+
 - `Silver/Core`: reads YouTube's responses. Has no iOS code, so it tests on Linux.
 - `Silver/Resources/player.js`: data requests and starting videos.
 - `Silver/Resources/bridge.js`: links the native controls to the video.
@@ -23,8 +27,8 @@ playback checks and reports watch history.
 
 ## Check it works
 
-The account menu has a Diagnostics screen showing how long each video took to
-start, watch-time reports, ads removed and segments skipped.
+The account screen links to Diagnostics, which shows how long each video took to
+start, the picture quality offered and delivered, watch-time reports, ads removed and segments skipped.
 
 ## Develop
 
@@ -34,7 +38,7 @@ the Build workflow by hand can also test the app in a simulator against YouTube.
 
 ## Planned
 
-Tabs, DeArrow, SponsorBlock categories, background audio, Picture in Picture,
-Shorts, comments, likes, subscribing, captions and quality selection.
+DeArrow, SponsorBlock categories, background audio, Picture in Picture,
+Shorts, comments, likes, subscribing and captions.
 
 Segment data comes from [SponsorBlock](https://sponsor.ajay.app).

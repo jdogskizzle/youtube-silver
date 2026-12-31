@@ -1,0 +1,59 @@
+import Foundation
+
+struct VideoTab: Identifiable, Codable, Equatable {
+    var id = UUID()
+    var video: Video
+    var time = 0.0
+    var duration = 0.0
+
+    /// Starts again from the beginning if the video was all but finished.
+    var resumeTime: Double { duration > 0 && time > duration - 10 ? 0 : time }
+}
+
+/// The open tabs. While any are open, one of them is always current.
+struct TabList: Codable, Equatable {
+    private(set) var tabs: [VideoTab] = []
+    private(set) var currentID: UUID?
+
+    var current: VideoTab? { tabs.first { $0.id == currentID } }
+
+    /// Replaces the current tab's video, like following a link in a browser.
+    mutating func open(_ video: Video) {
+        if let index = currentIndex {
+            tabs[index].video = video
+            tabs[index].time = 0
+            tabs[index].duration = 0
+        } else {
+            add(video)
+        }
+    }
+
+    /// Adds a tab beside the current one without switching to it.
+    mutating func add(_ video: Video) {
+        let tab = VideoTab(video: video)
+        tabs.insert(tab, at: currentIndex.map { $0 + 1 } ?? tabs.count)
+        if currentID == nil { currentID = tab.id }
+    }
+
+    mutating func select(_ id: UUID) {
+        if tabs.contains(where: { $0.id == id }) { currentID = id }
+    }
+
+    mutating func close(_ id: UUID) {
+        guard let index = tabs.firstIndex(where: { $0.id == id }) else { return }
+        tabs.remove(at: index)
+        if currentID == id {
+            currentID = tabs.isEmpty ? nil : tabs[min(index, tabs.count - 1)].id
+        }
+    }
+
+    mutating func closeAll() { self = TabList() }
+
+    mutating func setProgress(time: Double, duration: Double) {
+        guard let index = currentIndex else { return }
+        tabs[index].time = time
+        tabs[index].duration = duration
+    }
+
+    private var currentIndex: Int? { tabs.firstIndex { $0.id == currentID } }
+}

@@ -89,7 +89,7 @@ struct FeedView: View {
             } else if needsAccount {
                 VStack(spacing: 12) {
                     Text("Sign in to see this").foregroundColor(.secondary)
-                    Button("Sign in") { router.sheet = .web(YouTubePage.home) }
+                    Button("Sign in") { router.sheet = .signIn }
                         .buttonStyle(.borderedProminent)
                 }
             } else {

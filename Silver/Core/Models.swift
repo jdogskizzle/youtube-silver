@@ -1,11 +1,11 @@
 import Foundation
 
-struct Channel: Identifiable, Equatable {
+struct Channel: Identifiable, Equatable, Codable {
     let id: String
     let name: String
 }
 
-struct Video: Identifiable, Equatable {
+struct Video: Identifiable, Equatable, Codable {
     let id: String
     let title: String
     var channel: Channel?
@@ -20,6 +20,18 @@ struct Video: Identifiable, Equatable {
 
     // This size exists for every video.
     var thumbnail: URL { URL(string: "https://i.ytimg.com/vi/\(id)/hqdefault.jpg")! }
+}
+
+/// A channel identity the signed-in person can use YouTube as.
+struct Account: Identifiable, Equatable {
+    let name: String
+    let handle: String?
+    let avatar: URL?
+    let isSelected: Bool
+    /// Opening this switches to the account. Relative to youtube.com.
+    let switchPath: String?
+
+    var id: String { (handle ?? "") + name + (switchPath ?? "") }
 }
 
 struct FeedPage {

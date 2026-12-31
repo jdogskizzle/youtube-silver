@@ -27,7 +27,8 @@ final class ScriptBridge: NSObject, WKScriptMessageHandlerWithReply {
                 isPaused: body["paused"] as? Bool ?? true,
                 isBuffering: body["buffering"] as? Bool ?? false,
                 isEnded: body["ended"] as? Bool ?? false,
-                rate: json["rate"].double ?? 1))
+                rate: json["rate"].double ?? 1,
+                height: Int(json["height"].double ?? 0)))
             return (nil, nil)
 
         case "event":

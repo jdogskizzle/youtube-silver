@@ -8,6 +8,8 @@
       request: async () => ({ error }),
       play: async () => ({ status: 'error', reason: error }),
       stop() {},
+      quality: () => ({ levels: [] }),
+      setQuality() {},
     };
     return;
   }
@@ -70,7 +72,7 @@
     }
   }
 
-  async function play(id, load) {
+  async function play(id, load, time = 0) {
     wanted = id;
     allowed = true;
     if (!await until(() => player()?.loadVideoById, load ? 3000 : 15000)) return { status: 'no-player' };
@@ -80,7 +82,8 @@
     let restarted = !load;
     const onRestart = () => { restarted = true; };
     for (const event of ['emptied', 'loadstart']) document.addEventListener(event, onRestart, true);
-    if (load) player().loadVideoById(id);
+    // Without a position, YouTube applies its own saved one.
+    if (load) player().loadVideoById(...(time > 0 ? [id, time] : [id]));
     else player().playVideo?.();
     player().unMute?.();
 
@@ -110,7 +113,40 @@
     document.querySelector('video.html5-main-video')?.pause();
   }
 
-  window.__silver = { request, play, stop };
+  const LABELS = {
+    highres: '4320p', hd2880: '2880p', hd2160: '2160p', hd1440: '1440p', hd1080: '1080p',
+    hd720: '720p', large: '480p', medium: '360p', small: '240p', tiny: '144p',
+  };
+
+  function quality() {
+    const video = document.querySelector('video.html5-main-video');
+    const levels = new Map();
+    for (const item of player()?.getAvailableQualityData?.() ?? []) {
+      // Skips versions reserved for Premium members.
+      if (item.isPlayable === false || item.paygatedQualityDetails) continue;
+      if (LABELS[item.quality] && !levels.has(item.quality)) {
+        levels.set(item.quality, item.qualityLabel || LABELS[item.quality]);
+      }
+    }
+    if (!levels.size) {
+      for (const id of player()?.getAvailableQualityLevels?.() ?? []) {
+        if (LABELS[id]) levels.set(id, LABELS[id]);
+      }
+    }
+    return {
+      levels: Array.from(levels, ([id, label]) => ({ id, label })),
+      player: `${player()?.getPlayerSize?.()?.width ?? 0}x${player()?.getPlayerSize?.()?.height ?? 0}`,
+      picture: `${video?.videoWidth ?? 0}x${video?.videoHeight ?? 0}`,
+      source: video?.currentSrc?.startsWith('blob:') ? 'adaptive'
+        : /m3u8|\/manifest\//.test(video?.currentSrc ?? '') ? 'HLS' : 'single file',
+    };
+  }
+
+  function setQuality(id) {
+    player()?.setPlaybackQualityRange?.(id, id);
+  }
+
+  window.__silver = { request, play, stop, quality, setQuality };
 
   document.addEventListener('play', (event) => {
     if (!allowed) event.target.pause();

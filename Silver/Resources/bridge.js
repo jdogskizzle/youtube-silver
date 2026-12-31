@@ -17,11 +17,13 @@
       buffering: !video.paused && video.readyState < 3,
       ended: video.ended,
       rate: video.playbackRate,
+      // Qualities are named after the shorter side, even for vertical videos.
+      height: Math.min(video.videoWidth, video.videoHeight),
     }).catch(() => {});
   }
 
   for (const event of ['timeupdate', 'play', 'playing', 'pause', 'waiting', 'seeked',
-    'ended', 'ratechange', 'durationchange']) {
+    'ended', 'ratechange', 'durationchange', 'resize']) {
     document.addEventListener(event, send, true);
   }
 

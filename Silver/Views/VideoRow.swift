@@ -7,9 +7,12 @@ struct VideoRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Button { player.play(video) } label: { thumbnail }
+            Button { player.play(video) } label: {
+                VideoThumbnail(video: video, progress: video.progress)
+            }
                 .accessibilityLabel(video.title)
                 .accessibilityIdentifier("video")
+                .contextMenu { actions }
             HStack(alignment: .top, spacing: 12) {
                 if video.avatar != nil {
                     Button { openChannel() } label: { Avatar(url: video.avatar, size: 36) }
@@ -26,6 +29,12 @@ struct VideoRow: View {
                     .contentShape(Rectangle())
                 }
                 .accessibilityHidden(true)
+                Menu { actions } label: {
+                    Image(systemName: "ellipsis").rotationEffect(.degrees(90))
+                        .foregroundColor(.secondary)
+                        .frame(width: 32, height: 36)
+                }
+                .accessibilityLabel("More")
             }
             .padding(.horizontal, 12)
         }
@@ -33,11 +42,26 @@ struct VideoRow: View {
         .padding(.bottom, 18)
     }
 
+    @ViewBuilder
+    private var actions: some View {
+        Button { player.openInNewTab(video) } label: {
+            Label("Open in new tab", systemImage: "plus.square.on.square")
+        }
+        if video.channel != nil {
+            Button { openChannel() } label: { Label("Go to channel", systemImage: "person.circle") }
+        }
+    }
+
     private func openChannel() {
         if let channel = video.channel { router.sheet = .channel(channel) }
     }
+}
 
-    private var thumbnail: some View {
+struct VideoThumbnail: View {
+    let video: Video
+    let progress: Double?
+
+    var body: some View {
         Color(.secondarySystemBackground)
             .aspectRatio(16 / 9, contentMode: .fit)
             .overlay {
@@ -45,6 +69,10 @@ struct VideoRow: View {
                     placeholder: { Color.clear }
             }
             .clipped()
+            // Clipping hides the picture's overflow but it would still catch
+            // taps meant for whatever is above or below.
+            .allowsHitTesting(false)
+            .background { Color(.secondarySystemBackground).contentShape(Rectangle()) }
             .overlay(alignment: .bottomTrailing) {
                 if let label = video.isLive ? "LIVE" : video.length {
                     Text(label)
@@ -56,8 +84,9 @@ struct VideoRow: View {
                         .padding(8)
                 }
             }
+            .contentShape([.interaction, .contextMenuPreview], Rectangle())
             .overlay(alignment: .bottomLeading) {
-                if let progress = video.progress {
+                if let progress = progress {
                     GeometryReader { geometry in
                         Color.red.frame(width: geometry.size.width * progress)
                     }

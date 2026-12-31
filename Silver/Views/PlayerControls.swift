@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct PlayerControls: View {
+    @ObservedObject var playback: Playback
     let isFullScreen: Bool
     @EnvironmentObject private var player: Player
     @EnvironmentObject private var router: Router
@@ -21,7 +22,9 @@ struct PlayerControls: View {
                 .accessibilityLabel("Video controls")
             if let error = player.error {
                 errorView(error)
-            } else if player.isStarting || player.state.isBuffering {
+            } else if player.isParked {
+                icon("play.fill", "Play", size: 34) { player.togglePlay() }
+            } else if player.isStarting || playback.state.isBuffering {
                 ProgressView().tint(.white).scaleEffect(1.4)
             } else if isVisible {
                 transport
@@ -30,14 +33,14 @@ struct PlayerControls: View {
                 VStack {
                     topBar
                     Spacer()
-                    if player.error == nil && !player.isStarting { bottomBar }
+                    if player.error == nil && !player.isStarting && !player.isParked { bottomBar }
                 }
                 .padding(.horizontal, 8)
             }
         }
         .foregroundColor(.white)
-        .task(id: "\(activity)-\(player.state.isPaused)") {
-            guard isVisible, !player.state.isPaused else { return }
+        .task(id: "\(activity)-\(playback.state.isPaused)") {
+            guard isVisible, !playback.state.isPaused else { return }
             try? await Task.sleep(nanoseconds: 3_000_000_000)
             if !Task.isCancelled, scrubTime == nil { withAnimation { isVisible = false } }
         }
@@ -45,11 +48,11 @@ struct PlayerControls: View {
 
     private var transport: some View {
         HStack(spacing: 44) {
-            icon("gobackward.10", "Back 10 seconds") { player.seek(to: player.state.time - 10) }
-            icon(player.state.isEnded ? "arrow.counterclockwise"
-                    : player.state.isPaused ? "play.fill" : "pause.fill",
-                 player.state.isPaused ? "Play" : "Pause", size: 34) { player.togglePlay() }
-            icon("goforward.10", "Forward 10 seconds") { player.seek(to: player.state.time + 10) }
+            icon("gobackward.10", "Back 10 seconds") { player.seek(to: playback.state.time - 10) }
+            icon(playback.state.isEnded ? "arrow.counterclockwise"
+                    : playback.state.isPaused ? "play.fill" : "pause.fill",
+                 playback.state.isPaused ? "Play" : "Pause", size: 34) { player.togglePlay() }
+            icon("goforward.10", "Forward 10 seconds") { player.seek(to: playback.state.time + 10) }
         }
     }
 
@@ -59,10 +62,12 @@ struct PlayerControls: View {
                 icon("chevron.down", "Minimize", size: 17) { player.isExpanded = false }
             }
             Spacer()
+            TabsButton()
+            qualityMenu
             Menu {
                 ForEach(Self.rates, id: \.self) { rate in
                     Button { player.setRate(rate) } label: {
-                        if rate == player.state.rate {
+                        if rate == playback.state.rate {
                             Label("\(rate.formatted())×", systemImage: "checkmark")
                         } else {
                             Text("\(rate.formatted())×")
@@ -70,20 +75,43 @@ struct PlayerControls: View {
                     }
                 }
             } label: {
-                Text("\(player.state.rate.formatted())×")
+                Text("\(playback.state.rate.formatted())×")
                     .font(.footnote.weight(.semibold)).frame(width: 44, height: 44)
             }
             .accessibilityLabel("Speed")
         }
     }
 
+    private var qualityMenu: some View {
+        Menu {
+            if player.qualities.isEmpty {
+                Text("YouTube offers no choice for this video")
+            } else {
+                qualityOption("Auto", height: nil)
+                ForEach(player.qualities) { qualityOption($0.label, height: $0.height) }
+            }
+        } label: {
+            Text(playback.state.height > 0 ? "\(playback.state.height)p" : "Auto")
+                .font(.footnote.weight(.semibold)).frame(minWidth: 52, minHeight: 44)
+        }
+        .accessibilityLabel("Quality")
+    }
+
+    private func qualityOption(_ label: String, height: Int?) -> some View {
+        let isChosen = player.preferredHeight
+            .flatMap { Quality.best(for: $0, in: player.qualities)?.height } == height
+        return Button { player.setPreferredHeight(height) } label: {
+            if isChosen { Label(label, systemImage: "checkmark") } else { Text(label) }
+        }
+    }
+
     private var bottomBar: some View {
         HStack(spacing: 10) {
-            if player.state.duration > 0 {
-                Text(timestamp(scrubTime ?? player.state.time))
+            if playback.state.duration > 0 {
+                Text(timestamp(scrubTime ?? playback.state.time))
                 Slider(
-                    value: Binding(get: { scrubTime ?? player.state.time }, set: { scrubTime = $0 }),
-                    in: 0...player.state.duration
+                    value: Binding(get: { scrubTime ?? playback.state.time }, set: { scrubTime = $0 }),
+                    in: 0...playback.state.duration
                 ) { isEditing in
                     if !isEditing, let time = scrubTime {
                         player.seek(to: time)
@@ -93,7 +121,7 @@ struct PlayerControls: View {
                 }
                 .tint(.red)
                 .accessibilityLabel("Position")
-                Text(timestamp(player.state.duration))
+                Text(timestamp(playback.state.duration))
             } else {
                 Text("LIVE")
                 Spacer()

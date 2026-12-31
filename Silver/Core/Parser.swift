@@ -34,6 +34,18 @@ enum Parser {
             related: videos(in: contents))
     }
 
+    static func accounts(_ response: JSON) -> [Account] {
+        response.all(["accountItem", "accountItemRenderer"]).compactMap { _, item in
+            guard let name = item["accountName"].text else { return nil }
+            return Account(
+                name: name,
+                handle: item["channelHandle"].text ?? item["accountByline"].text,
+                avatar: image(item["accountPhoto"]["thumbnails"]),
+                isSelected: item["isSelected"].raw as? Bool ?? false,
+                switchPath: item["serviceEndpoint"].first("signinUrl").string)
+        }
+    }
+
     static func videos(in json: JSON) -> [Video] {
         var seen = Set<String>()
         return json.all(classic.union(["lockupViewModel"]))

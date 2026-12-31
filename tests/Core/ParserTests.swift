@@ -47,6 +47,27 @@ final class ParserTests: XCTestCase {
         XCTAssertNotNil(info.avatar)
     }
 
+    /// Based on the format documented by YouTube.js, not a captured response.
+    func testAccounts() {
+        func item(_ name: String, selected: Bool) -> [String: Any] {
+            ["accountItem": [
+                "accountName": ["simpleText": name], "channelHandle": ["simpleText": "@\(name)"],
+                "accountPhoto": ["thumbnails": [["url": "//yt3.ggpht.com/\(name)"]]],
+                "isSelected": selected,
+                "serviceEndpoint": ["selectActiveIdentityEndpoint": ["supportedTokens": [
+                    ["accountStateToken": ["hasChannel": true]],
+                    ["accountSigninToken": ["signinUrl": "/signin?authuser=\(name)"]],
+                ]]],
+            ]]
+        }
+        let accounts = Parser.accounts(JSON(["actions": [item("a", selected: true), item("b", selected: false)]]))
+        XCTAssertEqual(accounts.map(\.name), ["a", "b"])
+        XCTAssertEqual(accounts.map(\.isSelected), [true, false])
+        XCTAssertEqual(accounts[1].handle, "@b")
+        XCTAssertEqual(accounts[1].switchPath, "/signin?authuser=b")
+        XCTAssertEqual(accounts[1].avatar?.absoluteString, "https://yt3.ggpht.com/b")
+    }
+
     func testUnexpectedResponsesAreEmpty() {
         let page = Parser.feed(JSON(["contents": ["videoRenderer": ["videoId": 5]]]))
         XCTAssertTrue(page.videos.isEmpty)
