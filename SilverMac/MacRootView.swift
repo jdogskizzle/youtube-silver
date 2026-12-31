@@ -77,8 +77,11 @@ private struct SearchField: View {
             .focused($isFocused)
             .onSubmit {
                 router.search(text)
-                isFocused = false
-                NSApp.keyWindow?.makeFirstResponder(nil) // Gives the keys back to the video.
+                // Gives the keys back to the video, once the field has finished.
+                DispatchQueue.main.async {
+                    isFocused = false
+                    NSApp.mainWindow?.makeFirstResponder(nil)
+                }
             }
             .onChange(of: window.searchRequests) { _ in isFocused = true }
             .accessibilityIdentifier("search")

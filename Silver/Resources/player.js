@@ -112,7 +112,21 @@
       return false;
     }, load ? 6000 : 20000);
     for (const event of ['emptied', 'loadstart']) document.removeEventListener(event, onRestart, true);
-    return result ?? { status: 'timeout' };
+    return result ?? { status: 'timeout', detail: condition() };
+  }
+
+  // Why a video did not start, for Diagnostics.
+  function condition() {
+    const video = document.querySelector('video.html5-main-video');
+    if (!video) return 'no video';
+    const ahead = Array.from({ length: video.buffered.length }, (_, i) => `${video.buffered.start(i).toFixed(1)}-${video.buffered.end(i).toFixed(1)}`);
+    return [
+      video.paused ? 'paused' : 'playing', `at ${video.currentTime.toFixed(1)}`, `ready ${video.readyState}`,
+      `network ${video.networkState}`, `player ${player()?.getPlayerState?.()}`, `loaded ${ahead.join(' ') || 'nothing'}`,
+      video.muted ? 'muted' : `volume ${video.volume}`,
+      ...(video.error ? [`error ${video.error.code} ${video.error.message}`] : []),
+      ...(video.closest('.ad-showing') ? ['ad'] : []),
+    ].join(', ');
   }
 
   function stop() {

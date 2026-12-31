@@ -251,6 +251,7 @@ final class YouTubePage: NSObject, ObservableObject {
         case "superseded":
             throw CancellationError()
         default:
+            if let detail = reply?["detail"].string { record(.error, detail: "Did not start: \(detail)") }
             throw PageError(reply?["reason"].string ?? "The video did not start.")
         }
     }
