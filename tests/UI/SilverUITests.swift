@@ -127,7 +127,7 @@ final class SilverUITests: XCTestCase {
         }, evaluatedWith: nil)
         wait(for: [changed], timeout: 20)
         capture("oldest")
-        app.buttons["Home"].firstMatch.tap()
+        app.segmentedControls.buttons["Home"].tap()
         XCTAssertTrue(app.staticTexts["See all"].waitForExistence(timeout: 20) || app.buttons["See all"].exists)
         capture("channel home")
         app.buttons["See all"].firstMatch.tap()
