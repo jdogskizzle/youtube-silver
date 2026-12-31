@@ -1,7 +1,7 @@
 # Silver
 
-A personal iOS YouTube client with native screens, tabs, background play, ad
-blocking, SponsorBlock, DeArrow and Return YouTube Dislike. Requires iOS 15 or later.
+A personal YouTube client for iPhone and Mac with native screens, tabs, ad blocking,
+SponsorBlock, DeArrow and Return YouTube Dislike. Requires iOS 15 or macOS 13.
 
 ## How it works
 
@@ -14,8 +14,10 @@ Tabs share that one player. Each remembers its position, and switching reopens
 the video there. The page always believes it is large, because YouTube chooses
 picture quality from the player's size.
 
+- `Silver/Phone` and `SilverMac`: the windows and player controls of each app. The
+  rest of `Silver` is in both.
 - `Silver/Core`: reads responses, plans skips, formats titles and defines the
-  settings. Has no iOS code, so it tests on Linux.
+  settings. Uses no Apple frameworks beyond Foundation, so it tests on Linux.
 - `Silver/Resources/player.js`: data requests, starting videos, quality, captions.
 - `Silver/Resources/bridge.js`: links the native controls to the video.
 - `Silver/Resources/adblock.js`: ad removal.
@@ -23,7 +25,7 @@ picture quality from the player's size.
 - `Silver/YouTubeAPI.swift`: every request made to YouTube.
 - `Silver/Router.swift`: which page is open, and where links lead.
 
-## Install
+## Install on iPhone
 
 Every change to the app on `main` is signed and sent to TestFlight, for the
 developer's own team only. This needs an app in App Store Connect with the bundle
@@ -39,6 +41,24 @@ ID `com.jdogskizzle.silver.<Team ID>`, and these repository secrets for Actions:
 TestFlight builds last 90 days. Run the Build workflow by hand for a fresh one.
 Each run also keeps an unsigned IPA, `Silver-unsigned-ipa`, for sideloading.
 
+## Install on a Mac
+
+Open `Silver.dmg` from the [latest release](https://github.com/jdogskizzle/youtube-silver/releases/latest)
+and drag Silver to Applications. From then on it downloads new versions by itself
+and puts them in place when it quits, using [Sparkle](https://sparkle-project.org).
+
+Every change to the app on `main` is released this way. Besides the secrets above,
+this needs three more, which `scripts/set-up-mac-releases.sh` makes. Run it on a Mac
+signed in to GitHub in the browser:
+
+| Secret | Value |
+|---|---|
+| `DEVELOPER_ID_CERTIFICATE` | Developer ID Application certificate and its key, as base64 of a `.p12` file |
+| `DEVELOPER_ID_PASSWORD` | Password of that file |
+| `UPDATE_KEY` | Key that signs updates. Installed copies accept no other |
+
+`silver://open?url=` followed by a YouTube link opens it in the Mac app.
+
 ## Check it works
 
 The account screen links to Diagnostics, which shows how long each video took to
@@ -48,7 +68,7 @@ start, the picture quality offered and delivered, watch-time reports, ads remove
 
 Run `node --test tests/*.test.js` and `swift test`. On a Mac, run
 `xcodegen generate` and open `Silver.xcodeproj`, which is not committed. Running
-the Build workflow by hand can also test the app in a simulator against YouTube.
+the Build workflow by hand can also test each app against YouTube, and check that the Mac app updates itself.
 
 ## Planned
 
