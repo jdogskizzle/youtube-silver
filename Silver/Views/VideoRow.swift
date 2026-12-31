@@ -10,7 +10,7 @@ struct VideoRow: View {
         WithFace(video: video) { details in
             let title = details.face?.title ?? video.title
             VStack(alignment: .leading, spacing: 10) {
-                Button(action: open) label: {
+                Button(action: open) {
                     VideoThumbnail(video: video, progress: video.progress)
                 }
                 .accessibilityLabel(title)
@@ -21,7 +21,7 @@ struct VideoRow: View {
                         Button { openChannel() } label: { Avatar(url: video.avatar, size: 36) }
                             .accessibilityLabel(video.channelName ?? "Channel")
                     }
-                    Button(action: open) label: {
+                    Button(action: open) {
                         VStack(alignment: .leading, spacing: 3) {
                             Text(title)
                                 .font(.subheadline.weight(.medium))
