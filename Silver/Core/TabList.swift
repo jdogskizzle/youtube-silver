@@ -27,16 +27,26 @@ struct TabList: Codable, Equatable {
         }
     }
 
-    /// Brings back a closed tab, position included, and switches to it.
-    mutating func restore(_ tab: VideoTab) {
-        if !tabs.contains(where: { $0.video.id == tab.video.id }) {
-            tabs.insert(tab, at: currentIndex.map { $0 + 1 } ?? tabs.count)
+    /// Brings back a closed tab, position included, without switching to it.
+    mutating func restore(_ tab: VideoTab, at index: Int) {
+        guard !tabs.contains(where: { $0.video.id == tab.video.id }) else { return }
+        tabs.insert(tab, at: min(max(index, 0), tabs.count))
+        if currentID == nil { currentID = tab.id }
+    }
+
+    /// Takes the tabs as another device left them. If the current one is gone,
+    /// its neighbour becomes current.
+    mutating func arrange(_ new: [VideoTab]) {
+        let index = currentIndex ?? 0
+        tabs = new
+        if !tabs.contains(where: { $0.id == currentID }) {
+            currentID = tabs.isEmpty ? nil : tabs[min(index, tabs.count - 1)].id
         }
-        currentID = tabs.first { $0.video.id == tab.video.id }?.id
     }
 
     /// Plays a different video in the current tab.
     mutating func replace(_ video: Video) {
+        tabs.removeAll { $0.video.id == video.id && $0.id != currentID }
         if let index = currentIndex {
             tabs[index].video = video
             tabs[index].time = 0
@@ -48,6 +58,7 @@ struct TabList: Codable, Equatable {
 
     /// Adds a tab beside the current one without switching to it.
     mutating func add(_ video: Video) {
+        guard !tabs.contains(where: { $0.video.id == video.id }) else { return }
         let tab = VideoTab(video: video)
         tabs.insert(tab, at: currentIndex.map { $0 + 1 } ?? tabs.count)
         if currentID == nil { currentID = tab.id }

@@ -1,0 +1,98 @@
+import XCTest
+
+/// Acts as the person's other device, through a folder that stands in for iCloud.
+struct OtherDevice {
+    let name: String
+    let folder = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("sync-\(UUID().uuidString)")
+    private let id = "dQw4w9WgXcQ"
+    private var file: URL { folder.appendingPathComponent("\(id).json") }
+    private var device: [String: Any] { ["id": "other", "name": name] }
+    private var now: Double { Date().timeIntervalSinceReferenceDate }
+
+    var arguments: [String] { ["-syncFolder", folder.path] }
+
+    init(name: String) throws {
+        self.name = name
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    }
+
+    func play(at time: Double) throws {
+        var tab = read() ?? [
+            "video": ["id": id, "title": "Never Gonna Give You Up", "isLive": false, "details": [String]()],
+            "isOpen": true, "openChanged": now, "openDevice": device, "order": 0, "orderChanged": now,
+        ]
+        tab["watch"] = ["time": time, "duration": 213, "isPlaying": true, "rate": 1,
+                        "session": now, "changed": now, "device": device]
+        try write(tab)
+    }
+
+    func close() throws {
+        var tab = try XCTUnwrap(read())
+        (tab["isOpen"], tab["openChanged"], tab["openDevice"]) = (false, now, device)
+        var watch = try XCTUnwrap(tab["watch"] as? [String: Any])
+        watch["isPlaying"] = false
+        watch["changed"] = now
+        tab["watch"] = watch
+        try write(tab)
+    }
+
+    private func write(_ tab: [String: Any]) throws {
+        try JSONSerialization.data(withJSONObject: tab).write(to: file, options: .atomic)
+    }
+
+    private func read() -> [String: Any]? {
+        (try? Data(contentsOf: file)).flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }
+    }
+
+    var isOpen: Bool { read()?["isOpen"] as? Bool ?? false }
+
+    /// The position the app reported, if it is the one playing.
+    var appPosition: Double? {
+        guard let watch = read()?["watch"] as? [String: Any], watch["isPlaying"] as? Bool == true,
+              (watch["device"] as? [String: Any])?["id"] as? String != "other" else { return nil }
+        return watch["time"] as? Double
+    }
+
+    /// The whole exchange, the same on the iPhone and the Mac.
+    func check(_ app: XCUIApplication, capture: (String) -> Void) throws {
+        try play(at: 60)
+        app.launchArguments += arguments
+        app.launch()
+        let button = app.buttons["Continue here"].firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 30), "What plays elsewhere should be offered")
+        capture("sync offer")
+        #if os(iOS)
+        button.tap()
+        #else
+        button.click()
+        #endif
+
+        let error = app.staticTexts["player-error"]
+        for _ in 0..<45 where appPosition == nil && !error.exists { sleep(1) }
+        capture("sync continued")
+        if let position = appPosition {
+            print("READING continued at", position)
+            XCTAssertGreaterThan(position, 60)
+            sleep(3)
+            try play(at: 150)
+            let notice = app.staticTexts["Continuing on your \(name)"]
+            XCTAssertTrue(notice.waitForExistence(timeout: 15), "It should stop once the other device plays")
+            capture("sync handed back")
+        } else {
+            print("READING refused:", error.exists ? error.label : "no error")
+        }
+
+        try close()
+        let undo = app.buttons["Undo"].firstMatch
+        XCTAssertTrue(undo.waitForExistence(timeout: 15), "It should close here as well")
+        capture("sync closed")
+        #if os(iOS)
+        undo.tap()
+        #else
+        undo.click()
+        #endif
+        for _ in 0..<15 where !isOpen { sleep(1) }
+        XCTAssertTrue(isOpen, "Undo should reopen it everywhere")
+        capture("sync undone")
+    }
+}

@@ -91,6 +91,7 @@ struct TabsView: View {
                     ForEach(player.list.tabs) { card($0) }
                 }
                 .padding(14)
+                if !player.recentlyClosed.isEmpty { recentlyClosed }
             }
             .navigationTitle("Tabs")
             .navigationBarTitleDisplayMode(.inline)
@@ -108,6 +109,33 @@ struct TabsView: View {
         }
         .navigationViewStyle(.stack)
         .onAppear { player.saveProgress() } // Brings the progress bars up to date.
+    }
+
+    private var recentlyClosed: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Recently closed").font(.headline)
+            ForEach(player.recentlyClosed.prefix(20)) { tab in
+                Button {
+                    player.reopenClosed(tab.id)
+                    router.sheet = nil
+                } label: {
+                    HStack(spacing: 10) {
+                        VideoThumbnail(
+                            video: tab.video,
+                            progress: tab.watch.duration > 0 ? tab.watch.time / tab.watch.duration : nil,
+                            showsBadges: false)
+                            .frame(width: 80, height: 45)
+                            .clipShape(RoundedRectangle(cornerRadius: 6))
+                        VideoTitle(video: tab.video).font(.footnote).lineLimit(2).multilineTextAlignment(.leading)
+                        Spacer(minLength: 0)
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("closed-tab")
+            }
+        }
+        .padding(14)
     }
 
     private func card(_ tab: VideoTab) -> some View {

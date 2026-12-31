@@ -31,6 +31,9 @@ struct AccountView: View {
                     NavigationLink("Playback and captions") { PlaybackSettingsView() }
                     NavigationLink("SponsorBlock") { SponsorBlockSettingsView() }
                     NavigationLink("DeArrow") { DeArrowSettingsView() }
+                    #if os(iOS)
+                    NavigationLink("Tabs on all devices") { SyncSettingsView() }
+                    #endif
                 }
                 Section {
                     Button("Open YouTube") { router.sheet = .web(YouTubePage.home) }

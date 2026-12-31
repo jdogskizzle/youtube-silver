@@ -5,6 +5,7 @@ struct RootView: View {
     @EnvironmentObject private var player: Player
     @EnvironmentObject private var router: Router
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.verticalSizeClass) private var height
 
     var body: some View {
         ZStack {
@@ -25,7 +26,13 @@ struct RootView: View {
             PlayerPanel()
                 .zIndex(player.video == nil ? -1 : 1)
         }
-        .overlay(alignment: .bottom) { Toast().padding(.bottom, 130) }
+        .overlay(alignment: .bottom) {
+            VStack(spacing: 10) {
+                Toast()
+                if height != .compact { ContinueBanner() }
+            }
+            .padding(.bottom, player.isExpanded ? 62 : player.video == nil ? 59 : 59 + MiniPlayer.height)
+        }
         .sheet(item: $router.sheet, content: SheetContent.init)
         .environment(\.openURL, OpenURLAction { url in
             router.follow(LinkTarget(url))

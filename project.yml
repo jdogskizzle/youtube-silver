@@ -39,6 +39,8 @@ targets:
         # Keeps the look the screens were designed for on iOS 26.
         UIDesignRequiresCompatibility: true
         UIBackgroundModes: [audio]
+        # Set when signing. Without the matching permission, using it crashes.
+        CloudContainer: ""
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationLandscapeLeft
@@ -65,6 +67,8 @@ targets:
         # Set when building a release. Without the key, the app never updates.
         UPDATE_FEED: ""
         UPDATE_PUBLIC_KEY: ""
+        # Set when signing. Without the matching permission, using it crashes.
+        CLOUD_CONTAINER: ""
     info:
       path: SilverMac/Info.plist
       properties:
@@ -74,6 +78,7 @@ targets:
         LSApplicationCategoryType: public.app-category.entertainment
         LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
         CFBundleURLTypes: [{CFBundleURLName: com.jdogskizzle.silver.mac, CFBundleURLSchemes: [silver]}]
+        CloudContainer: $(CLOUD_CONTAINER)
         SUFeedURL: $(UPDATE_FEED)
         SUPublicEDKey: $(UPDATE_PUBLIC_KEY)
         SUEnableAutomaticChecks: true
@@ -82,7 +87,7 @@ targets:
   SilverMacUITests:
     type: bundle.ui-testing
     platform: macOS
-    sources: [tests/MacUI]
+    sources: [tests/MacUI, tests/SharedUI]
     dependencies: [{target: SilverMac}]
     settings:
       base:
@@ -92,7 +97,7 @@ targets:
   SilverUITests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [tests/UI]
+    sources: [tests/UI, tests/SharedUI]
     dependencies: [{target: Silver}]
     settings:
       base:

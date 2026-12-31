@@ -12,7 +12,7 @@ struct SilverMacApp: App {
         _stores = StateObject(wrappedValue: stores)
         let window = WindowState(player: stores.player, router: stores.router)
         _window = StateObject(wrappedValue: window)
-        AppDelegate.player = stores.player
+        AppDelegate.stores = stores
     }
 
     var body: some Scene {
@@ -35,6 +35,7 @@ struct SilverMacApp: App {
                 PlaybackSettingsView().tabItem { Label("Playback", systemImage: "play.rectangle") }
                 SponsorBlockSettingsView().tabItem { Label("SponsorBlock", systemImage: "forward.end") }
                 DeArrowSettingsView().tabItem { Label("DeArrow", systemImage: "textformat") }
+                SyncSettingsView().tabItem { Label("Tabs", systemImage: "icloud") }
                 UpdateSettingsView(updater: updater).tabItem { Label("Updates", systemImage: "arrow.down.circle") }
             }
             .formStyle(.grouped)
@@ -46,8 +47,18 @@ struct SilverMacApp: App {
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    static weak var player: Player?
+    static weak var stores: Stores?
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
-    func applicationWillTerminate(_ notification: Notification) { Self.player?.saveProgress() }
+
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        guard let stores = Self.stores else { return .terminateNow }
+        stores.player.stopForGood()
+        guard stores.cloud.needsToFinish else { return .terminateNow }
+        Task {
+            await stores.cloud.finish()
+            sender.reply(toApplicationShouldTerminate: true)
+        }
+        return .terminateLater
+    }
 }

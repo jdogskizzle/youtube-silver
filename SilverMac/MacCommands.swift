@@ -21,7 +21,7 @@ struct MacCommands: Commands {
             .keyboardShortcut("v", modifiers: [.command, .shift])
             Button("Reopen Closed Video") { player.reopenClosed() }
                 .keyboardShortcut("t", modifiers: [.command, .shift])
-                .disabled(player.closed.isEmpty)
+                .disabled(player.recentlyClosed.isEmpty)
         }
         CommandGroup(replacing: .saveItem) {
             Button(player.list.current == nil ? "Close Window" : "Close Video") {
@@ -50,6 +50,12 @@ struct MacCommands: Commands {
             Button("Next Video") { player.selectTab(offset: 1) }.keyboardShortcut(.tab, modifiers: .control)
             Button("Previous Video") { player.selectTab(offset: -1) }
                 .keyboardShortcut(.tab, modifiers: [.control, .shift])
+            Menu("Recently Closed") {
+                ForEach(player.recentlyClosed.prefix(15)) { tab in
+                    Button(tab.video.title) { player.reopenClosed(tab.id) }
+                }
+            }
+            .disabled(player.recentlyClosed.isEmpty)
             Divider()
             ForEach(Array(player.list.tabs.prefix(9).enumerated()), id: \.element.id) { index, tab in
                 Button(tab.video.title) { player.select(tab.id) }

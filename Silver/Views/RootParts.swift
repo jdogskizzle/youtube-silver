@@ -26,12 +26,54 @@ struct Toast: View {
 
     var body: some View {
         if let message = page.toast {
-            Text(message)
-                .font(.footnote.weight(.medium))
-                .padding(.horizontal, 14)
-                .padding(.vertical, 8)
-                .background(.regularMaterial, in: Capsule())
-                .allowsHitTesting(false)
+            HStack(spacing: 14) {
+                Text(message)
+                if page.toastUndo != nil {
+                    Button("Undo") { page.undo() }.buttonStyle(.plain).foregroundColor(.accentColor)
+                }
+            }
+            .font(.footnote.weight(.medium))
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
+            .background(.regularMaterial, in: Capsule())
+            .allowsHitTesting(page.toastUndo != nil)
+        }
+    }
+}
+
+/// Offers to pick up what another device is playing.
+struct ContinueBanner: View {
+    @EnvironmentObject private var cloud: CloudSync
+
+    var body: some View {
+        if let tab = cloud.elsewhere {
+            HStack(spacing: 10) {
+                Image(systemName: tab.watch.device.name == "Mac" ? "laptopcomputer" : "iphone")
+                    .foregroundColor(.secondary)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("Playing on your \(tab.watch.device.name)").foregroundColor(.secondary)
+                    VideoTitle(video: tab.video).fontWeight(.medium)
+                    #if os(macOS)
+                    Button("Continue here") { cloud.continueHere() }.controlSize(.small).padding(.top, 3)
+                    #endif
+                }
+                .font(.caption)
+                .lineLimit(1)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                #if os(iOS)
+                Button("Continue here") { cloud.continueHere() }
+                    .font(.footnote.weight(.semibold)).buttonStyle(.borderedProminent).buttonBorderShape(.capsule)
+                #endif
+                Button { cloud.dismissElsewhere() } label: {
+                    Image(systemName: "xmark").font(.caption2.weight(.bold)).foregroundColor(.secondary)
+                        .frame(width: 24, height: 30).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Hide")
+            }
+            .padding(10)
+            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
+            .padding(.horizontal, 10)
         }
     }
 }

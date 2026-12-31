@@ -78,9 +78,9 @@ final class TabTests: XCTestCase {
         var closed = list.tabs[1]
         closed.time = 42
         list.close(closed.id)
-        list.restore(closed)
-        XCTAssertEqual(list.current?.time, 42)
-        list.restore(closed)
+        list.restore(closed, at: 1)
+        XCTAssertEqual(list.tabs[1].time, 42)
+        list.restore(closed, at: 1)
         XCTAssertEqual(list.tabs.count, 4)
     }
 }

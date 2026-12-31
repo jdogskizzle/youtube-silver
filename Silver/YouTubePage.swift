@@ -52,6 +52,7 @@ final class YouTubePage: NSObject, ObservableObject {
     @Published private(set) var events: [PageEvent] = []
     @Published private(set) var counts: [PageEvent.Kind: Int] = [:]
     @Published private(set) var toast: String?
+    private(set) var toastUndo: (() -> Void)?
     @Published var blocksAds: Bool {
         didSet {
             UserDefaults.standard.set(blocksAds, forKey: "blocksAds")
@@ -341,13 +342,20 @@ final class YouTubePage: NSObject, ObservableObject {
         if events.count > Self.maxEvents { events.removeFirst() }
     }
 
-    func show(_ message: String) {
+    func show(_ message: String, undo: (() -> Void)? = nil) {
+        toastUndo = undo
         toast = message
         toastTask?.cancel()
         toastTask = Task { [weak self] in
-            try? await Task.sleep(nanoseconds: 2_500_000_000)
+            try? await Task.sleep(nanoseconds: undo == nil ? 2_500_000_000 : 6_000_000_000)
             if !Task.isCancelled { self?.toast = nil }
         }
+    }
+
+    func undo() {
+        toast = nil
+        toastUndo?()
+        toastUndo = nil
     }
 }
 

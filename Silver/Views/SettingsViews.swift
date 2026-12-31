@@ -303,3 +303,31 @@ private struct ResetButton: View {
             }
     }
 }
+
+struct SyncSettingsView: View {
+    @EnvironmentObject private var cloud: CloudSync
+
+    var body: some View {
+        Form {
+            Section {
+                Toggle("Same tabs on all devices", isOn: $cloud.isOn).disabled(cloud.status == .unavailable)
+                if cloud.isOn { Text(status).foregroundColor(.secondary) }
+            } footer: {
+                Text("Keeps open videos, their positions and recently closed ones in your private iCloud storage. Each device needs to use the same Apple Account.")
+            }
+        }
+        .navigationTitle("Tabs on all devices")
+        .inlineTitle()
+    }
+
+    private var status: String {
+        switch cloud.status {
+        case .off: return "Off"
+        case .unavailable: return "This copy of Silver was built without iCloud."
+        case .noAccount: return "Sign in to iCloud in this \(Platform.deviceName)'s settings."
+        case .connecting: return "Connecting to iCloud"
+        case .upToDate: return "Up to date"
+        case .failed(let reason): return "Trying again soon. \(reason)"
+        }
+    }
+}

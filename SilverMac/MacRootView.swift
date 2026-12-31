@@ -118,6 +118,7 @@ private struct Sidebar: View {
             }
         }
         .listStyle(.sidebar)
+        .safeAreaInset(edge: .bottom) { ContinueBanner().padding(.bottom, 10) }
     }
 
     private var selection: Binding<Item?> {

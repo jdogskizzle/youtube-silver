@@ -51,8 +51,11 @@ final class Player: ObservableObject {
     /// The quality picked for this video, if any. Zero is automatic.
     @Published private var chosenHeight: Int?
     @Published var isExpanded = false
-    /// Recently closed tabs, newest last.
-    @Published private(set) var closed: [VideoTab] = []
+    /// The tabs as all devices know them, including closed ones.
+    @Published private(set) var sync: TabSync
+    var recentlyClosed: [SyncedTab] { sync.recentlyClosed }
+    /// Runs after any change to the tabs or the position made here.
+    var onTabsSaved: () -> Void = {}
 
     let playback = Playback()
     var video: Video? { list.current?.video }
@@ -79,9 +82,13 @@ final class Player: ObservableObject {
     /// Segments already skipped or declined, so rewinding lets you watch them.
     private var finishedSegments = Set<String>()
     private var isMuted = false
+    /// The button already shows the new state, but it is not saved yet.
+    private var isUnreported = false
     private var hasConsideredHighlight = false
     private var lastSave = Date.distantPast
     private static let tabsKey = "tabs"
+    private static let syncKey = "tabSync"
+    private static let deviceKey = "deviceID"
     private static let volumeKey = "volume"
 
     /// From 0 to 1. The iPhone leaves this to its buttons.
@@ -99,6 +106,7 @@ final class Player: ObservableObject {
         let saved = UserDefaults.standard.data(forKey: Self.tabsKey)
             .flatMap { try? JSONDecoder().decode(TabList.self, from: $0) } ?? TabList()
         list = saved
+        sync = Self.savedSync()
         isParked = saved.current != nil
         page.onState = { [weak self] in self?.update($0) }
         page.onReset = { [weak self] in
@@ -116,6 +124,16 @@ final class Player: ObservableObject {
         #endif
     }
 
+    private static func savedSync() -> TabSync {
+        let defaults = UserDefaults.standard
+        if let data = defaults.data(forKey: syncKey), let saved = try? JSONDecoder().decode(TabSync.self, from: data) {
+            return saved
+        }
+        let id = defaults.string(forKey: deviceKey) ?? UUID().uuidString
+        defaults.set(id, forKey: deviceKey)
+        return TabSync(device: SyncDevice(id: id, name: Platform.deviceName))
+    }
+
     // MARK: Tabs
 
     /// Switches to the video's tab, opening a new one if it has none.
@@ -128,7 +146,7 @@ final class Player: ObservableObject {
         saveProgress()
         list.open(video)
         if let time = time { list.setProgress(time: time, duration: 0) }
-        start()
+        start(catchesUp: time == nil)
     }
 
     func playInCurrentTab(_ video: Video) {
@@ -140,7 +158,7 @@ final class Player: ObservableObject {
     func openInBackground(_ video: Video) {
         guard list.current != nil else { return play(video) }
         list.add(video)
-        saveTabs()
+        saveProgress()
         page.show("Opened in a background tab")
     }
 
@@ -164,61 +182,138 @@ final class Player: ObservableObject {
 
     func moveTabs(from source: IndexSet, to destination: Int) {
         list.move(from: source, to: destination)
-        saveTabs()
+        saveProgress()
     }
 
     func closeOthers(_ id: UUID) {
-        let wasCurrent = id == list.currentID
-        saveProgress()
-        remember(list.tabs.filter { $0.id != id })
-        list.tabs.map(\.id).filter { $0 != id }.forEach { list.close($0) }
-        if !wasCurrent { stopAndPark() }
-        saveTabs()
+        closeTabs { $0.id != id }
     }
 
     func close(_ id: UUID) {
-        let wasCurrent = id == list.currentID
-        if wasCurrent { saveProgress() }
-        remember(list.tabs.filter { $0.id == id })
-        list.close(id)
-        if wasCurrent { stopAndPark() }
-        saveTabs()
+        closeTabs { $0.id == id }
     }
 
-    private func remember(_ tabs: [VideoTab]) { closed = (closed + tabs).suffix(20) }
+    func closeAll() { closeTabs { _ in true } }
 
-    func reopenClosed() {
-        guard let tab = closed.popLast() else { return }
+    private func closeTabs(where isClosing: (VideoTab) -> Bool) {
         saveProgress()
-        isExpanded = true
-        list.restore(tab)
-        start()
-    }
-
-    func closeAll() {
+        let closing = list.tabs.filter(isClosing)
+        guard !closing.isEmpty else { return }
+        let current = list.current
+        let resumes = closing.contains { $0.id == current?.id } && isPlaying ? current?.video.id : nil
+        closing.forEach { list.close($0.id) }
+        if list.currentID != current?.id { stopAndPark() }
         saveProgress()
-        remember(list.tabs)
-        list.closeAll()
-        stopAndPark()
-        saveTabs()
+        offerUndo(closing.count == 1 ? "Video closed" : "\(closing.count) videos closed",
+                  of: closing.map(\.video.id), resuming: resumes)
     }
 
+    private func offerUndo(_ message: String, of ids: [String], resuming: String? = nil) {
+        page.show(message) { [weak self] in
+            guard let self = self else { return }
+            self.reopen(ids)
+            if let tab = self.list.tabs.first(where: { $0.video.id == resuming }) { self.select(tab.id) }
+        }
+    }
+
+    /// Puts closed tabs back where they were, without playing them.
+    private func reopen(_ ids: [String]) {
+        let wasEmpty = list.current == nil
+        saveProgress()
+        for id in ids {
+            guard let tab = sync.tabs[id] else { continue }
+            list.restore(VideoTab(video: tab.video, time: tab.watch.time, duration: tab.watch.duration),
+                         at: sync.place(of: id, in: list))
+        }
+        if wasEmpty { park() }
+        saveProgress()
+    }
+
+    /// Reopens and plays the given closed tab, or else the last one closed.
+    func reopenClosed(_ id: String? = nil) {
+        guard let id = id ?? recentlyClosed.first?.id else { return }
+        reopen([id])
+        if let tab = list.tabs.first(where: { $0.video.id == id }) { select(tab.id) }
+    }
+
+    /// Stores the tabs, and how far the current one has got.
     func saveProgress() {
+        noteProgress()
+        lastSave = Date()
+        sync.record(list, activity: activity)
+        store()
+        onTabsSaved()
+    }
+
+    private func noteProgress() {
         let state = playback.state
         if !isParked, !isStarting, state.duration > 0 {
             list.setProgress(time: state.time, duration: state.duration)
         }
-        saveTabs()
     }
 
-    private func saveTabs() {
-        lastSave = Date()
+    private func store() {
         UserDefaults.standard.set(try? JSONEncoder().encode(list), forKey: Self.tabsKey)
+        UserDefaults.standard.set(try? JSONEncoder().encode(sync), forKey: Self.syncKey)
+    }
+
+    // MARK: Other devices
+
+    var isPlaying: Bool { video != nil && !isParked && (isStarting || !playback.state.isPaused) }
+
+    private var activity: TabSync.Activity {
+        if isParked || video == nil { return .idle }
+        if isStarting { return .starting }
+        return playback.state.isPaused || playback.state.isEnded ? .paused : .playing(rate: playback.state.rate)
+    }
+
+    func receive(_ news: TabNews) {
+        noteProgress()
+        let current = list.currentID
+        let outcome = sync.receive(news.tabs, isComplete: news.isComplete, list: list, activity: activity)
+        sync.forget(news.deleted)
+        if outcome.list != list { list = outcome.list }
+        if outcome.yields {
+            let device = list.current.flatMap { sync.tabs[$0.video.id] }?.watch.device.name
+            stopAndPark()
+            page.show("Continuing on your \(device ?? "other device")")
+        } else if list.currentID != current {
+            if current == nil { park() } else { stopAndPark() }
+            isExpanded = false
+        } else if isParked, let tab = list.current, playback.state.time != tab.time {
+            playback.state.time = tab.time
+            playback.state.duration = tab.duration
+        }
+        if let first = outcome.closed.first {
+            let count = outcome.closed.count
+            offerUndo("\(count == 1 ? "Video" : "\(count) videos") closed on your \(first.openDevice.name)",
+                      of: outcome.closed.map(\.id))
+        }
+        if !news.tabs.isEmpty || !news.deleted.isEmpty { store() }
+    }
+
+    func stored(_ tabs: [SyncedTab]) {
+        sync.saved(tabs)
+        store()
+    }
+
+    func clearOldTabs() -> [String] { sync.clearOld() }
+
+    /// Leaves the video paused where it is, for the next device to pick up.
+    func stopForGood() {
+        page.control("pause")
+        playback.state.isPaused = true
+        saveProgress()
     }
 
     // MARK: Starting and stopping
 
-    private func start() {
+    /// - Parameter catchesUp: whether to start where another device that is
+    ///   playing this video has got to by now.
+    private func start(catchesUp: Bool = true) {
+        if catchesUp, let id = video?.id, let other = sync.playingElsewhere(at: Date()), other.id == id {
+            list.setProgress(time: other.watch.position(at: Date()), duration: other.watch.duration)
+        }
         guard let tab = list.current else { return }
         prepare(tab)
         isParked = false
@@ -226,7 +321,7 @@ final class Player: ObservableObject {
         if let info = infoCache[tab.video.id] {
             list.describe(tab.video.id, title: info.title, channel: info.channel)
         }
-        saveTabs()
+        saveProgress()
         loadSegments(tab.video.id)
         startTask = Task {
             do {
@@ -309,9 +404,10 @@ final class Player: ObservableObject {
 
     private func update(_ state: PlaybackState) {
         guard video != nil, !isStarting, !isParked else { return }
-        let justPaused = state.isPaused && !playback.state.isPaused
+        let hasSwitched = state.isPaused != playback.state.isPaused || isUnreported
+        isUnreported = false
         playback.state = state
-        if justPaused || Date().timeIntervalSince(lastSave) > 5 { saveProgress() }
+        if hasSwitched || Date().timeIntervalSince(lastSave) > 5 { saveProgress() }
         if state.isEnded { finishedSegments = [] }
         if !state.isPaused { checkSegments(at: state.time) }
     }
@@ -319,6 +415,7 @@ final class Player: ObservableObject {
     func togglePlay() {
         if isParked { return start() }
         page.control(playback.state.isPaused ? "play" : "pause")
+        isUnreported = true
         playback.state.isPaused.toggle() // Feels instant; the page confirms shortly after.
     }
 
@@ -356,8 +453,6 @@ final class Player: ObservableObject {
         on(UIApplication.didEnterBackgroundNotification) { $0.didLeave() }
         on(UIApplication.didBecomeActiveNotification) { $0.didReturn() }
     }
-
-    private var isPlaying: Bool { video != nil && !isParked && (isStarting || !playback.state.isPaused) }
 
     /// Picture in Picture can only start while the app is still on screen.
     private func willLeave() {

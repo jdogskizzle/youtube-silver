@@ -8,10 +8,12 @@ final class Stores: ObservableObject {
     let community = CommunityData()
     let player: Player
     let router: Router
+    let cloud: CloudSync
 
     init() {
         player = Player(page: page, settings: settings, community: community)
         router = Router(page: page, player: player)
+        cloud = CloudSync(player: player)
     }
 }
 
@@ -22,5 +24,6 @@ extension View {
             .environmentObject(stores.community)
             .environmentObject(stores.player)
             .environmentObject(stores.router)
+            .environmentObject(stores.cloud)
     }
 }

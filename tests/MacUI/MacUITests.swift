@@ -74,6 +74,11 @@ final class MacUITests: XCTestCase {
         capture("settings")
     }
 
+    func testSync() throws {
+        app.terminate()
+        try OtherDevice(name: "iPhone").check(app, capture: capture)
+    }
+
     private func checkKeys(_ times: XCUIElement) {
         app.typeKey(" ", modifierFlags: [])
         sleep(1)

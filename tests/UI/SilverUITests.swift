@@ -10,6 +10,11 @@ final class SilverUITests: XCTestCase {
         app.launch()
     }
 
+    func testSync() throws {
+        app.terminate()
+        try OtherDevice(name: "Mac").check(app, capture: capture)
+    }
+
     func testWatchingAndTabs() {
         XCTAssertTrue(app.buttons["Sign in"].waitForExistence(timeout: 40), "Home should offer sign-in")
         search("rick astley never gonna give you up official")
