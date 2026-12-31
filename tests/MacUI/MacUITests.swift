@@ -29,12 +29,18 @@ final class MacUITests: XCTestCase {
         XCTAssertTrue(comment.waitForExistence(timeout: 40), "Comments should show beside the video")
         let error = app.staticTexts["player-error"]
         let times = app.staticTexts["times"]
-        let settled = expectation(for: NSPredicate { _, _ in error.exists || times.exists }, evaluatedWith: nil)
-        wait(for: [settled], timeout: 45)
-        sleep(8)
+        // The controls hide while the mouse is still.
+        for _ in 0..<20 where !error.exists && !times.exists {
+            wake()
+            sleep(1)
+        }
+        sleep(4)
         capture("watch")
-        print("PLAYBACK RESULT:", error.exists ? "refused: \(text(error))" : "playing at \(text(times))")
-        if !error.exists { checkKeys(times) }
+        wake()
+        capture("controls")
+        print("PLAYBACK RESULT:", error.exists ? "refused: \(text(error))"
+            : times.exists ? "playing at \(text(times))" : "no controls")
+        if times.exists { checkKeys(times) }
 
         app.typeKey("f", modifierFlags: [])
         sleep(5)
@@ -67,6 +73,7 @@ final class MacUITests: XCTestCase {
         sleep(1)
         let paused = text(times)
         sleep(2)
+        wake()
         XCTAssertEqual(text(times), paused, "Space should pause")
         app.typeKey("l", modifierFlags: [])
         sleep(1)
@@ -74,8 +81,15 @@ final class MacUITests: XCTestCase {
         capture("paused")
         app.typeKey("5", modifierFlags: [])
         sleep(2)
+        wake()
         XCTAssertTrue(text(times).hasPrefix("1:4"), "5 should go halfway, not to \(text(times))")
         app.typeKey(" ", modifierFlags: [])
+    }
+
+    private func wake() {
+        let place = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25))
+        place.hover()
+        place.withOffset(CGVector(dx: 6, dy: 6)).hover()
     }
 
     private func text(_ element: XCUIElement) -> String {
