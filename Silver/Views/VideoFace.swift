@@ -95,7 +95,9 @@ struct VideoThumbnail: View {
         .overlay(alignment: .topLeading) {
             if let label = label, showsLabels { badge(label.title, settings.color(label)) }
         }
+        #if os(iOS)
         .contentShape([.interaction, .contextMenuPreview], Rectangle())
+        #endif
         .overlay(alignment: .bottomLeading) {
             if let progress = progress {
                 GeometryReader { geometry in
