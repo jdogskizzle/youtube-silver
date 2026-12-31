@@ -19,6 +19,67 @@ struct TabsButton: View {
     }
 }
 
+/// The open tabs along the bottom of the watch screen.
+struct TabStrip: View {
+    @EnvironmentObject private var player: Player
+
+    var body: some View {
+        HStack(spacing: 0) {
+            Button { player.isExpanded = false } label: {
+                Image(systemName: "house").frame(width: 44, height: 48)
+            }
+            .accessibilityLabel("Browse videos")
+            ScrollViewReader { scroll in
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) {
+                        ForEach(player.list.tabs) { chip($0).id($0.id) }
+                    }
+                }
+                .onAppear { scroll.scrollTo(player.list.currentID, anchor: .center) }
+                .onChange(of: player.list.currentID) { id in
+                    withAnimation { scroll.scrollTo(id, anchor: .center) }
+                }
+            }
+            TabsButton()
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 4)
+        .frame(height: 52)
+        .background(.bar)
+        .overlay(alignment: .top) { Divider() }
+    }
+
+    private func chip(_ tab: VideoTab) -> some View {
+        let isCurrent = tab.id == player.list.currentID
+        return HStack(spacing: 6) {
+            Button { player.select(tab.id) } label: {
+                HStack(spacing: 6) {
+                    VideoThumbnail(video: tab.video, progress: nil, showsBadges: false)
+                        .frame(width: 50, height: 28)
+                        .clipShape(RoundedRectangle(cornerRadius: 4))
+                    VideoTitle(video: tab.video)
+                        .font(.caption2.weight(isCurrent ? .semibold : .regular))
+                        .lineLimit(2).multilineTextAlignment(.leading)
+                        .frame(width: 84, alignment: .leading)
+                }
+                .contentShape(Rectangle())
+            }
+            .accessibilityIdentifier("strip-tab")
+            .accessibilityAddTraits(isCurrent ? .isSelected : [])
+            if isCurrent {
+                Button { player.close(tab.id) } label: {
+                    Image(systemName: "xmark").font(.caption2.weight(.bold))
+                        .foregroundColor(.secondary).frame(width: 26, height: 36)
+                }
+                .accessibilityLabel("Close current tab")
+            }
+        }
+        .padding(.horizontal, 6)
+        .frame(height: 40)
+        .background(isCurrent ? Color(.systemFill) : .clear, in: RoundedRectangle(cornerRadius: 9))
+    }
+}
+
 struct TabsView: View {
     @EnvironmentObject private var player: Player
     @EnvironmentObject private var router: Router
@@ -81,7 +142,7 @@ struct TabsView: View {
                 }
                 .accessibilityLabel("Close \(tab.video.title)")
             }
-            Text(tab.video.title).font(.caption.weight(.medium)).lineLimit(2)
+            VideoTitle(video: tab.video).font(.caption.weight(.medium)).lineLimit(2)
                 .accessibilityHidden(true)
         }
         .buttonStyle(.plain)

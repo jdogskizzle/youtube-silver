@@ -10,6 +10,9 @@
       stop() {},
       quality: () => ({ levels: [] }),
       setQuality() {},
+      captions: () => ({ tracks: [], languages: [] }),
+      setCaptions: async () => false,
+      setCaptionStyle() {},
     };
     return;
   }
@@ -146,19 +149,59 @@
     player()?.setPlaybackQualityRange?.(id, id);
   }
 
-  window.__silver = { request, play, stop, quality, setQuality };
+  const captionList = () => player()?.getPlayerResponse?.()?.captions?.playerCaptionsTracklistRenderer;
+  const text = (value) => value?.simpleText ?? value?.runs?.map((run) => run.text).join('') ?? '';
+
+  function captions() {
+    const list = captionList();
+    return {
+      tracks: (list?.captionTracks ?? []).map((track) => ({
+        id: track.vssId, name: text(track.name), language: track.languageCode, automatic: track.kind === 'asr',
+      })),
+      languages: (list?.translationLanguages ?? []).map((language) => ({
+        id: language.languageCode, name: text(language.languageName),
+      })),
+    };
+  }
+
+  async function setCaptions(id, translation) {
+    const ready = () => Boolean(player()?.getOptions?.()?.includes('captions'));
+    if (!id) {
+      if (ready()) player().setOption('captions', 'track', {});
+      return true;
+    }
+    const track = captionList()?.captionTracks?.find((item) => item.vssId === id);
+    if (!track) return false;
+    // The part of the player that draws captions loads only when needed.
+    if (!ready()) {
+      player()?.loadModule?.('captions');
+      if (!await until(ready, 4000)) return false;
+    }
+    const own = player().getOption('captions', 'tracklist', { includeAsr: true })
+      ?.find((item) => (item.vss_id ?? item.vssId) === id);
+    player().setOption('captions', 'track', {
+      ...(own ?? { languageCode: track.languageCode, kind: track.kind ?? '', vss_id: id }),
+      ...(translation.id && {
+        translationLanguage: { languageCode: translation.id, languageName: translation.name },
+      }),
+    });
+    return true;
+  }
+
+  function setCaptionStyle(size, color, opacity) {
+    player()?.updateSubtitlesUserSettings?.({
+      fontSizeIncrement: size, color, background: '#080808', backgroundOpacity: opacity,
+    });
+    if (player()?.getOptions?.()?.includes('captions')) player().setOption('captions', 'fontSize', size);
+  }
+
+  window.__silver = {
+    request, play, stop, quality, setQuality, captions, setCaptions, setCaptionStyle,
+  };
 
   document.addEventListener('play', (event) => {
     if (!allowed) event.target.pause();
   }, true);
-
-  // Tells the isolated scripts which video is on, since they cannot ask.
-  for (const event of ['loadedmetadata', 'playing', 'timeupdate']) {
-    document.addEventListener(event, () => {
-      const id = player()?.getVideoData?.()?.video_id;
-      if (id) document.documentElement.dataset.silverVideo = id;
-    }, true);
-  }
 
   // Show only the picture and captions; everything else is native.
   const style = document.createElement('style');

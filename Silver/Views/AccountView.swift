@@ -27,12 +27,17 @@ struct AccountView: View {
                         Text("You sign in on Google's own page. Silver never sees your password.")
                     }
                 }
+                Section("Settings") {
+                    NavigationLink("Playback and captions") { PlaybackSettingsView() }
+                    NavigationLink("SponsorBlock") { SponsorBlockSettingsView() }
+                    NavigationLink("DeArrow") { DeArrowSettingsView() }
+                }
                 Section {
                     Button("Open YouTube") { router.sheet = .web(YouTubePage.home) }
                     Button("Diagnostics") { router.sheet = .diagnostics }
                 }
             }
-            .navigationTitle("Account")
+            .navigationTitle("Account and settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { Button("Done") { router.sheet = nil } }
         }

@@ -5,6 +5,19 @@
 
   const current = () => document.querySelector('video.html5-main-video');
 
+  const report = (kind) => window.webkit.messageHandlers.silver
+    .postMessage({ type: 'event', kind, detail: '' }).catch(() => {});
+  for (const kind of ['ad-stripped', 'ad-fallback']) {
+    document.addEventListener(`silver:${kind}`, () => report(kind));
+  }
+
+  // Notes when YouTube's player reports watch time, which feeds history.
+  new PerformanceObserver((list) => {
+    for (const entry of list.getEntries()) {
+      if (entry.name.includes('/api/stats/watchtime')) report('history');
+    }
+  }).observe({ type: 'resource', buffered: true });
+
   function send() {
     const video = current();
     if (!video) return;
@@ -34,5 +47,6 @@
     else if (action === 'pause') video.pause();
     else if (action === 'seek') video.currentTime = value;
     else if (action === 'rate') video.playbackRate = value;
+    else if (action === 'mute') video.muted = value > 0;
   };
 })();

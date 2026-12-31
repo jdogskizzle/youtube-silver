@@ -1,33 +1,27 @@
 import XCTest
 
-/// Runs the app against the real YouTube, signed out.
+/// Runs the app against the real YouTube, SponsorBlock and DeArrow, signed out.
 final class SilverUITests: XCTestCase {
-    func testSearchAndOpenVideo() {
+    private let app = XCUIApplication()
+
+    override func setUp() {
         continueAfterFailure = false
-        let app = XCUIApplication()
+        XCUIDevice.shared.orientation = .portrait
         app.launch()
+    }
+
+    func testWatchingAndTabs() {
         XCTAssertTrue(app.buttons["Sign in"].waitForExistence(timeout: 40), "Home should offer sign-in")
-        capture(app, "home")
+        search("rick astley never gonna give you up official")
 
-        app.buttons["Account"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["Open YouTube"].waitForExistence(timeout: 5))
-        capture(app, "account")
-        app.buttons["Done"].tap()
-
-        app.tabBars.buttons["Search"].tap()
-        let field = app.searchFields.firstMatch
-        XCTAssertTrue(field.waitForExistence(timeout: 10))
-        field.tap()
-        field.typeText("lofi music\n")
-        let video = app.buttons["video"].firstMatch
-        XCTAssertTrue(video.waitForExistence(timeout: 30), "Search should list videos")
-        capture(app, "search")
-
-        let title = video.label
-        video.tap()
-        let heading = app.staticTexts["watch-title"]
-        XCTAssertTrue(heading.waitForExistence(timeout: 10))
-        XCTAssertEqual(heading.label, title)
+        // The title DeArrow's community chose, in the default title case.
+        let video = app.buttons.matching(NSPredicate(
+            format: "identifier == 'video' AND label ==[c] %@",
+            "Rick Astley - Never Gonna Give You Up (Official Music Video)")).firstMatch
+        XCTAssertTrue(video.waitForExistence(timeout: 40), "DeArrow should replace the title")
+        capture("search")
+        touch(video)
+        XCTAssertTrue(app.staticTexts["watch-title"].waitForExistence(timeout: 10))
 
         // YouTube refuses playback to many build servers, so either outcome is
         // accepted. The log records which one happened.
@@ -37,23 +31,42 @@ final class SilverUITests: XCTestCase {
                                   evaluatedWith: nil)
         wait(for: [settled], timeout: 45)
         print("PLAYBACK RESULT:", error.exists ? "refused: \(error.label)" : "playing")
-        capture(app, "watch")
+        if position.exists { checkPlayback() }
+        capture("watch")
 
-        app.buttons["Minimize"].tap()
+        // Full screen must cover the whole display, home bar included.
+        XCUIDevice.shared.orientation = .landscapeLeft
+        let web = app.webViews.firstMatch
+        let filled = expectation(for: NSPredicate { [app] _, _ in
+            let window = app.windows.firstMatch.frame
+            return window.width > window.height && abs(web.frame.maxY - window.maxY) < 1
+                && abs(web.frame.minY - window.minY) < 1 && abs(web.frame.width - window.width) < 1
+        }, evaluatedWith: nil)
+        wait(for: [filled], timeout: 10)
+        sleep(5) // Long enough for the controls to hide.
+        capture("full screen")
+        XCUIDevice.shared.orientation = .portrait
+
+        // Another video opens in its own tab, listed along the bottom.
+        let strip = app.buttons.matching(identifier: "strip-tab")
+        XCTAssertTrue(strip.firstMatch.waitForExistence(timeout: 10))
+        app.buttons["Browse videos"].tap()
         XCTAssertTrue(app.buttons["Close tab"].waitForExistence(timeout: 5))
-        capture(app, "mini")
+        touch(app.buttons.matching(identifier: "video").element(boundBy: 1))
+        XCTAssertTrue(strip.element(boundBy: 1).waitForExistence(timeout: 5))
+        XCTAssertEqual(strip.count, 2)
+        capture("tab strip")
+        strip.element(boundBy: 0).tap()
 
+        app.buttons["Browse videos"].tap()
         app.buttons["More"].firstMatch.tap()
-        let newTab = app.buttons["Open in new tab"]
-        if !newTab.waitForExistence(timeout: 5) { print("SCREEN", app.debugDescription) }
-        newTab.tap()
-        app.buttons["Tabs"].tap()
-        let tabs = app.buttons.matching(identifier: "tab")
-        XCTAssertTrue(tabs.element(boundBy: 1).waitForExistence(timeout: 5))
-        XCTAssertEqual(tabs.count, 2)
-        capture(app, "tabs")
-        tabs.element(boundBy: 1).tap()
-        XCTAssertTrue(heading.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Play in current tab"].waitForExistence(timeout: 5))
+        capture("menu")
+        app.buttons["Play in current tab"].tap()
+        XCTAssertTrue(strip.firstMatch.waitForExistence(timeout: 5))
+        XCTAssertEqual(strip.count, 2)
+
+        printDiagnostics()
 
         // Tabs survive a restart without starting to play.
         app.terminate()
@@ -66,7 +79,130 @@ final class SilverUITests: XCTestCase {
         XCTAssertFalse(app.buttons["Close tab"].isHittable)
     }
 
-    private func capture(_ app: XCUIApplication, _ name: String) {
+    /// Finds a sponsored video and jumps to its segment, which must be skipped.
+    func testSegments() {
+        search("linus tech tips")
+        let videos = app.buttons.matching(identifier: "video")
+        XCTAssertTrue(videos.firstMatch.waitForExistence(timeout: 40))
+        let list = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Segments ('")).firstMatch
+        for _ in 0..<6 {
+            touch(videos.firstMatch)
+            XCTAssertTrue(app.staticTexts["watch-title"].waitForExistence(timeout: 10))
+            if list.waitForExistence(timeout: 6) { break }
+            app.buttons["Browse videos"].tap()
+            _ = videos.firstMatch.waitForExistence(timeout: 5)
+            app.swipeUp()
+        }
+        XCTAssertTrue(list.exists, "None of the videos had a segment")
+        let position = app.sliders["Position"]
+        let error = app.staticTexts["player-error"]
+        let settled = expectation(for: NSPredicate { _, _ in error.exists || position.exists }, evaluatedWith: nil)
+        wait(for: [settled], timeout: 45)
+        capture("segments")
+        if error.exists { return print("PLAYBACK RESULT: refused: \(error.label)") }
+
+        sleep(3)
+        touch(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Sponsor'")).firstMatch)
+        XCTAssertTrue(app.buttons["Unskip"].waitForExistence(timeout: 10), "The sponsor should be skipped")
+        capture("skipped")
+    }
+
+    func testSettings() {
+        let account = app.buttons["Account and settings"].firstMatch
+        XCTAssertTrue(account.waitForExistence(timeout: 20))
+        account.tap()
+
+        app.buttons["Playback and captions"].tap()
+        XCTAssertTrue(app.switches["Captions on"].waitForExistence(timeout: 5))
+        let resolution = app.descendants(matching: .any).matching(
+            NSPredicate(format: "label CONTAINS '1080p' OR value CONTAINS '1080p'")).firstMatch
+        XCTAssertTrue(resolution.waitForExistence(timeout: 3))
+        capture("playback settings")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+
+        app.buttons["DeArrow"].tap()
+        XCTAssertTrue(app.switches["Replace titles"].waitForExistence(timeout: 5))
+        capture("dearrow settings")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+
+        app.buttons["SponsorBlock"].tap()
+        XCTAssertTrue(app.switches["Use SponsorBlock"].waitForExistence(timeout: 5))
+        capture("sponsorblock settings")
+        let intro = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Intermission'")).firstMatch
+        for _ in 0..<4 where !intro.isHittable { app.swipeUp() }
+        intro.tap()
+        app.descendants(matching: .any)["Auto skip"].firstMatch.tap()
+        capture("category settings")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.buttons.matching(NSPredicate(
+            format: "label BEGINSWITH 'Intermission' AND label CONTAINS 'Auto skip'"))
+            .firstMatch.waitForExistence(timeout: 5))
+    }
+
+    /// Only reports, because YouTube decides what a build server gets.
+    private func checkPlayback() {
+        let captions = app.buttons["Captions"]
+        sleep(8)
+        // Controls hide while playing, so pause to keep them on screen.
+        let picture = app.webViews.firstMatch
+        for _ in 0..<4 where !app.buttons["Play"].exists {
+            if !app.buttons["Pause"].exists {
+                picture.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.7)).tap()
+            }
+            if app.buttons["Pause"].waitForExistence(timeout: 1) {
+                picture.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+            }
+        }
+        guard app.buttons["Play"].exists else { return print("READING could not pause") }
+        capture("paused")
+        touch(app.buttons["Quality"])
+        print("READING qualities:", app.buttons.allElementsBoundByIndex.map(\.label).filter { $0.contains("p") && $0.first?.isNumber == true })
+        capture("qualities")
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.9)).tap()
+        touch(captions)
+        let english = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'English'")).firstMatch
+        guard english.waitForExistence(timeout: 5) else { return print("READING no English captions") }
+        english.tap()
+        touch(app.buttons["Play"])
+        sleep(12)
+        let shown = app.webViews.firstMatch.staticTexts.allElementsBoundByIndex.prefix(8).map(\.label)
+        print("READING caption text on page:", shown)
+        capture("captions")
+    }
+
+    private func printDiagnostics() {
+        app.buttons["Browse videos"].tap()
+        app.buttons["Cancel"].tap()
+        app.tabBars.buttons["Home"].tap()
+        app.buttons["Account and settings"].firstMatch.tap()
+        let diagnostics = app.buttons["Diagnostics"]
+        for _ in 0..<3 where !diagnostics.isHittable { app.swipeUp() }
+        diagnostics.tap()
+        XCTAssertTrue(app.switches["Block ads"].waitForExistence(timeout: 5))
+        for _ in 0..<3 {
+            for line in app.debugDescription.split(separator: "\n") where line.contains("StaticText") {
+                if let label = line.range(of: "label: ") { print("READING", line[label.upperBound...]) }
+            }
+            app.swipeUp()
+        }
+        app.buttons["Done"].tap()
+    }
+
+    private func search(_ text: String) {
+        app.tabBars.buttons["Search"].tap()
+        let field = app.searchFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        field.tap()
+        field.typeText(text + "\n")
+    }
+
+    /// Touches the spot itself. XCTest's own check for whether an element can be
+    /// tapped is unreliable for controls drawn over the web view.
+    private func touch(_ element: XCUIElement) {
+        element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+    }
+
+    private func capture(_ name: String) {
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = name
         attachment.lifetime = .keepAlways

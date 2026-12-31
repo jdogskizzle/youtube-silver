@@ -5,7 +5,18 @@ final class TabTests: XCTestCase {
     private func video(_ id: String) -> Video { Video(id: id, title: id) }
     private func ids(_ list: TabList) -> [String] { list.tabs.map(\.video.id) }
 
-    func testOpenReplacesAndAddDoesNotSwitch() {
+    func testOpenUsesANewTabUnlessAlreadyOpen() {
+        var list = TabList()
+        list.open(video("a"))
+        list.open(video("b"))
+        XCTAssertEqual(ids(list), ["a", "b"])
+        XCTAssertEqual(list.current?.video.id, "b")
+        list.open(video("a"))
+        XCTAssertEqual(ids(list), ["a", "b"])
+        XCTAssertEqual(list.current?.video.id, "a")
+    }
+
+    func testReplaceAndAddDoNotSwitch() {
         var list = TabList()
         list.open(video("a"))
         list.setProgress(time: 30, duration: 100)
@@ -14,7 +25,7 @@ final class TabTests: XCTestCase {
         XCTAssertEqual(ids(list), ["a", "c", "b"])
         XCTAssertEqual(list.current?.video.id, "a")
         XCTAssertEqual(list.current?.time, 30)
-        list.open(video("d"))
+        list.replace(video("d"))
         XCTAssertEqual(ids(list), ["d", "c", "b"])
         XCTAssertEqual(list.current?.time, 0)
     }

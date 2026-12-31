@@ -1,7 +1,7 @@
 # Silver
 
-A personal iOS YouTube client with native screens, ad blocking and
-SponsorBlock. Requires iOS 15 or later.
+A personal iOS YouTube client with native screens, tabs, ad blocking,
+SponsorBlock and DeArrow. Requires iOS 15 or later.
 
 ## How it works
 
@@ -14,10 +14,12 @@ Tabs share that one player. Each remembers its position, and switching reopens
 the video there. The page always believes it is large, because YouTube chooses
 picture quality from the player's size.
 
-- `Silver/Core`: reads YouTube's responses. Has no iOS code, so it tests on Linux.
-- `Silver/Resources/player.js`: data requests and starting videos.
+- `Silver/Core`: reads responses, plans skips, formats titles and defines the
+  settings. Has no iOS code, so it tests on Linux.
+- `Silver/Resources/player.js`: data requests, starting videos, quality, captions.
 - `Silver/Resources/bridge.js`: links the native controls to the video.
-- `Silver/Resources/adblock.js`, `sponsorblock.js`: ad removal and skipping.
+- `Silver/Resources/adblock.js`: ad removal.
+- `Silver/CommunityData.swift`: the SponsorBlock and DeArrow servers.
 
 ## Install
 
@@ -38,7 +40,7 @@ the Build workflow by hand can also test the app in a simulator against YouTube.
 
 ## Planned
 
-DeArrow, SponsorBlock categories, background audio, Picture in Picture,
-Shorts, comments, likes, subscribing and captions.
+Background audio, Picture in Picture, Shorts, comments, likes and subscribing.
 
-Segment data comes from [SponsorBlock](https://sponsor.ajay.app).
+Uses SponsorBlock and DeArrow data from [sponsor.ajay.app](https://sponsor.ajay.app),
+licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).

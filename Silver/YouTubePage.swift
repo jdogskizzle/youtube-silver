@@ -11,6 +11,7 @@ struct PageEvent: Identifiable {
         case segmentSkipped = "segment-skipped"
         case started
         case quality
+        case captions
         case error
     }
 
@@ -109,7 +110,6 @@ final class YouTubePage: NSObject, ObservableObject {
         if blocksAds { controller.addUserScript(Self.script("adblock", world: .page)) }
         controller.addUserScript(Self.script("player", world: .page))
         controller.addUserScript(Self.script("bridge", world: .defaultClient))
-        controller.addUserScript(Self.script("sponsorblock", world: .defaultClient))
     }
 
     // MARK: Loading
@@ -257,6 +257,39 @@ final class YouTubePage: NSObject, ObservableObject {
         _ = try? await call("window.__silver.setQuality(id); return true", ["id": id])
     }
 
+    func captions() async -> ([CaptionTrack], [CaptionLanguage]) {
+        guard let reply = try? await call("return window.__silver.captions()") else { return ([], []) }
+        let tracks = reply["tracks"].array.compactMap { track -> CaptionTrack? in
+            guard let id = track["id"].string, let language = track["language"].string else { return nil }
+            return CaptionTrack(id: id, name: track["name"].string ?? language, language: language,
+                                isAutomatic: track["automatic"].raw as? Bool ?? false)
+        }
+        let languages = reply["languages"].array.compactMap { item -> CaptionLanguage? in
+            guard let id = item["id"].string else { return nil }
+            return CaptionLanguage(id: id, name: item["name"].string ?? id)
+        }
+        return (tracks, languages)
+    }
+
+    /// Returns whether the player's caption support was ready to take it.
+    func setCaptions(_ id: String?, translation: CaptionLanguage?) async -> Bool {
+        let reply = try? await call(
+            "return await window.__silver.setCaptions(id, translation)",
+            ["id": id ?? "", "translation": translation.map { ["id": $0.id, "name": $0.name] } ?? [:]])
+        return reply?.raw as? Bool ?? false
+    }
+
+    func setCaptionStyle(_ style: CaptionSettings) async {
+        let colors: [CaptionSettings.Color: String] = [
+            .white: "#fff", .yellow: "#ff0", .green: "#0f0", .cyan: "#0ff",
+        ]
+        let opacities: [CaptionSettings.Background: Double] = [.none: 0, .shaded: 0.75, .solid: 1]
+        _ = try? await call(
+            "window.__silver.setCaptionStyle(size, color, opacity); return true",
+            ["size": style.size, "color": colors[style.color] ?? "#fff",
+             "opacity": opacities[style.background] ?? 0.75])
+    }
+
     /// Logs what YouTube offered and delivered, to explain a poor picture.
     func recordQuality() async {
         guard let reply = try? await call("return window.__silver.quality()") else { return }
@@ -271,7 +304,6 @@ final class YouTubePage: NSObject, ObservableObject {
         counts[kind, default: 0] += 1
         events.append(PageEvent(kind: kind, detail: detail))
         if events.count > Self.maxEvents { events.removeFirst() }
-        if kind == .segmentSkipped { show("Skipped \(detail)") }
     }
 
     func show(_ message: String) {

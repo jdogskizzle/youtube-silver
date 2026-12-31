@@ -65,6 +65,7 @@ enum Parser {
             avatar: image(json.first("channelThumbnailWithLinkRenderer")["thumbnail"]["thumbnails"]),
             length: json["lengthText"].text,
             isLive: overlays.first("thumbnailOverlayTimeStatusRenderer")["style"].string == "LIVE",
+            isUpcoming: overlays.first("thumbnailOverlayTimeStatusRenderer")["style"].string == "UPCOMING",
             details: [json["shortViewCountText"].text ?? json["viewCountText"].text,
                       json["publishedTimeText"].text].compactMap { $0 },
             progress: overlays.first("percentDurationWatched").double.map { $0 / 100 })

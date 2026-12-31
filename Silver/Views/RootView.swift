@@ -111,6 +111,6 @@ private struct AccountButton: View {
                 Image(systemName: page.isSignedIn ? "person.crop.circle.fill" : "person.crop.circle")
             }
         }
-        .accessibilityLabel("Account")
+        .accessibilityLabel("Account and settings")
     }
 }

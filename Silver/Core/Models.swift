@@ -13,10 +13,19 @@ struct Video: Identifiable, Equatable, Codable {
     var avatar: URL?
     var length: String?
     var isLive = false
+    /// Optional so that tabs saved before this existed still load.
+    var isUpcoming: Bool?
     /// Views and age, ready to display.
     var details: [String] = []
     /// How much has been watched already, from 0 to 1.
     var progress: Double?
+
+    /// The length as a number, from text such as "1:05:48".
+    var seconds: Double? {
+        let parts = (length ?? "").split(separator: ":").map { Double($0) }
+        guard parts.count > 1, !parts.contains(nil) else { return nil }
+        return parts.reduce(0) { $0 * 60 + $1! }
+    }
 
     // This size exists for every video.
     var thumbnail: URL { URL(string: "https://i.ytimg.com/vi/\(id)/hqdefault.jpg")! }

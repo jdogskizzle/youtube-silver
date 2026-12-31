@@ -5,7 +5,6 @@ import WebKit
 @MainActor
 final class ScriptBridge: NSObject, WKScriptMessageHandlerWithReply {
     private weak var page: YouTubePage?
-    private let sponsorBlock = SponsorBlockService()
 
     init(page: YouTubePage) {
         self.page = page
@@ -36,21 +35,6 @@ final class ScriptBridge: NSObject, WKScriptMessageHandlerWithReply {
             else { return (nil, "Unknown event") }
             page.record(kind, detail: body["detail"] as? String ?? "")
             return (nil, nil)
-
-        case "segments":
-            guard let videoID = body["videoID"] as? String else { return (nil, "No video ID") }
-            do {
-                let segments = try await sponsorBlock.segments(for: videoID)
-                page.record(.segmentsLoaded, detail: "\(segments.count) for \(videoID)")
-                let reply = segments.map { segment -> [String: Any] in
-                    ["id": segment.UUID, "category": segment.category,
-                     "start": segment.segment[0], "end": segment.segment[1]]
-                }
-                return (reply, nil)
-            } catch {
-                page.record(.error, detail: "SponsorBlock: \(error.localizedDescription)")
-                return (nil, error.localizedDescription)
-            }
 
         default:
             return (nil, "Unknown message")

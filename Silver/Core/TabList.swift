@@ -17,8 +17,18 @@ struct TabList: Codable, Equatable {
 
     var current: VideoTab? { tabs.first { $0.id == currentID } }
 
-    /// Replaces the current tab's video, like following a link in a browser.
+    /// Switches to the video's tab, opening one beside the current if needed.
     mutating func open(_ video: Video) {
+        if let tab = tabs.first(where: { $0.video.id == video.id }) {
+            currentID = tab.id
+        } else {
+            add(video)
+            currentID = tabs.first { $0.video.id == video.id }?.id
+        }
+    }
+
+    /// Plays a different video in the current tab.
+    mutating func replace(_ video: Video) {
         if let index = currentIndex {
             tabs[index].video = video
             tabs[index].time = 0

@@ -59,9 +59,9 @@ test('leaves ordinary JSON alone', () => {
 test('does nothing on Google sign-in pages', () => {
   const { run, messages, play } = load('adblock', { href: 'https://accounts.google.com/' });
   assert.equal(run(`JSON.parse('{"adSlots":1}').adSlots`), 1);
-  const sponsor = load('sponsorblock', { href: 'https://accounts.google.com/' });
-  sponsor.play(video());
-  assert.equal(sponsor.messages.length + messages.length, 0);
+  const bridge = load('bridge', { href: 'https://accounts.google.com/' });
+  bridge.play(video());
+  assert.equal(bridge.messages.length + messages.length, 0);
 });
 
 test('jumps to the end of an ad that gets through', () => {
@@ -71,53 +71,12 @@ test('jumps to the end of an ad that gets through', () => {
   assert.equal(ad.currentTime, 100);
 });
 
-test('skips a segment once, then allows rewinding into it', async () => {
-  const { play, messages } = load('sponsorblock', {
-    reply: (m) => (m.type === 'segments' ? [{ id: '1', category: 'sponsor', start: 10, end: 20 }] : null),
-  });
-  const v = video();
-  play(v);
-  await tick();
-  assert.equal(v.currentTime, 0);
-  v.currentTime = 10.1;
-  play(v);
-  assert.equal(v.currentTime, 20);
-  v.currentTime = 12;
-  play(v);
-  assert.equal(v.currentTime, 12);
-  assert.deepEqual(messages.map((m) => m.kind ?? m.type), ['segments', 'segment-skipped']);
-});
-
-test('ignores segments that arrive after changing video', async () => {
-  const replies = {};
-  const { play, context } = load('sponsorblock', {
-    reply: (m) => new Promise((resolve) => { replies[m.videoID] = resolve; }),
-  });
-  const v = video();
-  play(v);
-  context.location.href = 'https://m.youtube.com/watch?v=next';
-  play(v);
-  replies.next([]);
-  replies.abc([{ id: '1', category: 'sponsor', start: 0, end: 50 }]);
-  await tick();
-  play(v);
-  assert.equal(v.currentTime, 0);
-});
-
 test('reports watch-time requests', () => {
-  const { context, messages } = load('sponsorblock');
+  const { context, messages } = load('bridge');
   context.observed({ getEntries: () => [
     { name: 'https://m.youtube.com/api/stats/watchtime?x=1' }, { name: 'https://m.youtube.com/other' },
   ] });
   assert.deepEqual(messages.map((m) => m.kind), ['history']);
-});
-
-test('follows the warm player, whose address never changes', async () => {
-  const { play, messages, document } = load('sponsorblock', { href: 'https://m.youtube.com/', reply: () => [] });
-  document.documentElement.dataset.silverVideo = 'warm';
-  play(video());
-  await tick();
-  assert.equal(messages[0].videoID, 'warm');
 });
 
 function loadPlayer({ config = {}, response = {}, cookie = '' } = {}) {
@@ -242,4 +201,38 @@ test('lists the qualities that can be played, without duplicates', () => {
   player.getAvailableQualityData = undefined;
   player.getAvailableQualityLevels = () => ['hd720', 'auto'];
   assert.equal(JSON.stringify(silver.quality().levels), '[{"id":"hd720","label":"720p"}]');
+});
+
+test('turns captions on, translated and off', async () => {
+  const { silver, player } = loadPlayer();
+  const set = [];
+  player.response = { captions: { playerCaptionsTracklistRenderer: {
+    captionTracks: [
+      { vssId: '.en', languageCode: 'en', name: { simpleText: 'English' } },
+      { vssId: 'a.en', languageCode: 'en', kind: 'asr', name: { runs: [{ text: 'English (auto)' }] } },
+    ],
+    translationLanguages: [{ languageCode: 'fr', languageName: { simpleText: 'French' } }],
+  } } };
+  player.setOption = (...args) => set.push(args);
+  player.getOption = () => [{ vss_id: '.en', languageCode: 'en', own: true }];
+  player.getOptions = () => (player.loaded ? ['captions'] : []);
+  player.loadModule = () => { player.loaded = true; };
+
+  assert.equal(JSON.stringify(silver.captions()), JSON.stringify({
+    tracks: [
+      { id: '.en', name: 'English', language: 'en', automatic: false },
+      { id: 'a.en', name: 'English (auto)', language: 'en', automatic: true },
+    ],
+    languages: [{ id: 'fr', name: 'French' }],
+  }));
+  await silver.setCaptions('', {});
+  assert.equal(set.length, 0, 'Nothing to turn off yet');
+  assert.equal(await silver.setCaptions('.en', { id: 'fr', name: 'French' }), true);
+  assert.equal(set[0][2].own, true);
+  assert.equal(set[0][2].translationLanguage.languageCode, 'fr');
+  await silver.setCaptions('a.en', {});
+  assert.equal(set[1][2].kind, 'asr');
+  await silver.setCaptions('', {});
+  assert.equal(JSON.stringify(set[2]), '["captions","track",{}]');
+  assert.equal(await silver.setCaptions('missing', {}), false);
 });
