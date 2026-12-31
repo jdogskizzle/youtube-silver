@@ -52,7 +52,7 @@ struct ContinueBanner: View {
                     .foregroundColor(.secondary)
                 VStack(alignment: .leading, spacing: 1) {
                     Text("Playing on your \(tab.watch.device.name)").foregroundColor(.secondary)
-                    VideoTitle(video: tab.video).fontWeight(.medium)
+                    VideoTitle(video: tab.video).font(.caption.weight(.medium))
                     #if os(macOS)
                     Button("Continue here") { cloud.continueHere() }.controlSize(.small).padding(.top, 3)
                     #endif
