@@ -142,6 +142,13 @@ final class MacUITests: XCTestCase {
         try OtherDevice(name: "iPhone").check(app, capture: capture)
     }
 
+    func testHandover() throws {
+        app.terminate()
+        try OtherDevice(name: "iPhone").checkHandover(app, capture: capture) {
+            app.typeKey(" ", modifierFlags: [])
+        }
+    }
+
     private func checkKeys(_ times: XCUIElement) {
         app.typeKey(" ", modifierFlags: [])
         sleep(1)

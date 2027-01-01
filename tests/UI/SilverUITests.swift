@@ -15,6 +15,18 @@ final class SilverUITests: XCTestCase {
         try OtherDevice(name: "Mac").check(app, capture: capture)
     }
 
+    func testHandover() throws {
+        app.terminate()
+        try OtherDevice(name: "Mac").checkHandover(app, capture: capture) {
+            let button = app.buttons.matching(NSPredicate(format: "label IN {'Play', 'Pause'}")).firstMatch
+            if !button.exists {
+                app.webViews.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75)).tap()
+                _ = button.waitForExistence(timeout: 2)
+            }
+            touch(button)
+        }
+    }
+
     func testWatchingAndTabs() {
         XCTAssertTrue(app.buttons["Sign in"].waitForExistence(timeout: 40), "Home should offer sign-in")
         search("rick astley never gonna give you up official")

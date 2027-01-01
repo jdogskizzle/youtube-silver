@@ -26,6 +26,15 @@ struct OtherDevice {
         try write(tab)
     }
 
+    /// Stops where the other device has got to.
+    func pause(at time: Double) throws {
+        var tab = try XCTUnwrap(read())
+        var watch = try XCTUnwrap(tab["watch"] as? [String: Any])
+        (watch["time"], watch["isPlaying"], watch["changed"]) = (time, false, now)
+        tab["watch"] = watch
+        try write(tab)
+    }
+
     func close() throws {
         var tab = try XCTUnwrap(read())
         (tab["isOpen"], tab["openChanged"], tab["openDevice"]) = (false, now, device)
@@ -102,5 +111,70 @@ struct OtherDevice {
         for _ in 0..<15 where !isOpen { sleep(1) }
         XCTAssertTrue(isOpen, "Undo should reopen it everywhere")
         capture("sync undone")
+    }
+
+    /// Prints each position stored, by either device, for that long or until
+    /// the check holds. Returns those that the app stored.
+    @discardableResult
+    private func follow(_ seconds: Double, until isDone: () -> Bool = { false }) -> [Double] {
+        var found: [Double] = []
+        var last = ""
+        let end = Date().addingTimeInterval(seconds)
+        while Date() < end, !isDone() {
+            if let watch = read()?["watch"] as? [String: Any], let time = watch["time"] as? Double {
+                let isApp = (watch["device"] as? [String: Any])?["id"] as? String != "other"
+                let line = "\(isApp ? "app" : "other") \(time) of \(watch["duration"] ?? "?") playing \(watch["isPlaying"] ?? "?")"
+                if line != last {
+                    print("READING stored:", line)
+                    if isApp { found.append(time) }
+                }
+                last = line
+            }
+            usleep(100_000)
+        }
+        return found
+    }
+
+    /// Goes back and forth, as when walking from one device to the other.
+    /// - Parameter toggle: pauses the video here, or plays it.
+    func checkHandover(_ app: XCUIApplication, capture: (String) -> Void, toggle: () -> Void) throws {
+        try play(at: 60)
+        app.launchArguments = arguments + app.launchArguments
+        app.launch()
+        let button = app.buttons["Continue here"].firstMatch
+        for _ in 0..<5 where !button.waitForExistence(timeout: 8) { try play(at: 60) }
+        #if os(iOS)
+        button.tap()
+        #else
+        button.click()
+        #endif
+        let error = app.staticTexts["player-error"]
+        var stored = follow(45) { appPosition != nil || error.exists }
+        guard !error.exists else { return print("READING refused:", error.label) }
+        stored += follow(8)
+        toggle()
+        stored += follow(8) { appPosition == nil }
+        stored += follow(3)
+        XCTAssertGreaterThan(stored.min() ?? 0, 55, "It should go on where the other device was")
+        capture("handover paused here")
+
+        for round in 1...2 {
+            let start = Double(40 + round * 50)
+            try play(at: start)
+            stored = follow(12)
+            capture("handover playing there \(round)")
+            try pause(at: start + 12)
+            stored += follow(8)
+            XCTAssertEqual(stored, [], "Only the device that plays should store the position")
+            capture("handover paused there \(round)")
+            toggle()
+            stored = follow(40) { appPosition != nil || error.exists }
+            stored += follow(8)
+            capture("handover back here \(round)")
+            guard !error.exists else { return print("READING refused:", error.label) }
+            XCTAssertGreaterThan(stored.min() ?? 0, start + 10, "It should go on where the other device stopped")
+            toggle()
+            follow(5) { appPosition == nil }
+        }
     }
 }
