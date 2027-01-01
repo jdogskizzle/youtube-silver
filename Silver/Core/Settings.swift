@@ -38,6 +38,11 @@ struct PlaybackSettings: Codable, Equatable {
         }
     }
 
+    /// All of these exist as symbols with the number in them.
+    static let skips = [5, 10, 15, 30, 45, 60]
+
+    /// How many seconds a double tap skips.
+    var skipSeconds = 10
     /// Zero leaves the choice to YouTube.
     var resolution = 1080
     /// What a playing video does when the app is closed or the phone locked.

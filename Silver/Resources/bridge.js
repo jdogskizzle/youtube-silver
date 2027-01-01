@@ -5,8 +5,8 @@
 
   const current = () => document.querySelector('video.html5-main-video');
 
-  const report = (kind) => window.webkit.messageHandlers.silver
-    .postMessage({ type: 'event', kind, detail: '' }).catch(() => {});
+  const report = (kind, detail = '') => window.webkit.messageHandlers.silver
+    .postMessage({ type: 'event', kind, detail }).catch(() => {});
   for (const kind of ['ad-stripped', 'ad-fallback']) {
     document.addEventListener(`silver:${kind}`, () => report(kind));
   }
@@ -42,6 +42,30 @@
     document.addEventListener(event, send, true);
   }
 
+  // The system pauses video when the app leaves the screen. Playing it again at
+  // once, rather than when asked to, keeps the interruption short.
+  let staysUntil = 0;
+  document.addEventListener('pause', (event) => {
+    if (performance.now() < staysUntil && !event.target.ended) event.target.play().catch(() => {});
+  }, true);
+
+  // Reports how much sound was lost around leaving the app or coming back.
+  function measure(name) {
+    const video = current();
+    if (!video || video.paused) return;
+    const began = performance.now();
+    const from = video.currentTime;
+    const steps = [];
+    const note = (event) => steps.push(`${event.type} ${Math.round(performance.now() - began)}`);
+    const events = ['pause', 'play', 'playing', 'waiting', 'seeking'];
+    for (const event of events) document.addEventListener(event, note, true);
+    setTimeout(() => {
+      for (const event of events) document.removeEventListener(event, note, true);
+      const lost = performance.now() - began - (video.currentTime - from) * 1000 / video.playbackRate;
+      if (!video.paused) report('background', `${name}: lost ${Math.round(lost)} ms (${steps.join(', ')})`);
+    }, 5000);
+  }
+
   // YouTube restores its own volume with each video. The app's comes first.
   let volume = null;
   document.addEventListener('volumechange', (event) => {
@@ -57,7 +81,11 @@
     else if (action === 'rate') video.playbackRate = value;
     else if (action === 'volume') video.volume = volume = value;
     else if (action === 'mute') video.muted = value > 0;
-    else if (action === 'float') {
+    else if (action === 'measure') measure(value > 0 ? 'left' : 'returned');
+    else if (action === 'stay') {
+      staysUntil = performance.now() + 3000;
+      if (video.paused && !video.ended) video.play().catch(() => {});
+    } else if (action === 'float') {
       video.disablePictureInPicture = false;
       video.webkitSetPresentationMode?.(value > 0 ? 'picture-in-picture' : 'inline');
     }

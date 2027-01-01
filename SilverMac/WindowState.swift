@@ -79,8 +79,8 @@ final class WindowState: ObservableObject {
         default:
             switch event.charactersIgnoringModifiers?.lowercased() {
             case "k": player.togglePlay()
-            case "j": player.seek(to: time - 10)
-            case "l": player.seek(to: time + 10)
+            case "j": player.skip(-1)
+            case "l": player.skip(1)
             case "m": player.toggleMute()
             case "c": player.toggleCaptions()
             case "f":

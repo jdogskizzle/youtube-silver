@@ -49,9 +49,14 @@ struct PlayerPanel: View {
             .contentShape(Rectangle())
             .onTapGesture { if !expanded { player.isExpanded = true } }
             .gesture(DragGesture(minimumDistance: 30).onEnded { drag in
-                if expanded && !fullScreen && drag.translation.height > 80
-                    && drag.startLocation.y < width * 9 / 16 {
-                    player.isExpanded = false
+                let move = drag.translation
+                guard expanded, abs(move.height) > max(60, abs(move.width) * 1.5),
+                      fullScreen || drag.startLocation.y < width * 9 / 16 else { return }
+                switch (fullScreen, move.height > 0) {
+                case (true, true): Platform.setFullScreen(false)
+                case (false, false): Platform.setFullScreen(true)
+                case (false, true): player.isExpanded = false
+                case (true, false): break
                 }
             })
             .padding(.bottom, expanded ? 0 : MiniPlayer.tabBarHeight)

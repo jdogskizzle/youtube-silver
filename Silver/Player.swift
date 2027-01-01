@@ -460,6 +460,11 @@ final class Player: ObservableObject {
         page.control("seek", target)
     }
 
+    /// - Parameter direction: 1 for forward and -1 for back.
+    func skip(_ direction: Double) {
+        seek(to: playback.state.time + direction * Double(settings.values.playback.skipSeconds))
+    }
+
     func toggleCaptions() {
         setCaptions(captionID == nil ? captionTracks.first?.id : nil)
     }
@@ -487,10 +492,20 @@ final class Player: ObservableObject {
         on(UIApplication.willResignActiveNotification) { $0.willLeave() }
         on(UIApplication.didEnterBackgroundNotification) { $0.didLeave() }
         on(UIApplication.didBecomeActiveNotification) { $0.didReturn() }
+        on(UIApplication.willEnterForegroundNotification) { $0.page.control("measure", 0) }
+        // Comes before the system pauses the video, unlike the application's.
+        on(UIScene.didEnterBackgroundNotification) { $0.keepPlaying() }
+    }
+
+    /// Has the page play on by itself the moment the system pauses it. Asking
+    /// later takes a second or two, as the app is busy while it leaves.
+    private func keepPlaying() {
+        if settings.values.playback.whenLeaving != .pause, isPlaying { page.controlNow("stay") }
     }
 
     /// Picture in Picture can only start while the app is still on screen.
     private func willLeave() {
+        if isPlaying, !isStarting { page.control("measure", 1) }
         guard settings.values.playback.whenLeaving == .pictureInPicture, isPlaying, !isStarting,
               !playback.state.isFloating else { return }
         floatedByLeaving = true

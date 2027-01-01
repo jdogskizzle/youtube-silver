@@ -12,15 +12,17 @@ struct PlayerControls: View {
     @State private var scrubTime: Double?
     /// Changes on every touch, restarting the countdown to hide.
     @State private var activity = 0
+    @State private var skipper = TapSkipper()
+    /// Where the video was before the first of a row of skips.
+    @State private var skipStart = 0.0
+    @State private var skipped: (side: TapSkipper.Side, seconds: Int)?
+    @State private var tapTask: Task<Void, Never>?
 
     var body: some View {
         ZStack {
-            Color.black.opacity(isVisible ? 0.4 : 0.001)
-                .onTapGesture {
-                    withAnimation(.easeOut(duration: 0.15)) { isVisible.toggle() }
-                    activity += 1
-                }
-                .accessibilityLabel("Video controls")
+            Color.black.opacity(isVisible ? 0.4 : 0.001).allowsHitTesting(false)
+            touchArea
+            if let skipped = skipped { skipLabel(skipped.side, skipped.seconds) }
             if let error = player.error {
                 errorView(error)
             } else if player.isParked {
@@ -28,7 +30,9 @@ struct PlayerControls: View {
             } else if player.isStarting || playback.state.isBuffering {
                 ProgressView().tint(.white).scaleEffect(1.4)
             } else if isVisible {
-                transport
+                icon(playback.state.isEnded ? "arrow.counterclockwise"
+                        : playback.state.isPaused ? "play.fill" : "pause.fill",
+                     playback.state.isPaused ? "Play" : "Pause", size: 34) { player.togglePlay() }
             }
             if playback.state.isFloating && !isVisible {
                 Text("Playing in Picture in Picture").font(.footnote)
@@ -71,15 +75,80 @@ struct PlayerControls: View {
 
     private var isPlayable: Bool { player.error == nil && !player.isStarting && !player.isParked }
 
-    private var transport: some View {
-        HStack(spacing: 44) {
-            icon("gobackward.10", "Back 10 seconds") { player.seek(to: playback.state.time - 10) }
-            icon(playback.state.isEnded ? "arrow.counterclockwise"
-                    : playback.state.isPaused ? "play.fill" : "pause.fill",
-                 playback.state.isPaused ? "Play" : "Pause", size: 34) { player.togglePlay() }
-            icon("goforward.10", "Forward 10 seconds") { player.seek(to: playback.state.time + 10) }
+    // MARK: Touches
+
+    private var canSkip: Bool { isPlayable && playback.state.duration > 0 }
+    private var skipLength: Int { settings.values.playback.skipSeconds }
+
+    /// One tap shows or hides the controls. Two on a side skip.
+    private var touchArea: some View {
+        GeometryReader { geometry in
+            HStack(spacing: 0) {
+                touchZone(.back).frame(width: geometry.size.width * 0.35)
+                touchZone(nil)
+                touchZone(.forward).frame(width: geometry.size.width * 0.35)
+            }
+        }
+        .accessibilityElement()
+        .accessibilityLabel("Video controls")
+        .accessibilityAddTraits(.isButton)
+        .accessibilityAction { toggleControls() }
+        .accessibilityAction(named: "Back \(skipLength) seconds") { skipOnce(.back) }
+        .accessibilityAction(named: "Forward \(skipLength) seconds") { skipOnce(.forward) }
+    }
+
+    private func touchZone(_ side: TapSkipper.Side?) -> some View {
+        Color.clear.contentShape(Rectangle()).onTapGesture { tapped(canSkip ? side : nil) }
+    }
+
+    private func tapped(_ side: TapSkipper.Side?) {
+        tapTask?.cancel()
+        let count = skipper.tap(side, at: Date())
+        guard let side = side else { return toggleControls() }
+        if count == 0 {
+            tapTask = Task {
+                try? await Task.sleep(nanoseconds: UInt64(TapSkipper.wait * 1_000_000_000))
+                if !Task.isCancelled { toggleControls() }
+            }
+            return
+        }
+        if count == 1 { skipStart = playback.state.time }
+        player.seek(to: skipStart + side.rawValue * Double(count * skipLength))
+        activity += 1
+        withAnimation(.easeOut(duration: 0.1)) { skipped = (side, count * skipLength) }
+        tapTask = Task {
+            try? await Task.sleep(nanoseconds: 800_000_000)
+            if !Task.isCancelled { withAnimation { skipped = nil } }
         }
     }
+
+    private func skipOnce(_ side: TapSkipper.Side) {
+        if canSkip { player.skip(side.rawValue) }
+    }
+
+    private func toggleControls() {
+        withAnimation(.easeOut(duration: 0.15)) {
+            isVisible.toggle()
+            skipped = nil
+        }
+        activity += 1
+    }
+
+    private func skipLabel(_ side: TapSkipper.Side, _ seconds: Int) -> some View {
+        VStack(spacing: 6) {
+            Image(systemName: side == .back ? "backward.fill" : "forward.fill").font(.title3)
+            Text("\(seconds) seconds").font(.caption.weight(.semibold))
+        }
+        .padding(14)
+        .background(Color.black.opacity(0.5), in: RoundedRectangle(cornerRadius: 12))
+        .padding(.leading, max(24, insets.leading))
+        .padding(.trailing, max(24, insets.trailing))
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: side == .back ? .leading : .trailing)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+
+    // MARK: Bars
 
     private var topBar: some View {
         HStack {
@@ -120,7 +189,7 @@ struct PlayerControls: View {
                 icon(isFullScreen ? "arrow.down.right.and.arrow.up.left"
                         : "arrow.up.left.and.arrow.down.right",
                      isFullScreen ? "Exit full screen" : "Full screen", size: 15) {
-                    rotate(toLandscape: !isFullScreen)
+                    Platform.setFullScreen(!isFullScreen)
                 }
             }
             .frame(height: 34)
@@ -169,16 +238,5 @@ struct PlayerControls: View {
                 .frame(minWidth: 44, minHeight: 44)
         }
         .accessibilityLabel(label)
-    }
-
-    private func rotate(toLandscape landscape: Bool) {
-        if #available(iOS 16, *) {
-            let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene
-            scene?.requestGeometryUpdate(
-                .iOS(interfaceOrientations: landscape ? .landscapeRight : .portrait))
-        } else {
-            let orientation: UIInterfaceOrientation = landscape ? .landscapeRight : .portrait
-            UIDevice.current.setValue(orientation.rawValue, forKey: "orientation")
-        }
     }
 }

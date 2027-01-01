@@ -268,3 +268,24 @@ test('turns captions on, translated and off', async () => {
   assert.equal(JSON.stringify(set[2]), '["captions","track",{}]');
   assert.equal(await silver.setCaptions('missing', {}), false);
 });
+
+test('plays on when the system pauses it on leaving, but only then', async () => {
+  const { document, run } = load('bridge');
+  let plays = 0;
+  const media = video({ paused: false, play() { plays++; return Promise.resolve(); } });
+  document.querySelector = () => media;
+  const pause = () => {
+    const event = new Event('pause');
+    Object.defineProperty(event, 'target', { value: media });
+    document.dispatchEvent(event);
+  };
+  pause();
+  assert.equal(plays, 0);
+  run(`__silverControl('stay', 0)`);
+  assert.equal(plays, 0, 'It still plays');
+  pause();
+  assert.equal(plays, 1);
+  media.ended = true;
+  pause();
+  assert.equal(plays, 1);
+});

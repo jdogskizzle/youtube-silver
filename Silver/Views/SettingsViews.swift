@@ -18,6 +18,17 @@ struct PlaybackSettingsView: View {
             } header: { Text("Video") } footer: {
                 Text("Videos without this resolution use the closest lower one. The player's own menu changes only the video you are watching.")
             }
+            Section {
+                Picker("Skip by", selection: $settings.values.playback.skipSeconds) {
+                    ForEach(PlaybackSettings.skips, id: \.self) { Text("\($0) seconds").tag($0) }
+                }
+            } footer: {
+                #if os(iOS)
+                Text("Double-tap the left or right side of the video to skip. Each further tap skips again.")
+                #else
+                Text("Applies to the player's skip buttons and the J and L keys.")
+                #endif
+            }
             #if os(iOS)
             Section {
                 Picker("When leaving the app", selection: $settings.values.playback.whenLeaving) {

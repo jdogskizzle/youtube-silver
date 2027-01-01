@@ -82,8 +82,9 @@ struct MacPlayerControls: View {
                         : playback.state.isPaused ? "play.fill" : "pause.fill",
                      playback.state.isPaused ? "Play" : "Pause", size: 18) { player.togglePlay() }
                 if width > 620 {
-                    icon("gobackward.10", "Back 10 seconds") { player.seek(to: playback.state.time - 10) }
-                    icon("goforward.10", "Forward 10 seconds") { player.seek(to: playback.state.time + 10) }
+                    let skip = settings.values.playback.skipSeconds
+                    icon("gobackward.\(skip)", "Back \(skip) seconds") { player.skip(-1) }
+                    icon("goforward.\(skip)", "Forward \(skip) seconds") { player.skip(1) }
                 }
                 icon(player.volume == 0 ? "speaker.slash.fill" : "speaker.wave.2.fill", "Mute") { player.toggleMute() }
                 if width > 540 {

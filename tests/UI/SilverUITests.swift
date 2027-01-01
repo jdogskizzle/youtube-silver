@@ -271,6 +271,64 @@ final class SilverUITests: XCTestCase {
             .firstMatch.waitForExistence(timeout: 5))
     }
 
+    /// Swipes in and out of full screen, and double taps to skip.
+    func testGestures() {
+        search("rick astley never gonna give you up official")
+        let video = app.buttons.matching(identifier: "video").firstMatch
+        XCTAssertTrue(video.waitForExistence(timeout: 40))
+        touch(video)
+        XCTAssertTrue(app.staticTexts["watch-title"].waitForExistence(timeout: 10))
+        let error = app.staticTexts["player-error"]
+        let position = app.sliders["Position"]
+        for _ in 0..<45 where !error.exists && !position.exists { sleep(1) }
+        let picture = app.webViews.firstMatch
+        let isWide = { [app] in app.windows.firstMatch.frame.width > app.windows.firstMatch.frame.height }
+
+        if position.exists {
+            sleep(4) // The controls hide.
+            let side = picture.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.5))
+            side.doubleTap()
+            capture("skipped forward")
+            picture.coordinate(withNormalizedOffset: CGVector(dx: 0.15, dy: 0.5)).doubleTap()
+            capture("skipped back")
+            sleep(1)
+            XCTAssertFalse(app.buttons["Pause"].exists, "Double taps should leave the controls hidden")
+            func time() -> Double {
+                let pause = app.buttons["Pause"]
+                if !pause.exists { picture.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75)).tap() }
+                _ = pause.waitForExistence(timeout: 2)
+                let label = app.staticTexts.matching(NSPredicate(format: "label CONTAINS ' / '")).firstMatch.label
+                return label.split(separator: " ").first.map {
+                    $0.split(separator: ":").reduce(0) { $0 * 60 + (Double($1) ?? 0) }
+                } ?? 0
+            }
+            let before = time()
+            let start = Date()
+            side.doubleTap()
+            sleep(1)
+            let moved = time() - before - Date().timeIntervalSince(start)
+            print("READING skip moved", moved)
+            XCTAssertEqual(moved, 10, accuracy: 3)
+        } else {
+            print("READING skip untested:", error.label)
+        }
+
+        func swipe(from: CGFloat, to: CGFloat) {
+            picture.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: from))
+                .press(forDuration: 0.05, thenDragTo: picture.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: to)))
+            sleep(3)
+        }
+        swipe(from: 0.7, to: 0.1)
+        XCTAssertTrue(isWide(), "Swiping up should fill the screen")
+        capture("swiped up")
+        swipe(from: 0.25, to: 0.75)
+        XCTAssertFalse(isWide(), "Swiping down should leave full screen")
+        XCTAssertTrue(app.staticTexts["watch-title"].exists)
+        capture("swiped down")
+        swipe(from: 0.2, to: 1.2)
+        XCTAssertFalse(app.staticTexts["watch-title"].exists, "Swiping down again should shrink the player")
+    }
+
     /// Only reports, because YouTube decides what a build server gets.
     private func checkPlayback() {
         let captions = app.buttons["Captions"]
@@ -279,7 +337,7 @@ final class SilverUITests: XCTestCase {
         let picture = app.webViews.firstMatch
         for _ in 0..<4 where !app.buttons["Play"].exists {
             if !app.buttons["Pause"].exists {
-                picture.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.7)).tap()
+                picture.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75)).tap()
             }
             if app.buttons["Pause"].waitForExistence(timeout: 1) {
                 picture.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
@@ -307,7 +365,8 @@ final class SilverUITests: XCTestCase {
         let position = app.sliders["Position"]
         func seconds() -> String {
             for _ in 0..<3 where !position.exists {
-                app.webViews.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.7)).tap()
+                app.webViews.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75)).tap()
+                _ = position.waitForExistence(timeout: 1)
             }
             return app.staticTexts.matching(NSPredicate(format: "label CONTAINS ' / '")).firstMatch.label
         }

@@ -76,6 +76,19 @@ enum Platform {
 
     static func open(_ url: URL) { UIApplication.shared.open(url) }
     static func playSkipSound() { AudioServicesPlaySystemSound(1057) }
+
+    /// The video fills the screen whenever the phone's display is sideways.
+    @MainActor
+    static func setFullScreen(_ isFullScreen: Bool) {
+        if #available(iOS 16, *) {
+            let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene
+            scene?.requestGeometryUpdate(
+                .iOS(interfaceOrientations: isFullScreen ? .landscapeRight : .portrait))
+        } else {
+            let orientation: UIInterfaceOrientation = isFullScreen ? .landscapeRight : .portrait
+            UIDevice.current.setValue(orientation.rawValue, forKey: "orientation")
+        }
+    }
 }
 
 extension ToolbarItemPlacement {

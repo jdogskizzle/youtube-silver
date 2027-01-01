@@ -294,6 +294,12 @@ final class YouTubePage: NSObject, ObservableObject {
         }
     }
 
+    /// Like `control`, but sent before the app goes on with anything else.
+    func controlNow(_ action: String, _ value: Double = 0) {
+        webView.callAsyncJavaScript("window.__silverControl(action, value)",
+                                    arguments: ["action": action, "value": value], in: nil, in: .defaultClient)
+    }
+
     func qualities() async -> [Quality] {
         let reply = try? await call("return window.__silver.quality()")
         return reply?["levels"].array.compactMap { level in
