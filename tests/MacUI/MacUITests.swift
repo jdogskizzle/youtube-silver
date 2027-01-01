@@ -35,7 +35,7 @@ final class MacUITests: XCTestCase {
         // The controls hide while the mouse is still.
         for _ in 0..<20 where !error.exists && !times.exists {
             wake()
-            sleep(1)
+            _ = times.waitForExistence(timeout: 1)
         }
         sleep(4)
         capture("watch")
@@ -69,7 +69,7 @@ final class MacUITests: XCTestCase {
         capture("reopened")
         for _ in 0..<20 where !error.exists && !times.exists {
             wake()
-            sleep(1)
+            _ = times.waitForExistence(timeout: 1)
         }
         print("READING reopened after", Int(Date().timeIntervalSince(reopened)), "s")
         XCTAssertTrue(times.exists, "A reopened video should play")
