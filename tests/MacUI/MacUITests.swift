@@ -91,12 +91,8 @@ final class MacUITests: XCTestCase {
             let before = seen.count
             seen.formUnion(videos.allElementsBoundByIndex.map(\.label))
             idle = seen.count == before ? idle + 1 : 0
-            // Only reaches the list if sent to something in it.
-            let middle = app.windows.firstMatch.frame.midY
-            let inView = videos.allElementsBoundByIndex.min {
-                abs($0.frame.midY - middle) < abs($1.frame.midY - middle)
-            }
-            inView?.scroll(byDeltaX: 0, deltaY: -900)
+            app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.7, dy: 0.6))
+                .scroll(byDeltaX: 0, deltaY: -900)
             usleep(500_000)
         }
         capture("scrolled")
