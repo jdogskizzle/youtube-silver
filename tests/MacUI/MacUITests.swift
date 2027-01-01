@@ -91,7 +91,7 @@ final class MacUITests: XCTestCase {
         var idle = 0
         while seen.count < 60, idle < 8 {
             let before = seen.count
-            seen.formUnion(videos.allElementsBoundByIndex.map(\.label))
+            seen.formUnion(app.labels(of: "video"))
             idle = seen.count == before ? idle + 1 : 0
             app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.7, dy: 0.6))
                 .scroll(byDeltaX: 0, deltaY: -900)

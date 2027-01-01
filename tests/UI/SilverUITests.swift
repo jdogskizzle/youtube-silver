@@ -120,7 +120,7 @@ final class SilverUITests: XCTestCase {
         search("linus tech tips")
         let videos = app.buttons.matching(identifier: "video")
         XCTAssertTrue(videos.firstMatch.waitForExistence(timeout: 40))
-        let found = scroll(videos, until: 60)
+        let found = scroll("video", until: 60)
         print("READING scrolled past \(found) results")
         capture("scrolled search")
         XCTAssertGreaterThanOrEqual(found, 60, "Search should go on")
@@ -136,26 +136,26 @@ final class SilverUITests: XCTestCase {
         touch(comments)
         let comment = app.staticTexts.matching(identifier: "comment")
         XCTAssertTrue(comment.firstMatch.waitForExistence(timeout: 20))
-        let read = scroll(comment, until: 45)
+        let read = scroll("comment", until: 45)
         print("READING scrolled past \(read) comments")
         capture("scrolled comments")
         XCTAssertGreaterThanOrEqual(read, 45, "Comments should go on")
 
         app.buttons["Close comments"].tap()
         sleep(2)
-        let related = scroll(videos, until: 45)
+        let related = scroll("video", until: 45)
         print("READING scrolled past \(related) related videos")
         capture("scrolled related")
         XCTAssertGreaterThanOrEqual(related, 45, "Related videos should go on")
     }
 
     /// Scrolls down until that many different items were seen or no more come.
-    private func scroll(_ items: XCUIElementQuery, until goal: Int) -> Int {
+    private func scroll(_ identifier: String, until goal: Int) -> Int {
         var seen = Set<String>()
         var idle = 0
         while seen.count < goal, idle < 8 {
             let before = seen.count
-            seen.formUnion(items.allElementsBoundByIndex.map(\.label))
+            seen.formUnion(app.labels(of: identifier))
             idle = seen.count == before ? idle + 1 : 0
             app.swipeUp()
         }
