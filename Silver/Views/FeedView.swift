@@ -70,45 +70,62 @@ struct FeedView<Header: View>: View {
     private func reload() async { await model.load(source, from: page, onLoad: onLoad) }
 
     #if os(macOS)
-    /// Fits as many columns as the window has room for.
+    /// Fits as many columns as the window has room for. The list's rows are made
+    /// here because a lazy grid within a lazy stack can freeze, see `RowList`.
     private var content: some View {
-        ScrollView {
-            LazyVStack(alignment: .leading, spacing: 0) {
+        GeometryReader { space in
+            let columns = Self.columns(in: space.size.width - 2 * Self.gap)
+            RowList {
                 if hasHeader {
                     header()
                     placeholder.frame(maxWidth: .infinity).padding(.vertical, 40)
+                } else {
+                    Color.clear.frame(height: 12)
                 }
-                ForEach(groups) { group in
-                    if let heading = group.heading { row(heading) }
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 250, maximum: 420), alignment: .top)]) {
-                        ForEach(group.items, content: row)
+                ForEach(gridRows(of: columns)) { gridRow in
+                    if let heading = gridRow.heading {
+                        row(heading)
+                    } else {
+                        HStack(alignment: .top, spacing: Self.gap) {
+                            ForEach(gridRow.items) { row($0).frame(maxWidth: 420, alignment: .top) }
+                            ForEach(gridRow.items.count..<max(columns, gridRow.items.count), id: \.self) { _ in
+                                Color.clear.frame(maxWidth: 420, maxHeight: 1)
+                            }
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.horizontal, Self.gap)
+                        .padding(.bottom, Self.gap)
                     }
-                    .padding(.horizontal, 8)
                 }
                 more
                 if player.video != nil { Color.clear.frame(height: Platform.miniPlayerHeight) }
             }
-            .padding(.top, hasHeader ? 0 : 12)
         }
     }
 
-    private struct ItemGroup: Identifiable {
+    private static var gap: CGFloat { 8 }
+
+    private static func columns(in width: CGFloat) -> Int { max(1, Int((width + gap) / (250 + gap))) }
+
+    /// A heading, or as many items as fit next to each other.
+    private struct GridRow: Identifiable {
         let id: String
-        let heading: FeedItem?
+        var heading: FeedItem?
         var items: [FeedItem] = []
     }
 
-    private var groups: [ItemGroup] {
-        var groups: [ItemGroup] = []
+    private func gridRows(of columns: Int) -> [GridRow] {
+        var rows: [GridRow] = []
         for item in model.items {
             if case .heading = item.kind {
-                groups.append(ItemGroup(id: item.id, heading: item))
+                rows.append(GridRow(id: item.id, heading: item))
+            } else if let last = rows.last, last.heading == nil, last.items.count < columns {
+                rows[rows.count - 1].items.append(item)
             } else {
-                if groups.isEmpty { groups.append(ItemGroup(id: "first", heading: nil)) }
-                groups[groups.count - 1].items.append(item)
+                rows.append(GridRow(id: item.id, items: [item]))
             }
         }
-        return groups
+        return rows
     }
     #else
     private var content: some View {
