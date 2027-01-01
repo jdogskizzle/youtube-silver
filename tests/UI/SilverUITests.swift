@@ -115,7 +115,7 @@ final class SilverUITests: XCTestCase {
         capture("skipped")
     }
 
-    /// Search results, related videos and comments must all go on loading.
+    /// Lists must go on loading for as long as they are scrolled.
     func testScrolling() {
         search("linus tech tips")
         let videos = app.buttons.matching(identifier: "video")
@@ -123,26 +123,30 @@ final class SilverUITests: XCTestCase {
         let found = scroll(videos, until: 60)
         print("READING scrolled past \(found) results")
         capture("scrolled search")
-        // The first of them may be partly off screen.
-        let middle = app.frame.midY
-        let inView = videos.allElementsBoundByIndex.min { abs($0.frame.midY - middle) < abs($1.frame.midY - middle) }
-        if let video = inView { touch(video) }
+        XCTAssertGreaterThanOrEqual(found, 60, "Search should go on")
+    }
+
+    func testScrollingBelowVideo() {
+        search("rick astley never gonna give you up official")
+        let videos = app.buttons.matching(identifier: "video")
+        XCTAssertTrue(videos.firstMatch.waitForExistence(timeout: 40))
+        touch(videos.firstMatch)
         let comments = app.buttons["comments"]
         XCTAssertTrue(comments.waitForExistence(timeout: 20))
-        sleep(2)
-        let related = scroll(videos, until: 45)
-        print("READING scrolled past \(related) related videos")
-        capture("scrolled related")
-        for _ in 0..<40 where !comments.isHittable { app.swipeDown(velocity: .fast) }
         touch(comments)
         let comment = app.staticTexts.matching(identifier: "comment")
         XCTAssertTrue(comment.firstMatch.waitForExistence(timeout: 20))
         let read = scroll(comment, until: 45)
-        capture("scrolled comments")
         print("READING scrolled past \(read) comments")
-        XCTAssertGreaterThanOrEqual(found, 60, "Search should go on")
-        XCTAssertGreaterThanOrEqual(related, 45, "Related videos should go on")
+        capture("scrolled comments")
         XCTAssertGreaterThanOrEqual(read, 45, "Comments should go on")
+
+        app.buttons["Close comments"].tap()
+        sleep(2)
+        let related = scroll(videos, until: 45)
+        print("READING scrolled past \(related) related videos")
+        capture("scrolled related")
+        XCTAssertGreaterThanOrEqual(related, 45, "Related videos should go on")
     }
 
     /// Scrolls down until that many different items were seen or no more come.
