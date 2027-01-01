@@ -25,7 +25,7 @@ try() { # try NAME — opens the installed copy, lets it look, then quits it
   open "$installed"
   for _ in $(seq 30); do
     sleep 1
-    grep -q 'GET /Silver.dmg' "$work/server.log" && break
+    grep -q 'GET /Silver.zip' "$work/server.log" && break
   done
   sleep 30 # Unpacking and checking the update can be slow here.
   osascript -e 'tell application id "com.jdogskizzle.silver.mac" to quit'
@@ -35,19 +35,19 @@ try() { # try NAME — opens the installed copy, lets it look, then quits it
 
 mkdir "$work/site"
 make 2 "$work/new"
-scripts/make-dmg.sh "$work/new/Silver.app" "$work/site/Silver.dmg"
+scripts/make-update.sh "$work/new/Silver.app" "$work/site/Silver.zip"
 (cd "$work/site" && exec python3 -u -m http.server 8123) > "$work/server.log" 2>&1 &
 trap 'kill %1; cat "$work/server.log"' EXIT
 
 make 1 "$work/installed"
 UPDATE_KEY=$(openssl rand -base64 32) \
-  scripts/make-appcast.sh "$work/site/Silver.dmg" http://localhost:8123/Silver.dmg 0.0.2 2 > "$work/site/appcast.xml"
+  scripts/make-appcast.sh "$work/site/Silver.zip" http://localhost:8123/Silver.zip 0.0.2 2 > "$work/site/appcast.xml"
 try "Wrong key"
-grep -q 'GET /Silver.dmg' "$work/server.log" || { echo "It never looked for the update."; exit 1; }
+grep -q 'GET /Silver.zip' "$work/server.log" || { echo "It never looked for the update."; exit 1; }
 [ "$(version)" = 1 ] || { echo "It installed an update with the wrong signature."; exit 1; }
 
 : > "$work/server.log"
-scripts/make-appcast.sh "$work/site/Silver.dmg" http://localhost:8123/Silver.dmg 0.0.2 2 > "$work/site/appcast.xml"
+scripts/make-appcast.sh "$work/site/Silver.zip" http://localhost:8123/Silver.zip 0.0.2 2 > "$work/site/appcast.xml"
 try "Right key"
 if [ "$(version)" != 2 ]; then
   log show --last 3m --style compact --predicate 'subsystem CONTAINS "sparkle" OR process == "Autoupdate"' | tail -60

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Prints the list of updates that installed copies read, with one entry.
-# usage: UPDATE_KEY=… make-appcast.sh DMG URL VERSION BUILD
+# usage: UPDATE_KEY=… make-appcast.sh ARCHIVE URL VERSION BUILD
 set -euo pipefail
 tool=$(find build/SourcePackages/artifacts -path '*bin/sign_update' -type f | head -1)
 signature=$(printf '%s\n' "$UPDATE_KEY" | "$tool" --ed-key-file - "$1")

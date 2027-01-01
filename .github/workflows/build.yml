@@ -272,8 +272,11 @@ jobs:
           sleep 15
           pgrep -f dist/Silver.app/Contents/MacOS/Silver || { echo "::error::The app does not stay open."; exit 1; }
           osascript -e 'tell application "Silver" to quit' || pkill -f dist/Silver.app
-      - name: Make the disk image
-        run: scripts/make-dmg.sh dist/Silver.app dist/Silver.dmg
+      - name: Make the disk image and the update
+        run: |
+          scripts/make-dmg.sh dist/Silver.app dist/Silver.dmg
+          rm -f dist/Silver.zip
+          scripts/make-update.sh dist/Silver.app dist/Silver.zip
       - uses: actions/upload-artifact@v4
         with:
           name: Silver-mac
@@ -288,7 +291,7 @@ jobs:
           BUILD: ${{ steps.version.outputs.build }}
         run: |
           tag="v$BUILD"
-          scripts/make-appcast.sh dist/Silver.dmg \
-            "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/Silver.dmg" "$NAME" "$BUILD" > dist/appcast.xml
-          gh release create "$tag" dist/Silver.dmg dist/appcast.xml --latest \
+          scripts/make-appcast.sh dist/Silver.zip \
+            "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/Silver.zip" "$NAME" "$BUILD" > dist/appcast.xml
+          gh release create "$tag" dist/Silver.dmg dist/Silver.zip dist/appcast.xml --latest \
             --target "$GITHUB_SHA" --title "Silver $NAME for Mac" --notes "Open Silver.dmg and drag Silver to Applications. It updates itself from then on."
