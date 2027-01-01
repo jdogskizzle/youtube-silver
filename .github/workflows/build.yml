@@ -133,14 +133,13 @@ jobs:
       - uses: actions/checkout@v5
       - run: which xcodegen || brew install xcodegen
       - run: xcodegen generate
-      - name: Wait for the simulators, which can take a while to be listed
+      - name: Start the simulator, which can take a while to be listed
         run: |
           for _ in $(seq 30); do
-            xcrun simctl list devices available | tee devices.txt | grep -q "iPhone 17 (" && exit 0
+            xcrun simctl list devices available | grep -q "iPhone 17 (" && break
             sleep 4
           done
-          cat devices.txt
-          xcrun simctl create "iPhone 17" "iPhone 17"
+          xcrun simctl bootstatus "iPhone 17" -b
       - name: Run in simulator
         run: |
           xcodebuild test -project Silver.xcodeproj -scheme Silver \
