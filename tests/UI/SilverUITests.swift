@@ -121,12 +121,17 @@ final class SilverUITests: XCTestCase {
         let videos = app.buttons.matching(identifier: "video")
         XCTAssertTrue(videos.firstMatch.waitForExistence(timeout: 40))
         let found = scroll(videos, until: 60)
+        print("READING scrolled past \(found) results")
         capture("scrolled search")
-        touch(videos.firstMatch)
+        // The first of them may be partly off screen.
+        let middle = app.frame.midY
+        let inView = videos.allElementsBoundByIndex.min { abs($0.frame.midY - middle) < abs($1.frame.midY - middle) }
+        if let video = inView { touch(video) }
         let comments = app.buttons["comments"]
         XCTAssertTrue(comments.waitForExistence(timeout: 20))
         sleep(2)
         let related = scroll(videos, until: 45)
+        print("READING scrolled past \(related) related videos")
         capture("scrolled related")
         for _ in 0..<40 where !comments.isHittable { app.swipeDown(velocity: .fast) }
         touch(comments)
@@ -134,7 +139,7 @@ final class SilverUITests: XCTestCase {
         XCTAssertTrue(comment.firstMatch.waitForExistence(timeout: 20))
         let read = scroll(comment, until: 45)
         capture("scrolled comments")
-        print("READING scrolled past \(found) results, \(related) related videos, \(read) comments")
+        print("READING scrolled past \(read) comments")
         XCTAssertGreaterThanOrEqual(found, 60, "Search should go on")
         XCTAssertGreaterThanOrEqual(related, 45, "Related videos should go on")
         XCTAssertGreaterThanOrEqual(read, 45, "Comments should go on")
