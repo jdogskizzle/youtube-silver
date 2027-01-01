@@ -34,17 +34,15 @@ final class FeedModel: ObservableObject {
         }
     }
 
-    func loadMore(_ source: FeedSource, from page: YouTubePage) async {
+    func loadMore(_ source: FeedSource, from page: YouTubePage) async throws {
         guard let token = continuation else { return }
-        continuation = nil
-        guard let result = try? await page.feed(source, continuation: token) else {
-            if !Task.isCancelled { continuation = token }
-            return
+        let more = try await Paging.more(after: token, known: items) {
+            let result = try await page.feed(source, continuation: $0)
+            return (result.items, result.continuation)
         }
-        if Task.isCancelled { return } // The list has changed since.
-        let known = Set(items.map(\.id))
-        items += result.items.filter { !known.contains($0.id) }
-        continuation = result.continuation
+        guard continuation == token else { return } // The list has changed since.
+        items += more.items
+        continuation = more.continuation
     }
 }
 
@@ -133,11 +131,8 @@ struct FeedView<Header: View>: View {
 
     @ViewBuilder
     private var more: some View {
-        if model.continuation != nil, !model.items.isEmpty {
-            ProgressView()
-                .frame(maxWidth: .infinity)
-                .id(model.items.count)
-                .task { await model.loadMore(source, from: page) }
+        if let token = model.continuation, !model.items.isEmpty {
+            MoreRow { try await model.loadMore(source, from: page) }.id(token)
         }
     }
 

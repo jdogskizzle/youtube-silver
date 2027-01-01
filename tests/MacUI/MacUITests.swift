@@ -74,6 +74,28 @@ final class MacUITests: XCTestCase {
         capture("settings")
     }
 
+    /// A list must go on loading for as long as it is scrolled.
+    func testScrolling() {
+        let search = app.textFields["search"]
+        XCTAssertTrue(search.waitForExistence(timeout: 30))
+        search.click()
+        search.typeText("linus tech tips\r")
+        let videos = app.buttons.matching(identifier: "video")
+        XCTAssertTrue(videos.firstMatch.waitForExistence(timeout: 40))
+        var seen = Set<String>()
+        var idle = 0
+        while seen.count < 60, idle < 8 {
+            let before = seen.count
+            seen.formUnion(videos.allElementsBoundByIndex.map(\.label))
+            idle = seen.count == before ? idle + 1 : 0
+            app.windows.firstMatch.scroll(byDeltaX: 0, deltaY: -500)
+            usleep(500_000)
+        }
+        capture("scrolled")
+        print("READING scrolled past \(seen.count) results")
+        XCTAssertGreaterThanOrEqual(seen.count, 60, "The list should go on")
+    }
+
     func testSync() throws {
         app.terminate()
         try OtherDevice(name: "iPhone").check(app, capture: capture)

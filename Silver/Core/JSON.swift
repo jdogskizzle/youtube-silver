@@ -25,14 +25,15 @@ struct JSON {
     }
 
     /// Every value stored under one of `keys`, at any depth, in display order.
-    func all(_ keys: Set<String>) -> [(key: String, value: JSON)] {
+    /// Does not look inside anything stored under `ignored`.
+    func all(_ keys: Set<String>, except ignored: Set<String> = []) -> [(key: String, value: JSON)] {
         var found: [(key: String, value: JSON)] = []
         func walk(_ value: Any) {
             if let list = value as? [Any] {
                 list.forEach(walk)
             } else if let object = value as? [String: Any] {
                 // Sorted because dictionaries have no order of their own.
-                for (key, child) in object.sorted(by: { $0.key < $1.key }) {
+                for (key, child) in object.sorted(by: { $0.key < $1.key }) where !ignored.contains(key) {
                     if keys.contains(key) { found.append((key, JSON(child))) } else { walk(child) }
                 }
             }

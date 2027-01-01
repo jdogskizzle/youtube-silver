@@ -242,24 +242,31 @@ final class YouTubePage: NSObject, ObservableObject {
     // MARK: Playback
 
     /// Starts a video, reusing the loaded player when possible because a full
-    /// page load is the slowest part of starting one.
-    func play(_ id: String, at time: Double) async throws {
+    /// page load is the slowest part of starting one. Returns where it started.
+    /// - Parameters:
+    ///   - time: where to start. Zero leaves that to YouTube, which remembers
+    ///     how far the account got.
+    ///   - last: where to go on if YouTube then starts at the beginning.
+    func play(_ id: String, at time: Double, orElse last: Double = 0) async throws -> Double {
+        let arguments: [String: Any] = ["id": id, "time": time, "last": last]
         let start = Date()
         var method = "warm player"
-        var reply = try? await call("return await window.__silver.play(id, true, time)", ["id": id, "time": time])
+        var reply = try? await call("return await window.__silver.play(id, true, time, last)", arguments)
         try Task.checkCancellation()
 
         if reply == nil || ["no-player", "timeout"].contains(reply?["status"].string) {
             method = "full page"
-            load(URL(string: "https://m.youtube.com/watch?v=\(id)&t=\(Int(time))s")!)
-            reply = try await call("return await window.__silver.play(id, false, time)", ["id": id, "time": time])
+            load(watchPage(id, at: time))
+            reply = try await call("return await window.__silver.play(id, false, time, last)", arguments)
             try Task.checkCancellation()
         }
 
         switch reply?["status"].string {
         case "playing":
             let seconds = String(format: "%.1f", Date().timeIntervalSince(start))
-            record(.started, detail: "\(seconds)s, \(method)")
+            let position = reply?["time"].double ?? time
+            record(.started, detail: "\(seconds)s, \(method), at \(Int(position)), asked \(Int(time)), last \(Int(last))")
+            return position
         case "superseded":
             throw CancellationError()
         default:

@@ -19,6 +19,8 @@ struct Video: Identifiable, Equatable, Codable {
     var details: [String] = []
     /// How much has been watched already, from 0 to 1.
     var progress: Double?
+    /// Where YouTube would go on with it.
+    var resumeTime: Double?
 
     /// The length as a number, from text such as "1:05:48".
     var seconds: Double? {
@@ -142,6 +144,8 @@ struct WatchInfo {
     var details: [String]
     var description: RichText?
     var related: [Video]
+    /// Fetches more related videos.
+    var relatedToken: String?
     var likes: String?
     var likeStatus = LikeStatus.none
     var isSubscribed: Bool?

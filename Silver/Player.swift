@@ -315,6 +315,8 @@ final class Player: ObservableObject {
             list.setProgress(time: other.watch.position(at: Date()), duration: other.watch.duration)
         }
         guard let tab = list.current else { return }
+        // Read before saving, which notes that this video starts at zero.
+        let last = tab.time > 0 ? 0 : sync.lastPosition(of: tab.video)
         prepare(tab)
         isParked = false
         isStarting = true
@@ -325,8 +327,9 @@ final class Player: ObservableObject {
         loadSegments(tab.video.id)
         startTask = Task {
             do {
-                try await page.play(tab.video.id, at: tab.resumeTime)
+                let time = try await page.play(tab.video.id, at: tab.resumeTime, orElse: last)
                 if Task.isCancelled { return }
+                playback.state.time = time
                 isStarting = false
                 if volume < 1 { page.control("volume", volume) }
                 considerHighlight()
@@ -386,6 +389,19 @@ final class Player: ObservableObject {
             if !Task.isCancelled {
                 page.record(.error, detail: "Details: \(error.localizedDescription)")
             }
+        }
+    }
+
+    func loadMoreRelated() async throws {
+        guard let id = video?.id, let info = infoCache[id], let token = info.relatedToken else { return }
+        let more = try await Paging.more(after: token, known: info.related) { [page] in
+            let result = try await page.moreRelated($0)
+            return (result.videos, result.continuation)
+        }
+        guard infoCache[id]?.relatedToken == token else { return }
+        change(id) {
+            $0.related += more.items
+            $0.relatedToken = more.continuation
         }
     }
 

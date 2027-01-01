@@ -128,6 +128,9 @@ private struct WatchPage: View {
                 ScrollView {
                     LazyVStack(spacing: 12) {
                         ForEach(player.info?.related ?? []) { SmallVideoRow(video: $0) }
+                        if let token = player.info?.relatedToken {
+                            MoreRow { try await player.loadMoreRelated() }.id(token)
+                        }
                     }
                     .padding(10)
                 }

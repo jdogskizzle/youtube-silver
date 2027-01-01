@@ -115,6 +115,44 @@ final class SilverUITests: XCTestCase {
         capture("skipped")
     }
 
+    /// Search results, related videos and comments must all go on loading.
+    func testScrolling() {
+        search("linus tech tips")
+        let videos = app.buttons.matching(identifier: "video")
+        XCTAssertTrue(videos.firstMatch.waitForExistence(timeout: 40))
+        let found = scroll(videos, until: 60)
+        capture("scrolled search")
+        touch(videos.firstMatch)
+        let comments = app.buttons["comments"]
+        XCTAssertTrue(comments.waitForExistence(timeout: 20))
+        sleep(2)
+        let related = scroll(videos, until: 45)
+        capture("scrolled related")
+        for _ in 0..<40 where !comments.isHittable { app.swipeDown(velocity: .fast) }
+        touch(comments)
+        let comment = app.staticTexts.matching(identifier: "comment")
+        XCTAssertTrue(comment.firstMatch.waitForExistence(timeout: 20))
+        let read = scroll(comment, until: 45)
+        capture("scrolled comments")
+        print("READING scrolled past \(found) results, \(related) related videos, \(read) comments")
+        XCTAssertGreaterThanOrEqual(found, 60, "Search should go on")
+        XCTAssertGreaterThanOrEqual(related, 45, "Related videos should go on")
+        XCTAssertGreaterThanOrEqual(read, 45, "Comments should go on")
+    }
+
+    /// Scrolls down until that many different items were seen or no more come.
+    private func scroll(_ items: XCUIElementQuery, until goal: Int) -> Int {
+        var seen = Set<String>()
+        var idle = 0
+        while seen.count < goal, idle < 8 {
+            let before = seen.count
+            seen.formUnion(items.allElementsBoundByIndex.map(\.label))
+            idle = seen.count == before ? idle + 1 : 0
+            app.swipeUp()
+        }
+        return seen.count
+    }
+
     /// Opens a channel, its sorting and Home tab, then comments and a link.
     func testPages() {
         search("linus tech tips")

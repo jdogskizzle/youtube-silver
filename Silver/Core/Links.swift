@@ -1,5 +1,11 @@
 import Foundation
 
+/// Where a video plays. Naming a time overrules the one YouTube remembers, so
+/// this only does so if there is one.
+func watchPage(_ id: String, at time: Double) -> URL {
+    URL(string: "https://m.youtube.com/watch?v=\(id)" + (time > 0 ? "&t=\(Int(time))s" : ""))!
+}
+
 /// Text with tappable parts, such as a description or comment.
 struct RichText: Equatable {
     struct Link: Equatable {

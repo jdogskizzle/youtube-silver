@@ -81,7 +81,7 @@
     }
   }
 
-  async function play(id, load, time = 0) {
+  async function play(id, load, time = 0, last = 0) {
     wanted = id;
     allowed = true;
     if (!await until(() => player()?.loadVideoById, load ? 3000 : 15000)) return { status: 'no-player' };
@@ -112,7 +112,15 @@
       return false;
     }, load ? 6000 : 20000);
     for (const event of ['emptied', 'loadstart']) document.removeEventListener(event, onRestart, true);
-    return result ?? { status: 'timeout', detail: condition() };
+    if (result?.status !== 'playing') return result ?? { status: 'timeout', detail: condition() };
+
+    const video = document.querySelector('video.html5-main-video');
+    if (!(time > 0) && last > 10 && video.currentTime < 5) {
+      video.currentTime = last;
+      await until(() => wanted !== id || (!video.seeking && video.readyState >= 3), 3000);
+      if (wanted !== id) return { status: 'superseded' };
+    }
+    return { ...result, time: video.currentTime };
   }
 
   // Why a video did not start, for Diagnostics.

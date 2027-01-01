@@ -28,34 +28,45 @@ enum Parser {
         return FeedPage(
             items: items.filter { seen.insert($0.id).inserted },
             title: response["header"].first("pageTitle").string,
-            continuation: sections
-                .flatMap { $0.all(["continuationItemRenderer", "continuationItemViewModel"]) }
-                .last?.value.all(["continuationCommand"])
-                .compactMap { $0.value.first("token").string }.first,
+            continuation: sections.compactMap(continuation).last,
             header: channelHeader(response), sorts: sorts(response))
     }
 
+    /// Where the list goes on. Pop-up panels have lists of their own.
+    private static func continuation(_ list: JSON) -> String? {
+        list.all(["continuationItemRenderer", "continuationItemViewModel"],
+                 except: ["showEngagementPanelEndpoint", "engagementPanel"])
+            .last?.value.all(["continuationCommand"])
+            .compactMap { $0.value.first("token").string }.first
+    }
+
     /// A channel's Home tab: titled shelves of videos, playlists and channels.
-    static func channelHome(_ response: JSON) -> FeedPage {
-        let sections = response["contents"].first("sectionListRenderer")["contents"].array
+    /// - Parameter part: sets the names of later parts' rows apart.
+    static func channelHome(_ response: JSON, part: String = "") -> FeedPage {
+        let more = ["onResponseReceivedCommands", "onResponseReceivedActions", "onResponseReceivedEndpoints"]
+            .flatMap { response[$0].array }
+            .flatMap { $0["appendContinuationItemsAction"]["continuationItems"].array }
+        let sections = (response["contents"].first("sectionListRenderer")["contents"].array + more)
             .flatMap { $0["itemSectionRenderer"].exists ? $0["itemSectionRenderer"]["contents"].array : [$0] }
         var items: [FeedItem] = []
         for (index, section) in sections.enumerated() {
             let shelf = section["shelfRenderer"]
             // Shelves can repeat a video, and rows need distinct names.
             var content = self.items(in: shelf.exists ? shelf["content"] : section)
-                .map { FeedItem(id: "\(index)-\($0.id)", kind: $0.kind) }
+                .map { FeedItem(id: "\(part)\(index)-\($0.id)", kind: $0.kind) }
             guard !content.isEmpty else { continue }
             if let title = shelf["title"].text {
                 let id = shelf["endpoint"].first("browseId").string ?? ""
                 // The rest are a tap away, in the playlist or the Videos tab.
                 if !id.isEmpty, case .video = content[0].kind { content = Array(content.prefix(4)) }
-                items.append(FeedItem(id: "\(index)", kind: .heading(
+                items.append(FeedItem(id: "\(part)\(index)", kind: .heading(
                     title, id.hasPrefix("VL") ? Playlist(id: String(id.dropFirst(2)), title: title) : nil)))
             }
             items += content
         }
-        return FeedPage(items: items, header: channelHeader(response))
+        return FeedPage(
+            items: items, continuation: sections.last { $0["continuationItemRenderer"].exists }.flatMap(continuation),
+            header: channelHeader(response))
     }
 
     private static func items(in json: JSON) -> [FeedItem] {
@@ -202,6 +213,8 @@ enum Parser {
             details: [header["views"].text, header["publishDate"].text].compactMap { $0 },
             description: RichText(response["engagementPanels"].first("attributedDescriptionBodyText")),
             related: videos(in: contents),
+            relatedToken: contents.all(["itemSectionRenderer", "secondaryResults"]).map(\.value)
+                .last { !videos(in: $0).isEmpty }.flatMap(continuation),
             likes: header.first("factoidIfIndifferent").first("value").text
                 ?? header.first("factoidIfLiked").first("value").text,
             likeStatus: status["likeStatus"].string.flatMap(LikeStatus.init) ?? .none,
@@ -244,7 +257,8 @@ enum Parser {
             isUpcoming: overlays.first("thumbnailOverlayTimeStatusRenderer")["style"].string == "UPCOMING",
             details: [json["shortViewCountText"].text ?? json["viewCountText"].text,
                       json["publishedTimeText"].text].compactMap { $0 },
-            progress: overlays.first("percentDurationWatched").double.map { $0 / 100 })
+            progress: overlays.first("percentDurationWatched").double.map { $0 / 100 },
+            resumeTime: json["navigationEndpoint"]["watchEndpoint"]["startTimeSeconds"].double)
     }
 
     /// The newer layout, which YouTube is moving feeds over to.
@@ -270,7 +284,8 @@ enum Parser {
             avatar: image(metadata["image"].first("sources")),
             length: isLive ? nil : badge["text"].text, isLive: isLive,
             details: rows.last ?? [],
-            progress: json["contentImage"].first("startPercent").double.map { $0 / 100 })
+            progress: json["contentImage"].first("startPercent").double.map { $0 / 100 },
+            resumeTime: json["rendererContext"].first("watchEndpoint")["startTimeSeconds"].double)
     }
 
     private static func channel(_ json: JSON, name: String?) -> Channel? {

@@ -31,7 +31,9 @@ extension YouTubePage {
         }
         if let continuation = continuation { body = ["continuation": continuation] }
         let response = try await request(endpoint, body)
-        if case .channelHome = source { return Parser.channelHome(response) }
+        if case .channelHome = source {
+            return Parser.channelHome(response, part: continuation == nil ? "" : UUID().uuidString)
+        }
 
         var page = Parser.feed(response, includesAll: endpoint == "search")
         if source == .subscriptions { page.subscriptions = Parser.channels(response) }
@@ -60,6 +62,10 @@ extension YouTubePage {
 
     func watchInfo(_ id: String) async throws -> WatchInfo {
         Parser.watch(try await request("next", ["videoId": id]))
+    }
+
+    func moreRelated(_ token: String) async throws -> FeedPage {
+        Parser.feed(try await request("next", ["continuation": token]))
     }
 
     // MARK: Library

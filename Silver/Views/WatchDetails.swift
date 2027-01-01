@@ -16,6 +16,9 @@ struct WatchDetails: View {
                     WatchInfoView { showsComments = true }
                     LazyVStack(spacing: 0) {
                         ForEach(player.info?.related ?? []) { VideoRow(video: $0) }
+                        if let token = player.info?.relatedToken {
+                            MoreRow { try await player.loadMoreRelated() }.id(token)
+                        }
                     }
                 }
             }

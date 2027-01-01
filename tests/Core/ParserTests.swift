@@ -45,6 +45,7 @@ final class ParserTests: XCTestCase {
         XCTAssertTrue(info.description?.text.hasPrefix("UHD High Frame rate") ?? false)
         XCTAssertEqual(info.related.map(\.id), ["Sief5j9d4zM", "26cQFILVMfw", "vE57fPUAQh0"])
         XCTAssertNotNil(info.avatar)
+        XCTAssertNotNil(info.relatedToken)
     }
 
     /// Based on the format documented by YouTube.js, not a captured response.

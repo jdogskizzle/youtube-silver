@@ -25,17 +25,15 @@ private final class CommentsModel: ObservableObject {
         }
     }
 
-    func loadMore(from page: YouTubePage) async {
+    func loadMore(from page: YouTubePage) async throws {
         guard let token = continuation else { return }
-        continuation = nil
-        guard let result = try? await page.comments(token) else {
-            if !Task.isCancelled { continuation = token }
-            return
+        let more = try await Paging.more(after: token, known: comments) {
+            let result = try await page.comments($0)
+            return (result.comments, result.continuation)
         }
-        if Task.isCancelled { return }
-        let known = Set(comments.map(\.id))
-        comments += result.comments.filter { !known.contains($0.id) }
-        continuation = result.continuation
+        guard continuation == token else { return } // The list has changed since.
+        comments += more.items
+        continuation = more.continuation
     }
 }
 
@@ -87,10 +85,8 @@ struct CommentsView: View {
                         Text(error).foregroundColor(.secondary)
                     } else if model.comments.isEmpty {
                         Text("No comments").foregroundColor(.secondary)
-                    } else if model.continuation != nil {
-                        ProgressView().frame(maxWidth: .infinity)
-                            .id(model.comments.count)
-                            .task { await model.loadMore(from: page) }
+                    } else if let token = model.continuation {
+                        MoreRow { try await model.loadMore(from: page) }.id(token)
                     }
                 }
                 .padding(12)
@@ -176,7 +172,7 @@ private struct CommentRow: View {
                         if replies.isLoading { ProgressView() }
                         if let error = replies.error { Text(error).font(.caption) }
                         if replies.continuation != nil {
-                            Button("More replies") { Task { await replies.loadMore(from: page) } }
+                            Button("More replies") { Task { try? await replies.loadMore(from: page) } }
                                 .font(.caption.weight(.medium)).foregroundColor(.blue)
                         }
                     }

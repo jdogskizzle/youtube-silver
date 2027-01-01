@@ -106,6 +106,17 @@ struct TabSync: Codable, Equatable {
             .max { $1.watch.isNewer(than: $0.watch) }
     }
 
+    /// How far a video without a position of its own was watched before, as far
+    /// as known here. YouTube's own answer may be newer.
+    func lastPosition(of video: Video) -> Double {
+        if let watch = tabs[video.id]?.watch, watch.time > 10 {
+            return VideoTab(video: video, time: watch.time, duration: watch.duration).resumeTime
+        }
+        let length = video.seconds ?? 0
+        let time = video.resumeTime ?? (video.progress ?? 0) * length
+        return VideoTab(video: video, time: time, duration: length).resumeTime
+    }
+
     // MARK: Changes made here
 
     mutating func record(_ list: TabList, activity: Activity, now: Date = Date()) {

@@ -186,6 +186,24 @@ test('reopens a tab at its own position', async () => {
   assert.equal(player.time, 42);
 });
 
+test('goes on where the video was left if YouTube starts it over', async () => {
+  const { silver, player, media, start } = loadPlayer();
+  const result = silver.play('one', true, 0, 300);
+  setTimeout(start, 60);
+  assert.deepEqual({ ...await result }, { status: 'playing', time: 300 });
+  assert.equal(player.time, undefined, 'YouTube gets to decide first');
+  assert.equal(media.currentTime, 300);
+});
+
+test("keeps YouTube's own position and the one asked for", async () => {
+  for (const [time, place] of [[0, 250], [2, 2]]) {
+    const { silver, media, start } = loadPlayer();
+    const result = silver.play('one', true, time, 300);
+    setTimeout(() => { start(); media.currentTime = place; }, 60);
+    assert.equal((await result).time, place);
+  }
+});
+
 test('lists the qualities that can be played, without duplicates', () => {
   const { silver, player } = loadPlayer();
   player.getAvailableQualityData = () => [
