@@ -88,11 +88,16 @@
     if (wanted !== id) return { status: 'superseded' };
 
     const previous = load ? player().getPlayerResponse?.() : null;
-    let restarted = !load;
+    // Loading the video it already has may not restart anything to wait for.
+    const isSame = load && player().getVideoData?.()?.video_id === id && player().getPlayerState?.() > 0;
+    let restarted = !load || isSame;
     const onRestart = () => { restarted = true; };
     for (const event of ['emptied', 'loadstart']) document.addEventListener(event, onRestart, true);
+    if (isSame) {
+      if (time > 0) player().seekTo(time, true);
+      player().playVideo();
     // Without a position, YouTube applies its own saved one.
-    if (load) player().loadVideoById(...(time > 0 ? [id, time] : [id]));
+    } else if (load) player().loadVideoById(...(time > 0 ? [id, time] : [id]));
     else player().playVideo?.();
     player().unMute?.();
 
@@ -105,7 +110,8 @@
         return (result = { status: 'error', reason: verdict.reason ?? verdict.status });
       }
       const video = document.querySelector('video.html5-main-video');
-      if (restarted && video && !video.paused && video.currentTime > 0 && video.readyState >= 3
+      const isThere = !isSame || !(time > 0) || Math.abs(video?.currentTime - time) < 5;
+      if (restarted && video && isThere && !video.paused && video.currentTime > 0 && video.readyState >= 3
           && !video.closest('.ad-showing') && player().getVideoData?.()?.video_id === id) {
         return (result = { status: 'playing' });
       }

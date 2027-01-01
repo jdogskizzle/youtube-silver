@@ -64,12 +64,14 @@ final class MacUITests: XCTestCase {
         app.typeKey("w", modifierFlags: .command)
         sleep(2)
         app.typeKey("t", modifierFlags: [.command, .shift])
-        sleep(6)
+        let reopened = Date()
+        sleep(4)
         capture("reopened")
         for _ in 0..<20 where !error.exists && !times.exists {
             wake()
             sleep(1)
         }
+        print("READING reopened after", Int(Date().timeIntervalSince(reopened)), "s")
         XCTAssertTrue(times.exists, "A reopened video should play")
         capture("reopened and playing")
         app.typeKey(",", modifierFlags: .command)

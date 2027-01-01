@@ -186,6 +186,20 @@ test('reopens a tab at its own position', async () => {
   assert.equal(player.time, 42);
 });
 
+test('goes on at once with the video it already has', async () => {
+  const { silver, player, media } = loadPlayer();
+  Object.assign(player, {
+    id: 'one',
+    getPlayerState: () => 2,
+    seekTo(time) { media.currentTime = time; },
+    playVideo() { Object.assign(media, { paused: false, readyState: 4 }); },
+    loadVideoById() { assert.fail('No need to load it again'); },
+  });
+  assert.deepEqual({ ...await silver.play('one', true, 90) }, { status: 'playing', time: 90 });
+  media.paused = true;
+  assert.deepEqual({ ...await silver.play('one', true, 0) }, { status: 'playing', time: 90 });
+});
+
 test('goes on where the video was left if YouTube starts it over', async () => {
   const { silver, player, media, start } = loadPlayer();
   const result = silver.play('one', true, 0, 300);
