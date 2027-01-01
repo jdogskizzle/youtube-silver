@@ -298,4 +298,32 @@ final class TabSyncTests: XCTestCase {
         XCTAssertEqual(Set(cloud.tabs.keys), ["a", "b"])
         XCTAssertEqual(mac.ids, "ab")
     }
+
+    func testPlaylistsGoOnOnBoth() {
+        let playlist = Playlist(id: "PL1", title: "Mine")
+        mac.list.open(video("a"), in: playlist)
+        mac.list.add(video("z"))
+        mac.record(now)
+        exchange()
+        phone.list.select(phone.list.tabs.first { $0.video.id == "a" }!.id)
+        XCTAssertEqual(phone.list.current?.playlist, playlist)
+        now += 100
+        mac.list.replace(video("b"), in: playlist)
+        mac.record(now)
+        exchange()
+        XCTAssertEqual(phone.ids, "bz")
+        XCTAssertEqual(phone.list.current?.video.id, "b", "It should follow the playlist")
+        XCTAssertEqual(phone.list.current?.playlist, playlist)
+        XCTAssertEqual(phone.closed, [], "Going on is not closing")
+    }
+
+    func testOlderVersionsDoNotLoseThePlaylist() {
+        mac.list.open(video("a"), in: Playlist(id: "PL1", title: "Mine"))
+        mac.record(now)
+        let mine = mac.sync.tabs["a"]!
+        var old = mine
+        old.playlist = nil
+        XCTAssertEqual(mine.merged(with: old).playlist?.id, "PL1")
+        XCTAssertEqual(old.merged(with: mine).playlist?.id, "PL1")
+    }
 }

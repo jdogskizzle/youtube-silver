@@ -92,7 +92,9 @@ private struct PlayerSurface: NSViewRepresentable {
 private struct WatchPage: View {
     let layout: PlayerLayout
     @EnvironmentObject private var player: Player
-    @State private var showsRelated = false
+    private enum Side { case queue, comments, related }
+    /// Nil until chosen, which shows the playlist if there is one.
+    @State private var chosen: Side?
 
     var body: some View {
         HStack(spacing: 0) {
@@ -115,19 +117,25 @@ private struct WatchPage: View {
         .task { await player.loadInfo() }
     }
 
+    private var hasQueue: Bool { player.list.current?.playlist != nil }
+    private var shown: Side { chosen ?? (hasQueue ? .queue : .comments) }
+
     private var side: some View {
         VStack(spacing: 0) {
-            Picker("Beside the video", selection: $showsRelated) {
-                Text("Comments").tag(false)
-                Text("Related").tag(true)
+            Picker("Beside the video", selection: Binding(get: { shown }, set: { chosen = $0 })) {
+                if hasQueue { Text("Playlist").tag(Side.queue) }
+                Text("Comments").tag(Side.comments)
+                Text("Related").tag(Side.related)
             }
             .pickerStyle(.segmented)
             .labelsHidden()
             .padding(10)
-            if showsRelated {
+            if shown == .queue, hasQueue {
+                QueueView(onClose: nil)
+            } else if shown == .related {
                 RowList {
                     Group {
-                        ForEach(player.info?.related ?? []) { SmallVideoRow(video: $0) }
+                        ForEach(player.info?.related ?? []) { CompactVideoRow(video: $0) }
                         if let token = player.info?.relatedToken {
                             MoreRow { try await player.loadMoreRelated() }.id(token)
                         }
@@ -142,36 +150,6 @@ private struct WatchPage: View {
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
-        }
-    }
-}
-
-private struct SmallVideoRow: View {
-    let video: Video
-    @EnvironmentObject private var player: Player
-
-    var body: some View {
-        WithFace(video: video) { details in
-            HStack(alignment: .top, spacing: 10) {
-                VideoThumbnail(video: video, progress: video.progress)
-                    .frame(width: 150)
-                    .clipShape(RoundedRectangle(cornerRadius: 6))
-                VStack(alignment: .leading, spacing: 3) {
-                    VideoTitle(video: video).font(.callout.weight(.medium)).lineLimit(2)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Text(video.channelName ?? "").font(.caption).foregroundColor(.secondary).lineLimit(1)
-                    Text(video.details.joined(separator: " · ")).font(.caption).foregroundColor(.secondary).lineLimit(1)
-                }
-                Spacer(minLength: 0)
-            }
-            .contentShape(Rectangle())
-            .onTapGesture {
-                if Platform.wantsBackground { player.openInBackground(video) } else { player.play(video) }
-            }
-            .contextMenu { VideoActions(video: video, canSwap: details.canSwap) }
-            .accessibilityElement(children: .combine)
-            .accessibilityAddTraits(.isButton)
-            .accessibilityIdentifier("related-video")
         }
     }
 }

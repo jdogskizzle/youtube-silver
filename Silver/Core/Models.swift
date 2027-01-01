@@ -54,11 +54,14 @@ struct ChannelSummary: Identifiable, Equatable {
     var id: String { channel.id }
 }
 
-struct Playlist: Identifiable, Hashable {
+struct Playlist: Identifiable, Hashable, Codable {
     let id: String
     let title: String
     var detail: String?
     var thumbnail: URL?
+
+    /// What a tab keeps of it. The rest can change.
+    var bare: Playlist { Playlist(id: id, title: title) }
 
     static let watchLater = Playlist(id: "WL", title: "Watch later")
     static let liked = Playlist(id: "LL", title: "Liked videos")

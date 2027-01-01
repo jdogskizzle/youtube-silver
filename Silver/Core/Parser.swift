@@ -27,7 +27,10 @@ enum Parser {
         }
         return FeedPage(
             items: items.filter { seen.insert($0.id).inserted },
-            title: response["header"].first("pageTitle").string,
+            title: response["header"].first("pageTitle").string
+                ?? response["metadata"]["playlistMetadataRenderer"]["title"].string
+                ?? response["microformat"].first("title").text?.replacingOccurrences(
+                    of: " - YouTube", with: "", options: [.anchored, .backwards]),
             continuation: sections.compactMap(continuation).last,
             header: channelHeader(response), sorts: sorts(response))
     }

@@ -30,9 +30,19 @@ struct PlayerControls: View {
             } else if player.isStarting || playback.state.isBuffering {
                 ProgressView().tint(.white).scaleEffect(1.4)
             } else if isVisible {
-                icon(playback.state.isEnded ? "arrow.counterclockwise"
-                        : playback.state.isPaused ? "play.fill" : "pause.fill",
-                     playback.state.isPaused ? "Play" : "Pause", size: 34) { player.togglePlay() }
+                HStack(spacing: 44) {
+                    if player.queue != nil {
+                        icon("backward.end.fill", "Previous in playlist") { player.previous.map(player.go) }
+                            .disabled(player.previous == nil).opacity(player.previous == nil ? 0.4 : 1)
+                    }
+                    icon(playback.state.isEnded ? "arrow.counterclockwise"
+                            : playback.state.isPaused ? "play.fill" : "pause.fill",
+                         playback.state.isPaused ? "Play" : "Pause", size: 34) { player.togglePlay() }
+                    if player.queue != nil {
+                        icon("forward.end.fill", "Next in playlist") { player.next.map(player.go) }
+                            .disabled(player.next == nil).opacity(player.next == nil ? 0.4 : 1)
+                    }
+                }
             }
             if playback.state.isFloating && !isVisible {
                 Text("Playing in Picture in Picture").font(.footnote)

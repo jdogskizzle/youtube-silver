@@ -50,6 +50,8 @@ final class FeedModel: ObservableObject {
 /// them. The header, if any, scrolls along at the top.
 struct FeedView<Header: View>: View {
     let source: FeedSource
+    /// Lists the videos one per line with their places, on the Mac.
+    var isNumbered = false
     var onLoad: (FeedPage) -> Void = { _ in }
     @ViewBuilder let header: () -> Header
     @StateObject private var model = FeedModel()
@@ -82,7 +84,12 @@ struct FeedView<Header: View>: View {
                 } else {
                     Color.clear.frame(height: 12)
                 }
-                ForEach(gridRows(of: columns)) { gridRow in
+                if isNumbered {
+                    ForEach(Array(model.items.enumerated()), id: \.element.id) { index, item in
+                        numbered(item, index + 1)
+                    }
+                }
+                ForEach(isNumbered ? [] : gridRows(of: columns)) { gridRow in
                     if let heading = gridRow.heading {
                         row(heading)
                     } else {
@@ -100,6 +107,16 @@ struct FeedView<Header: View>: View {
                 more
                 if player.video != nil { Color.clear.frame(height: Platform.miniPlayerHeight) }
             }
+        }
+    }
+
+    @ViewBuilder
+    private func numbered(_ item: FeedItem, _ number: Int) -> some View {
+        if case .video(let video) = item.kind {
+            CompactVideoRow(video: video, number: number, thumbnailWidth: 180, showsMenu: true)
+                .padding(.horizontal, 12).padding(.vertical, 7)
+        } else {
+            row(item)
         }
     }
 

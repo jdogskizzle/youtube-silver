@@ -88,7 +88,7 @@
     else if (action === 'mute') video.muted = value > 0;
     else if (action === 'measure') measure(value > 0 ? 'left' : 'returned');
     else if (action === 'stay') {
-      staysUntil = performance.now() + 3000;
+      staysUntil = performance.now() + (value || 3000);
       if (video.paused && !video.ended) video.play().catch(() => {});
     } else if (action === 'float') {
       video.disablePictureInPicture = false;

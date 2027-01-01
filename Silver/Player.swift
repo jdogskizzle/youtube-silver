@@ -39,6 +39,9 @@ struct SkipNotice: Equatable {
 final class Player: ObservableObject {
     @Published private(set) var list: TabList
     @Published private(set) var info: WatchInfo?
+    /// The playlist that the current tab goes on with, once it is loaded.
+    @Published private(set) var queue: PlaylistQueue?
+    @Published private(set) var queueError: String?
     @Published private(set) var isStarting = false
     /// The current tab is open but its video is not loaded yet.
     @Published private(set) var isParked: Bool
@@ -83,6 +86,10 @@ final class Player: ObservableObject {
     #endif
     private var loudness = 1.0
     private var infoCache: [String: WatchInfo] = [:]
+    private var queues: [String: PlaylistQueue] = [:]
+    private var queueTask: Task<Void, Never>?
+    /// Videos that were next in the playlist but did not play, in a row.
+    private var failuresInRow: Int?
     private var segments: [Segment] = []
     /// Segments already skipped or declined, so rewinding lets you watch them.
     private var finishedSegments = Set<String>()
@@ -119,7 +126,10 @@ final class Player: ObservableObject {
             self?.park()
         }
         // Likes and subscriptions belong to the account.
-        page.onAccountChange = { [weak self] in self?.infoCache = [:] }
+        page.onAccountChange = { [weak self] in
+            self?.infoCache = [:]
+            self?.queues = [:]
+        }
         settingsWatch = settings.$values.removeDuplicates().dropFirst()
             .receive(on: DispatchQueue.main)
             .scan((settings.values, settings.values)) { ($0.1, $1) }
@@ -142,27 +152,35 @@ final class Player: ObservableObject {
     // MARK: Tabs
 
     /// Switches to the video's tab, opening a new one if it has none.
-    func play(_ video: Video, at time: Double? = nil) {
+    /// - Parameter playlist: what the tab goes on with. Nil keeps what it had.
+    func play(_ video: Video, at time: Double? = nil, in playlist: Playlist? = nil) {
         isExpanded = true
+        if let playlist = playlist { queues[playlist.id] = nil } // It may have changed since.
         if video.id == self.video?.id, !isParked, error == nil {
             if let time = time { seek(to: time) }
+            if playlist != nil {
+                list.open(video, in: playlist?.bare)
+                saveProgress()
+                loadQueue()
+            }
             return
         }
         saveProgress()
-        list.open(video)
+        list.open(video, in: playlist?.bare)
         if let time = time { list.setProgress(time: time, duration: 0) }
         start(catchesUp: time == nil)
     }
 
-    func playInCurrentTab(_ video: Video) {
+    func playInCurrentTab(_ video: Video, in playlist: Playlist? = nil) {
         isExpanded = true
-        list.replace(video)
+        saveProgress()
+        list.replace(video, in: playlist?.bare)
         start()
     }
 
-    func openInBackground(_ video: Video) {
-        guard list.current != nil else { return play(video) }
-        list.add(video)
+    func openInBackground(_ video: Video, in playlist: Playlist? = nil) {
+        guard list.current != nil else { return play(video, in: playlist) }
+        list.add(video, in: playlist?.bare)
         saveProgress()
         page.show("Opened in a background tab")
     }
@@ -227,7 +245,8 @@ final class Player: ObservableObject {
         saveProgress()
         for id in ids {
             guard let tab = sync.tabs[id] else { continue }
-            list.restore(VideoTab(video: tab.video, time: tab.watch.time, duration: tab.watch.duration),
+            list.restore(VideoTab(video: tab.video, time: tab.watch.time, duration: tab.watch.duration,
+                                  playlist: tab.playlist),
                          at: sync.place(of: id, in: list))
         }
         if wasEmpty { park() }
@@ -286,7 +305,7 @@ final class Player: ObservableObject {
             page.show("Continuing on your \(device ?? "other device")")
         } else if list.currentID != current {
             if current == nil { park() } else { stopAndPark() }
-            isExpanded = false
+            if !outcome.follows { isExpanded = false }
         } else if isParked, let tab = list.current, playback.state.time != tab.time {
             if tab.time < 5, playback.state.time > 10 {
                 let device = sync.tabs[tab.video.id]?.watch.device.name ?? "another device"
@@ -315,6 +334,105 @@ final class Player: ObservableObject {
         page.control("pause")
         playback.state.isPaused = true
         saveProgress()
+    }
+
+    // MARK: Playlists
+
+    /// What plays before and after this, if the tab goes through a playlist.
+    var next: Video? { video.flatMap { queue?.next(after: $0.id) } }
+    var previous: Video? { video.flatMap { queue?.previous(before: $0.id) } }
+
+    /// Plays another video of the playlist in the same tab.
+    func go(to video: Video) {
+        failuresInRow = nil
+        move(to: video)
+    }
+
+    private func move(to video: Video) {
+        guard let tab = list.current, tab.video.id != video.id else { return }
+        saveProgress()
+        list.replace(video, in: tab.playlist)
+        start()
+    }
+
+    /// Goes on with the next video once this one is over, or cannot be played.
+    private func advance() {
+        guard let tab = list.current, let playlist = tab.playlist else { return }
+        #if os(iOS)
+        // Between two videos nothing plays, which would put the app to sleep.
+        let isAway = UIApplication.shared.applicationState == .background
+        if isAway {
+            requestBackgroundTime()
+            page.controlNow("stay", 12_000)
+        }
+        #endif
+        queueTask?.cancel()
+        queueTask = Task {
+            let found = try? await loadedQueue(playlist, upTo: tab.video.id)
+            if !Task.isCancelled, list.current?.video.id == tab.video.id, playback.state.isEnded || error != nil,
+               let next = found?.next(after: tab.video.id) {
+                move(to: next)
+                await startTask?.value
+            } else if !Task.isCancelled {
+                failuresInRow = nil
+            }
+            #if os(iOS)
+            if isAway { endBackgroundTime() }
+            #endif
+        }
+    }
+
+    private func loadQueue() {
+        queueTask?.cancel()
+        queueError = nil
+        guard let tab = list.current, let playlist = tab.playlist else { return queue = nil }
+        queue = queues[playlist.id]
+        if let queue = queue, !queue.needsMore(for: tab.video.id) { return }
+        queueTask = Task {
+            do {
+                let found = try await loadedQueue(playlist, upTo: tab.video.id)
+                if !Task.isCancelled { queue = found }
+            } catch {
+                if Task.isCancelled { return }
+                queueError = error.localizedDescription
+                page.record(.error, detail: "Playlist: \(error.localizedDescription)")
+            }
+        }
+    }
+
+    /// Loads the playlist far enough to tell what comes after the video.
+    private func loadedQueue(_ playlist: Playlist, upTo id: String) async throws -> PlaylistQueue {
+        var queue: PlaylistQueue
+        if let known = queues[playlist.id] {
+            queue = known
+        } else {
+            let first = try await page.feed(.playlist(playlist.id))
+            let title = playlist.title.isEmpty ? first.title ?? "Playlist" : playlist.title
+            queue = PlaylistQueue(playlist: Playlist(id: playlist.id, title: title), videos: first.videos,
+                                  continuation: first.continuation)
+        }
+        for _ in 0..<50 where queue.needsMore(for: id) { queue = try await extended(queue) }
+        queues[playlist.id] = queue
+        return queue
+    }
+
+    private func extended(_ queue: PlaylistQueue) async throws -> PlaylistQueue {
+        guard let token = queue.continuation else { return queue }
+        let source = FeedSource.playlist(queue.playlist.id)
+        let more = try await Paging.more(after: token, known: queue.videos) { [page] in
+            let result = try await page.feed(source, continuation: $0)
+            return (result.videos, result.continuation)
+        }
+        return PlaylistQueue(playlist: queue.playlist, videos: queue.videos + more.items,
+                             continuation: more.continuation)
+    }
+
+    func loadMoreOfQueue() async throws {
+        guard let old = queue else { return }
+        let longer = try await extended(old)
+        guard queue == old else { return }
+        queues[old.playlist.id] = longer
+        queue = longer
     }
 
     // MARK: Starting and stopping
@@ -346,16 +464,22 @@ final class Player: ObservableObject {
                 if Task.isCancelled || error is CancellationError { return }
                 isStarting = false
                 self.error = error.localizedDescription
+                page.record(.error, detail: "Playback: \(error.localizedDescription)")
                 if (error as? PageError)?.mayStillStart == true {
                     lateStart = tab.resumeTime > 0 ? tab.resumeTime : last
+                } else if let failures = failuresInRow, failures < 2 {
+                    // Passes over a few removed or private videos, but not a whole
+                    // playlist, in case YouTube refuses them all.
+                    failuresInRow = failures + 1
+                    advance()
                 }
-                page.record(.error, detail: "Playback: \(error.localizedDescription)")
             }
         }
     }
 
     private func finishStarting() async {
         isStarting = false
+        failuresInRow = nil
         if volume < 1 { page.control("volume", volume) }
         considerHighlight()
         await loadCaptions()
@@ -402,10 +526,13 @@ final class Player: ObservableObject {
         notice = nil
         if isMuted { setMuted(false) }
         info = tab.flatMap { infoCache[$0.video.id] }
+        loadQueue()
         playback.state = PlaybackState(time: tab?.time ?? 0, duration: tab?.duration ?? 0)
     }
 
     func loadInfo() async {
+        // Nothing loads for the tab that was open last until it is looked at.
+        if list.current?.playlist != nil, queue == nil { loadQueue() }
         guard let id = video?.id, infoCache[id] == nil else { return }
         do {
             let loaded = try await page.watchInfo(id)
@@ -469,12 +596,17 @@ final class Player: ObservableObject {
             state.time = place
             if state.duration <= 0 { state.duration = playback.state.duration }
         }
+        let hasEnded = state.isEnded && !playback.state.isEnded
         let hasSwitched = state.isPaused != playback.state.isPaused || isUnreported
         isUnreported = false
         playback.state = state
         if hasSwitched || Date().timeIntervalSince(lastSave) > 5 { saveProgress() }
         if state.isEnded { finishedSegments = [] }
         if !state.isPaused { checkSegments(at: state.time) }
+        if hasEnded {
+            failuresInRow = 0
+            advance()
+        }
     }
 
     func togglePlay() {
@@ -548,10 +680,7 @@ final class Player: ObservableObject {
     private func didLeave() {
         saveProgress()
         guard settings.values.playback.whenLeaving != .pause, isPlaying else { return }
-        endBackgroundTime()
-        backgroundTime = UIApplication.shared.beginBackgroundTask { [weak self] in
-            Task { @MainActor in self?.endBackgroundTime() }
-        }
+        requestBackgroundTime()
         Task {
             for _ in 0..<12 {
                 // Back in the app, pausing is up to the person again.
@@ -568,6 +697,13 @@ final class Player: ObservableObject {
     private func didReturn() {
         if floatedByLeaving { page.control("float", 0) }
         floatedByLeaving = false
+    }
+
+    private func requestBackgroundTime() {
+        endBackgroundTime()
+        backgroundTime = UIApplication.shared.beginBackgroundTask { [weak self] in
+            Task { @MainActor in self?.endBackgroundTime() }
+        }
     }
 
     private func endBackgroundTime() {

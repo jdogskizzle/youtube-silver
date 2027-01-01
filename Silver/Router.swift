@@ -101,7 +101,8 @@ final class Router: ObservableObject {
 
     func follow(_ target: LinkTarget) {
         switch target {
-        case .video(let id, let time): player.play(Video(id: id, title: ""), at: time)
+        case .video(let id, let time, let list):
+            player.play(Video(id: id, title: ""), at: time, in: list.map { Playlist(id: $0, title: "") })
         case .playlist(let id): open(.playlist(Playlist(id: id, title: "")))
         case .channel(let id): open(.channel(Channel(id: id, name: "")))
         case .search(let query): open(.search(query))

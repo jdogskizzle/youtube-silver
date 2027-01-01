@@ -5,6 +5,7 @@ struct VideoRow: View {
     @EnvironmentObject private var player: Player
     @EnvironmentObject private var router: Router
     @EnvironmentObject private var settings: SettingsStore
+    @Environment(\.playlist) private var playlist
 
     var body: some View {
         WithFace(video: video) { details in
@@ -15,7 +16,7 @@ struct VideoRow: View {
                 }
                 .accessibilityLabel(title)
                 .accessibilityIdentifier("video")
-                .contextMenu { VideoActions(video: video, canSwap: details.canSwap) }
+                .contextMenu { VideoActions(video: video, canSwap: details.canSwap, playlist: playlist) }
                 HStack(alignment: .top, spacing: 12) {
                     if video.avatar != nil {
                         Button { openChannel() } label: { Avatar(url: video.avatar, size: 36) }
@@ -39,7 +40,7 @@ struct VideoRow: View {
                         SwapButton(video: video).labelStyle(.iconOnly)
                             .foregroundColor(.secondary).frame(width: 28, height: 36)
                     }
-                    Menu { VideoActions(video: video, canSwap: details.canSwap) } label: {
+                    Menu { VideoActions(video: video, canSwap: details.canSwap, playlist: playlist) } label: {
                         Image(systemName: "ellipsis").rotationEffect(.degrees(90))
                             .foregroundColor(.secondary)
                             .frame(width: 32, height: 36)
@@ -54,7 +55,8 @@ struct VideoRow: View {
     }
 
     private func open() {
-        if Platform.wantsBackground { player.openInBackground(video) } else { player.play(video) }
+        if Platform.wantsBackground { player.openInBackground(video, in: playlist) }
+        else { player.play(video, in: playlist) }
     }
 
     private func openChannel() {
@@ -66,15 +68,17 @@ struct VideoRow: View {
 struct VideoActions: View {
     let video: Video
     let canSwap: Bool
+    /// The one it is listed in, if any.
+    var playlist: Playlist?
     @EnvironmentObject private var player: Player
     @EnvironmentObject private var router: Router
 
     var body: some View {
-        Button { player.openInBackground(video) } label: {
+        Button { player.openInBackground(video, in: playlist) } label: {
             Label("Open in background tab", systemImage: "plus.square.on.square")
         }
         if player.video != nil {
-            Button { player.playInCurrentTab(video) } label: {
+            Button { player.playInCurrentTab(video, in: playlist) } label: {
                 Label("Play in current tab", systemImage: "play.square")
             }
         }

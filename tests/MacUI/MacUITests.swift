@@ -155,6 +155,19 @@ final class MacUITests: XCTestCase {
         return seen.count
     }
 
+    func testPlaylist() {
+        let search = app.textFields["search"]
+        XCTAssertTrue(search.waitForExistence(timeout: 30))
+        search.click()
+        search.typeText(PlaylistCheck.link + "\r")
+        let check = PlaylistCheck(app: app, capture: capture, press: { $0.click() }, wake: wake) { [app] in
+            app.typeKey("9", modifierFlags: [])
+            for _ in 0..<2 { app.typeKey("l", modifierFlags: []) }
+        }
+        check.run(row: "playlist-video")
+        XCTAssertTrue(app.radioButtons["Playlist"].exists, "The rest of the playlist should show beside the video")
+    }
+
     func testSync() throws {
         app.terminate()
         try OtherDevice(name: "iPhone").check(app, capture: capture)

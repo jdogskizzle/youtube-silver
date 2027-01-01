@@ -27,6 +27,29 @@ final class SilverUITests: XCTestCase {
         }
     }
 
+    func testPlaylist() {
+        app.terminate()
+        app.launchArguments += ["-controlsSeconds", "60"]
+        app.launch()
+        XCTAssertTrue(app.tabBars.buttons["Search"].waitForExistence(timeout: 40))
+        search(PlaylistCheck.link)
+        func wake() {
+            if !app.sliders["Position"].exists, !app.staticTexts["player-error"].exists {
+                app.webViews.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8)).tap()
+                sleep(1)
+            }
+        }
+        let check = PlaylistCheck(app: app, capture: capture, press: touch, wake: wake) { [app] in
+            app.sliders["Position"].coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.5)).tap()
+        }
+        check.run(row: "video")
+        let bar = app.buttons["queue"].firstMatch
+        XCTAssertTrue(bar.exists, "What comes next should show under the video")
+        touch(bar)
+        XCTAssertTrue(app.buttons["Close playlist"].waitForExistence(timeout: 5))
+        capture("whole playlist")
+    }
+
     func testWatchingAndTabs() {
         XCTAssertTrue(app.buttons["Sign in"].waitForExistence(timeout: 40), "Home should offer sign-in")
         search("rick astley never gonna give you up official")

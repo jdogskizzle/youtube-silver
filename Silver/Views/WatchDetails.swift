@@ -4,14 +4,18 @@ import SwiftUI
 struct WatchDetails: View {
     @EnvironmentObject private var player: Player
     @State private var showsComments = false
+    @State private var showsQueue = false
 
     var body: some View {
-        Group {
-            if showsComments, let video = player.video, let token = player.info?.commentsToken {
+        VStack(spacing: 0) {
+            if showsQueue {
+                QueueView { showsQueue = false }
+            } else if showsComments, let video = player.video, let token = player.info?.commentsToken {
                 CommentsView(videoID: video.id, token: token, count: player.info?.commentCount) {
                     showsComments = false
                 }
             } else {
+                QueueBar { showsQueue = true }
                 RowList {
                     WatchInfoView { showsComments = true }
                     ForEach(player.info?.related ?? []) { VideoRow(video: $0) }

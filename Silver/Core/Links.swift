@@ -63,7 +63,7 @@ struct RichText: Equatable {
 
 /// What following a link should do.
 enum LinkTarget: Equatable {
-    case video(String, time: Double?)
+    case video(String, time: Double?, playlist: String? = nil)
     case playlist(String)
     case channel(String)
     case search(String)
@@ -80,8 +80,11 @@ enum LinkTarget: Equatable {
         let path = url.path.split(separator: "/").map(String.init)
         let time = (value("t") ?? value("start")).flatMap(LinkTarget.seconds)
 
+        // Mixes, which start with RD, are made up on the spot and have no list.
+        let list = value("list").flatMap { $0.hasPrefix("RD") ? nil : $0 }
+
         if host == "youtu.be", let id = path.first {
-            self = .video(id, time: time)
+            self = .video(id, time: time, playlist: list)
             return
         }
         guard host == "youtube.com" || host.hasSuffix(".youtube.com"),
@@ -99,7 +102,7 @@ enum LinkTarget: Equatable {
                 self = .web(url)
             }
         case "watch":
-            self = value("v").map { .video($0, time: time) } ?? .web(url)
+            self = value("v").map { .video($0, time: time, playlist: list) } ?? .web(url)
         case "shorts" where path.count > 1, "live" where path.count > 1, "embed" where path.count > 1:
             self = .video(path[1], time: time)
         case "playlist":

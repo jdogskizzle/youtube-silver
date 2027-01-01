@@ -40,15 +40,21 @@ struct SyncedTab: Codable, Equatable, Identifiable {
     var order: Double
     var orderChanged: Date
     var watch: Watch
+    /// The playlist it was opened from.
+    var playlist: Playlist?
 
     var id: String { video.id }
 
     /// Gives the same result on every device, whichever version is whose.
     func merged(with other: SyncedTab) -> SyncedTab {
         var result = self
-        if (other.openChanged, other.isOpen ? 1 : 0, other.openDevice.id)
-            > (openChanged, isOpen ? 1 : 0, openDevice.id) {
+        let mine = (openChanged, isOpen ? 1 : 0, openDevice.id)
+        let theirs = (other.openChanged, other.isOpen ? 1 : 0, other.openDevice.id)
+        if theirs > mine {
             (result.isOpen, result.openChanged, result.openDevice) = (other.isOpen, other.openChanged, other.openDevice)
+            result.playlist = other.playlist
+        } else if theirs == mine, (other.playlist?.id ?? "") > (playlist?.id ?? "") {
+            result.playlist = other.playlist // Older versions of the app drop it.
         }
         if (other.orderChanged, other.order) > (orderChanged, order) {
             (result.order, result.orderChanged) = (other.order, other.orderChanged)
@@ -76,6 +82,8 @@ struct TabSync: Codable, Equatable {
         var closed: [SyncedTab] = []
         /// Another device took over the video that is loaded here.
         var yields = false
+        /// Another device went on to the next video of the current tab's playlist.
+        var follows = false
     }
 
     static let keepsClosed: TimeInterval = 30 * 24 * 3600
@@ -129,7 +137,10 @@ struct TabSync: Codable, Equatable {
                 watch: .init(time: tab.time, duration: tab.duration,
                              session: hasRecorded ? now : .distantPast,
                              changed: hasRecorded ? now : .distantPast, device: device))
-            if !entry.isOpen { (entry.isOpen, entry.openChanged, entry.openDevice) = (true, now, device) }
+            if !entry.isOpen || entry.playlist != tab.playlist {
+                (entry.isOpen, entry.openChanged, entry.openDevice) = (true, now, device)
+                entry.playlist = tab.playlist
+            }
             if entry.video.title.isEmpty, !tab.video.title.isEmpty { entry.video = tab.video }
             entry.watch = watch(
                 entry.watch, tab, activity: id == list.current?.video.id ? activity : .idle, now: now)
@@ -215,6 +226,7 @@ struct TabSync: Codable, Equatable {
     ) -> Outcome {
         var outcome = Outcome(list: list)
         var open = list.tabs
+        var added: [VideoTab] = []
         let current = list.current?.video.id
         for change in changes {
             let old = tabs[change.id]
@@ -230,7 +242,10 @@ struct TabSync: Codable, Equatable {
                     outcome.closed.append(entry)
                 }
             } else if entry.isOpen {
-                if index == nil { open.append(VideoTab(video: entry.video)) }
+                if index == nil {
+                    open.append(VideoTab(video: entry.video, playlist: entry.playlist))
+                    added.append(open[open.count - 1])
+                }
                 let place = index ?? open.count - 1
                 // A video that is starting here is about to take over.
                 if index == nil || (entry.watch.device != device && !(isLoaded && activity == .starting)) {
@@ -239,6 +254,7 @@ struct TabSync: Codable, Equatable {
                     if isLoaded, old?.watch != entry.watch { outcome.yields = true }
                 }
                 if open[place].video.title.isEmpty { open[place].video = entry.video }
+                open[place].playlist = entry.playlist
             }
             tabs[entry.id] = entry
             if entry == change { unsaved.remove(entry.id) } else { unsaved.insert(entry.id) }
@@ -256,7 +272,15 @@ struct TabSync: Codable, Equatable {
             }
         }
         open.sort { (tabs[$0.video.id]?.order ?? 0, $0.video.id) < (tabs[$1.video.id]?.order ?? 0, $1.video.id) }
-        outcome.list.arrange(open)
+        // A tab that went on in its playlist closes one video and opens another.
+        func successor(of playlist: Playlist?) -> VideoTab? {
+            playlist.flatMap { playlist in added.first { $0.playlist?.id == playlist.id } }
+        }
+        outcome.closed.removeAll { successor(of: $0.playlist) != nil }
+        let isGone = !open.contains { $0.id == list.currentID }
+        let next = isGone ? successor(of: list.current?.playlist) : nil
+        outcome.follows = next != nil
+        outcome.list.arrange(open, next: next?.id)
         return outcome
     }
 

@@ -81,6 +81,12 @@ struct MacPlayerControls: View {
                 icon(playback.state.isEnded ? "arrow.counterclockwise"
                         : playback.state.isPaused ? "play.fill" : "pause.fill",
                      playback.state.isPaused ? "Play" : "Pause", size: 18) { player.togglePlay() }
+                if player.queue != nil {
+                    icon("backward.end.fill", "Previous in playlist") { player.previous.map(player.go) }
+                        .disabled(player.previous == nil)
+                    icon("forward.end.fill", "Next in playlist") { player.next.map(player.go) }
+                        .disabled(player.next == nil)
+                }
                 if width > 620 {
                     let skip = settings.values.playback.skipSeconds
                     icon("gobackward.\(skip)", "Back \(skip) seconds") { player.skip(-1) }

@@ -124,9 +124,12 @@ struct PlaylistView: View {
     @State private var title: String?
 
     var body: some View {
-        FeedView(source: .playlist(playlist.id), onLoad: { title = $0.title }) { EmptyView() }
-            .pageTitle(playlist.title.isEmpty ? title ?? "Playlist" : playlist.title)
+        FeedView(source: .playlist(playlist.id), isNumbered: true, onLoad: { title = $0.title }) { EmptyView() }
+            .environment(\.playlist, Playlist(id: playlist.id, title: name))
+            .pageTitle(name)
     }
+
+    private var name: String { playlist.title.isEmpty ? title ?? "Playlist" : playlist.title }
 }
 
 /// Chooses which playlists hold a video. Changes are made as they are tapped.

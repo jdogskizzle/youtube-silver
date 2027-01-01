@@ -75,7 +75,7 @@ final class CloudSync: ObservableObject {
     func continueHere() {
         guard let tab = elsewhere else { return }
         elsewhere = nil
-        player.play(tab.video)
+        player.play(tab.video, in: tab.playlist)
     }
 
     func dismissElsewhere() {

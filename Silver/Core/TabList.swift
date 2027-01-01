@@ -5,6 +5,8 @@ struct VideoTab: Identifiable, Codable, Equatable {
     var video: Video
     var time = 0.0
     var duration = 0.0
+    /// Set if it goes on with the next video of a playlist.
+    var playlist: Playlist?
 
     /// Starts again from the beginning if the video was all but finished.
     var resumeTime: Double { duration > 0 && time > duration - 10 ? 0 : time }
@@ -18,13 +20,9 @@ struct TabList: Codable, Equatable {
     var current: VideoTab? { tabs.first { $0.id == currentID } }
 
     /// Switches to the video's tab, opening one beside the current if needed.
-    mutating func open(_ video: Video) {
-        if let tab = tabs.first(where: { $0.video.id == video.id }) {
-            currentID = tab.id
-        } else {
-            add(video)
-            currentID = tabs.first { $0.video.id == video.id }?.id
-        }
+    mutating func open(_ video: Video, in playlist: Playlist? = nil) {
+        add(video, in: playlist)
+        currentID = tabs.first { $0.video.id == video.id }?.id
     }
 
     /// Brings back a closed tab, position included, without switching to it.
@@ -35,31 +33,37 @@ struct TabList: Codable, Equatable {
     }
 
     /// Takes the tabs as another device left them. If the current one is gone,
-    /// its neighbour becomes current.
-    mutating func arrange(_ new: [VideoTab]) {
+    /// its neighbour becomes current, or the one named.
+    mutating func arrange(_ new: [VideoTab], next: UUID? = nil) {
         let index = currentIndex ?? 0
         tabs = new
+        if let next = next { select(next) }
         if !tabs.contains(where: { $0.id == currentID }) {
             currentID = tabs.isEmpty ? nil : tabs[min(index, tabs.count - 1)].id
         }
     }
 
     /// Plays a different video in the current tab.
-    mutating func replace(_ video: Video) {
+    mutating func replace(_ video: Video, in playlist: Playlist? = nil) {
         tabs.removeAll { $0.video.id == video.id && $0.id != currentID }
         if let index = currentIndex {
             tabs[index].video = video
             tabs[index].time = 0
             tabs[index].duration = 0
+            tabs[index].playlist = playlist
         } else {
-            add(video)
+            add(video, in: playlist)
         }
     }
 
-    /// Adds a tab beside the current one without switching to it.
-    mutating func add(_ video: Video) {
-        guard !tabs.contains(where: { $0.video.id == video.id }) else { return }
-        let tab = VideoTab(video: video)
+    /// Adds a tab beside the current one without switching to it. A video that
+    /// is open already only joins the playlist, if any.
+    mutating func add(_ video: Video, in playlist: Playlist? = nil) {
+        if let index = tabs.firstIndex(where: { $0.video.id == video.id }) {
+            if let playlist = playlist { tabs[index].playlist = playlist }
+            return
+        }
+        let tab = VideoTab(video: video, playlist: playlist)
         tabs.insert(tab, at: currentIndex.map { $0 + 1 } ?? tabs.count)
         if currentID == nil { currentID = tab.id }
     }
