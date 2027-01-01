@@ -35,10 +35,24 @@ final class WindowState: ObservableObject {
                 window.setFrame(frame, display: true)
             }
             .store(in: &watches)
+        // The remembered or default size can also be from a larger screen.
+        for name in [NSWindow.didBecomeMainNotification, NSWindow.didChangeScreenNotification] {
+            center.publisher(for: name).sink { note in (note.object as? NSWindow).map(Self.fit) }.store(in: &watches)
+        }
         monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
             guard let self = self, self.handle(event) else { return event }
             return nil
         }
+    }
+
+    private static func fit(_ window: NSWindow) {
+        guard let screen = window.screen?.visibleFrame, !window.styleMask.contains(.fullScreen),
+              window.frame.width > screen.width || window.frame.height > screen.height else { return }
+        let width = min(window.frame.width, screen.width), height = min(window.frame.height, screen.height)
+        window.setFrame(NSRect(
+            x: min(max(window.frame.minX, screen.minX), screen.maxX - width),
+            y: min(max(window.frame.minY, screen.minY), screen.maxY - height),
+            width: width, height: height), display: true)
     }
 
     func focusSearch() { searchRequests += 1 }

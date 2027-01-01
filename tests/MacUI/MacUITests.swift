@@ -20,6 +20,9 @@ final class MacUITests: XCTestCase {
         XCTAssertTrue(videos.firstMatch.waitForExistence(timeout: 40))
         sleep(4)
         capture("search results")
+        let window = app.windows.firstMatch.frame
+        XCTAssertGreaterThanOrEqual(window.minX, 0, "The window should fit on the screen")
+        XCTAssertLessThanOrEqual(window.width, NSScreen.main?.frame.width ?? .infinity)
 
         search.click()
         search.typeKey("a", modifierFlags: .command)
@@ -88,7 +91,12 @@ final class MacUITests: XCTestCase {
             let before = seen.count
             seen.formUnion(videos.allElementsBoundByIndex.map(\.label))
             idle = seen.count == before ? idle + 1 : 0
-            app.windows.firstMatch.scroll(byDeltaX: 0, deltaY: -500)
+            // Only reaches the list if sent to something in it.
+            let middle = app.windows.firstMatch.frame.midY
+            let inView = videos.allElementsBoundByIndex.min {
+                abs($0.frame.midY - middle) < abs($1.frame.midY - middle)
+            }
+            inView?.scroll(byDeltaX: 0, deltaY: -900)
             usleep(500_000)
         }
         capture("scrolled")
