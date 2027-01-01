@@ -64,7 +64,9 @@ struct CategoryPill: View {
     @EnvironmentObject private var settings: SettingsStore
 
     var body: some View {
-        Label(category.title, systemImage: "info.circle.fill")
+        // A label would take on the look of the list it is in.
+        HStack(spacing: 5) { Image(systemName: "info.circle.fill"); Text(category.title) }
+            .accessibilityElement(children: .combine)
             .font(.caption.weight(.semibold))
             .foregroundColor(.white)
             .shadow(color: .black.opacity(0.5), radius: 1)

@@ -153,7 +153,9 @@ private struct CommentRow: View {
                 }
                 HStack(spacing: 16) {
                     if let likes = comment.likes {
-                        Label(likes, systemImage: "hand.thumbsup").foregroundColor(.secondary)
+                        HStack(spacing: 4) { Image(systemName: "hand.thumbsup"); Text(likes) }
+                            .foregroundColor(.secondary)
+                            .accessibilityElement(children: .ignore)
                             .accessibilityLabel("\(likes) likes")
                     }
                     if let token = comment.repliesToken {

@@ -26,7 +26,12 @@ struct PageEvent: Identifiable {
 
 struct PageError: LocalizedError {
     let errorDescription: String?
-    init(_ message: String) { errorDescription = message }
+    /// Only slow so far, as opposed to refused.
+    let mayStillStart: Bool
+    init(_ message: String, mayStillStart: Bool = false) {
+        errorDescription = message
+        self.mayStillStart = mayStillStart
+    }
 }
 
 /// The one real YouTube page behind the native interface. It supplies feed
@@ -271,7 +276,8 @@ final class YouTubePage: NSObject, ObservableObject {
             throw CancellationError()
         default:
             if let detail = reply?["detail"].string { record(.error, detail: "Did not start: \(detail)") }
-            throw PageError(reply?["reason"].string ?? "The video did not start.")
+            throw PageError(reply?["reason"].string ?? "The video did not start.",
+                            mayStillStart: reply?["status"].string == "timeout")
         }
     }
 

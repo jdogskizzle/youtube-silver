@@ -41,6 +41,8 @@ final class Player: ObservableObject {
     /// The current tab is open but its video is not loaded yet.
     @Published private(set) var isParked: Bool
     @Published private(set) var error: String?
+    /// Set when the video was too slow to start: where to go on if it still does.
+    private var lateStart: Double?
     @Published private(set) var qualities: [Quality] = []
     @Published private(set) var captionTracks: [CaptionTrack] = []
     @Published private(set) var captionLanguages: [CaptionLanguage] = []
@@ -330,18 +332,33 @@ final class Player: ObservableObject {
                 let time = try await page.play(tab.video.id, at: tab.resumeTime, orElse: last)
                 if Task.isCancelled { return }
                 playback.state.time = time
-                isStarting = false
-                if volume < 1 { page.control("volume", volume) }
-                considerHighlight()
-                await loadCaptions()
-                await loadQualities()
+                await finishStarting()
             } catch {
                 if Task.isCancelled || error is CancellationError { return }
                 isStarting = false
                 self.error = error.localizedDescription
+                if (error as? PageError)?.mayStillStart == true { lateStart = tab.resumeTime > 0 ? 0 : last }
                 page.record(.error, detail: "Playback: \(error.localizedDescription)")
             }
         }
+    }
+
+    private func finishStarting() async {
+        isStarting = false
+        if volume < 1 { page.control("volume", volume) }
+        considerHighlight()
+        await loadCaptions()
+        await loadQualities()
+    }
+
+    /// The video plays after all, though it took too long and shows an error.
+    private func recover(at time: Double) {
+        guard let last = lateStart else { return }
+        lateStart = nil
+        error = nil
+        page.record(.started, detail: "late, at \(Int(time))")
+        if last > 10, time < 5 { seek(to: last) }
+        startTask = Task { await finishStarting() }
     }
 
     private func stopAndPark() {
@@ -359,6 +376,7 @@ final class Player: ObservableObject {
     private func prepare(_ tab: VideoTab?) {
         [startTask, segmentTask, skipTask, noticeTask].forEach { $0?.cancel() }
         error = nil
+        lateStart = nil
         qualities = []
         chosenHeight = nil
         captionTracks = []
@@ -423,6 +441,7 @@ final class Player: ObservableObject {
         let hasSwitched = state.isPaused != playback.state.isPaused || isUnreported
         isUnreported = false
         playback.state = state
+        if lateStart != nil, !state.isPaused, !state.isBuffering, state.time > 0 { recover(at: state.time) }
         if hasSwitched || Date().timeIntervalSince(lastSave) > 5 { saveProgress() }
         if state.isEnded { finishedSegments = [] }
         if !state.isPaused { checkSegments(at: state.time) }

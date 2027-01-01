@@ -122,7 +122,10 @@ struct WatchInfoView: View {
             }
             .background(Color(.secondarySystemBackground), in: Capsule())
             Button { router.withAccount { router.sheet = .save(video) } } label: {
-                Label("Save", systemImage: "text.badge.plus")
+                HStack(spacing: 6) {
+                    Image(systemName: "text.badge.plus").accessibilityHidden(true)
+                    Text("Save")
+                }
                     .padding(.horizontal, 14).frame(height: 36)
                     .background(Color(.secondarySystemBackground), in: Capsule())
             }

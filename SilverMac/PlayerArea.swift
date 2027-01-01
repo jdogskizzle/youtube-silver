@@ -132,7 +132,6 @@ private struct WatchPage: View {
                             MoreRow { try await player.loadMoreRelated() }.id(token)
                         }
                     }
-                    .padding(.horizontal, 10)
                     .padding(.vertical, 6)
                 }
             } else if let video = player.video, let token = player.info?.commentsToken {
