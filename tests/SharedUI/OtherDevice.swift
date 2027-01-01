@@ -56,7 +56,8 @@ struct OtherDevice {
     /// The whole exchange, the same on the iPhone and the Mac.
     func check(_ app: XCUIApplication, capture: (String) -> Void) throws {
         try play(at: 60)
-        app.launchArguments += arguments
+        // First, or macOS takes the path for a file to open.
+        app.launchArguments = arguments + app.launchArguments
         app.launch()
         let button = app.buttons["Continue here"].firstMatch
         XCTAssertTrue(button.waitForExistence(timeout: 30), "What plays elsewhere should be offered")
