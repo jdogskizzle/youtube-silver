@@ -366,7 +366,10 @@ final class YouTubePage: NSObject, ObservableObject {
         toast = message
         toastTask?.cancel()
         toastTask = Task { [weak self] in
-            try? await Task.sleep(nanoseconds: undo == nil ? 2_500_000_000 : 6_000_000_000)
+            // Tests on slow machines need longer to reach the button.
+            let undoSeconds = UserDefaults.standard.object(forKey: "undoSeconds") == nil
+                ? 6 : UserDefaults.standard.double(forKey: "undoSeconds")
+            try? await Task.sleep(nanoseconds: UInt64((undo == nil ? 2.5 : undoSeconds) * 1_000_000_000))
             if !Task.isCancelled { self?.toast = nil }
         }
     }

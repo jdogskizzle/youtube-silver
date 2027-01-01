@@ -9,7 +9,7 @@ struct OtherDevice {
     private var device: [String: Any] { ["id": "other", "name": name] }
     private var now: Double { Date().timeIntervalSinceReferenceDate }
 
-    var arguments: [String] { ["-syncFolder", folder.path] }
+    var arguments: [String] { ["-syncFolder", folder.path, "-undoSeconds", "60"] }
 
     init(name: String) throws {
         self.name = name
@@ -21,9 +21,6 @@ struct OtherDevice {
             "video": ["id": id, "title": "Never Gonna Give You Up", "isLive": false, "details": [String]()],
             "isOpen": true, "openChanged": now, "openDevice": device, "order": 0, "orderChanged": now,
         ]
-        if tab["isOpen"] as? Bool != true {
-            (tab["isOpen"], tab["openChanged"], tab["openDevice"]) = (true, now, device)
-        }
         tab["watch"] = ["time": time, "duration": 213, "isPlaying": true, "rate": 1,
                         "session": now, "changed": now, "device": device]
         try write(tab)
@@ -94,23 +91,15 @@ struct OtherDevice {
         }
 
         let undo = app.buttons["Undo"].firstMatch
-        // The button only shows for 6 s, and a tap can take longer to arrive
-        // while the simulator is still warming up.
-        for attempt in 0..<3 where attempt == 0 || !isOpen {
-            if attempt > 0 {
-                try play(at: 150)
-                XCTAssertTrue(button.waitForExistence(timeout: 20))
-            }
-            try close()
-            XCTAssertTrue(undo.waitForExistence(timeout: 15), "It should close here as well")
-            capture("sync closed")
-            #if os(iOS)
-            undo.tap()
-            #else
-            undo.click()
-            #endif
-            for _ in 0..<15 where !isOpen { sleep(1) }
-        }
+        try close()
+        XCTAssertTrue(undo.waitForExistence(timeout: 15), "It should close here as well")
+        capture("sync closed")
+        #if os(iOS)
+        undo.tap()
+        #else
+        undo.click()
+        #endif
+        for _ in 0..<15 where !isOpen { sleep(1) }
         XCTAssertTrue(isOpen, "Undo should reopen it everywhere")
         capture("sync undone")
     }
