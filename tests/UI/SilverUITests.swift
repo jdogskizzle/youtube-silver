@@ -94,7 +94,7 @@ final class SilverUITests: XCTestCase {
         XCTAssertTrue(videos.firstMatch.waitForExistence(timeout: 40))
         let list = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Segments ('")).firstMatch
         for _ in 0..<6 {
-            touch(videos.firstMatch)
+            touch(inView(videos))
             XCTAssertTrue(app.staticTexts["watch-title"].waitForExistence(timeout: 10))
             if list.waitForExistence(timeout: 6) { break }
             app.buttons["Browse videos"].tap()
@@ -346,6 +346,14 @@ final class SilverUITests: XCTestCase {
 
     /// Touches the spot itself. XCTest's own check for whether an element can be
     /// tapped is unreliable for controls drawn over the web view.
+    /// One with its middle well on screen, as the first may be half scrolled away.
+    private func inView(_ elements: XCUIElementQuery) -> XCUIElement {
+        let middle = app.windows.firstMatch.frame.insetBy(dx: 0, dy: 200)
+        return elements.allElementsBoundByIndex.first {
+            middle.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY))
+        } ?? elements.firstMatch
+    }
+
     private func touch(_ element: XCUIElement) {
         element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
     }
