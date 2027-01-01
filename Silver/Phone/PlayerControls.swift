@@ -68,7 +68,10 @@ struct PlayerControls: View {
         .foregroundColor(.white)
         .task(id: "\(activity)-\(playback.state.isPaused)") {
             guard isVisible, !playback.state.isPaused else { return }
-            try? await Task.sleep(nanoseconds: 3_000_000_000)
+            // Tests on slow machines need longer to reach the buttons.
+            let seconds = UserDefaults.standard.object(forKey: "controlsSeconds") == nil
+                ? 3 : UserDefaults.standard.double(forKey: "controlsSeconds")
+            try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
             if !Task.isCancelled, scrubTime == nil { withAnimation { isVisible = false } }
         }
     }

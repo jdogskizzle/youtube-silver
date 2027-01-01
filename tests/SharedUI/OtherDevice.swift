@@ -9,7 +9,7 @@ struct OtherDevice {
     private var device: [String: Any] { ["id": "other", "name": name] }
     private var now: Double { Date().timeIntervalSinceReferenceDate }
 
-    var arguments: [String] { ["-syncFolder", folder.path, "-undoSeconds", "60"] }
+    var arguments: [String] { ["-syncFolder", folder.path, "-undoSeconds", "60", "-controlsSeconds", "60"] }
 
     init(name: String) throws {
         self.name = name
