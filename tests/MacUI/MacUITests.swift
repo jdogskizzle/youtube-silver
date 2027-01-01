@@ -97,6 +97,24 @@ final class MacUITests: XCTestCase {
         XCTAssertGreaterThanOrEqual(found, 60, "The list should go on")
     }
 
+    /// The page's own header scrolls along with the videos.
+    func testChannel() {
+        let search = app.textFields["search"]
+        XCTAssertTrue(search.waitForExistence(timeout: 30))
+        search.click()
+        search.typeText("linus tech tips\r")
+        let channel = app.buttons.matching(identifier: "channel").firstMatch
+        XCTAssertTrue(channel.waitForExistence(timeout: 40))
+        channel.click()
+        XCTAssertTrue(app.buttons["Subscribe"].firstMatch.waitForExistence(timeout: 20))
+        sleep(4)
+        capture("channel")
+        let found = scroll("video", until: 60, atX: 0.7)
+        capture("scrolled channel")
+        print("READING scrolled past \(found) videos of a channel")
+        XCTAssertGreaterThanOrEqual(found, 60, "The list should go on")
+    }
+
     func testScrollingBesideVideo() {
         let search = app.textFields["search"]
         XCTAssertTrue(search.waitForExistence(timeout: 30))
