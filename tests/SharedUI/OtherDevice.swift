@@ -76,8 +76,9 @@ struct OtherDevice {
             XCTAssertGreaterThan(position, 60)
             sleep(3)
             try play(at: 150)
-            let notice = app.staticTexts["Continuing on your \(name)"]
-            XCTAssertTrue(notice.waitForExistence(timeout: 15), "It should stop once the other device plays")
+            // It only offers to continue once it has stopped playing itself.
+            XCTAssertTrue(button.waitForExistence(timeout: 20), "It should stop once the other device plays")
+            XCTAssertNil(appPosition)
             capture("sync handed back")
         } else {
             print("READING refused:", error.exists ? error.label : "no error")

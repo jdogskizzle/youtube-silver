@@ -27,9 +27,9 @@ try() { # try NAME — opens the installed copy, lets it look, then quits it
     sleep 1
     grep -q 'GET /Silver.dmg' "$work/server.log" && break
   done
-  sleep 12
+  sleep 30 # Unpacking and checking the update can be slow here.
   osascript -e 'tell application id "com.jdogskizzle.silver.mac" to quit'
-  for _ in $(seq 20); do [ "$(version)" = 2 ] && break; sleep 1; done
+  for _ in $(seq 40); do [ "$(version)" = 2 ] && break; sleep 1; done
   echo "$1: now at version $(version)"
 }
 
@@ -49,7 +49,11 @@ grep -q 'GET /Silver.dmg' "$work/server.log" || { echo "It never looked for the 
 : > "$work/server.log"
 scripts/make-appcast.sh "$work/site/Silver.dmg" http://localhost:8123/Silver.dmg 0.0.2 2 > "$work/site/appcast.xml"
 try "Right key"
-[ "$(version)" = 2 ] || { echo "It did not update."; exit 1; }
+if [ "$(version)" != 2 ]; then
+  log show --last 3m --style compact --predicate 'subsystem CONTAINS "sparkle" OR process == "Autoupdate"' | tail -60
+  echo "It did not update."
+  exit 1
+fi
 codesign --verify --deep "$installed"
 open "$installed"; sleep 5
 pgrep -f "$installed" > /dev/null || { echo "The updated app does not open."; exit 1; }
