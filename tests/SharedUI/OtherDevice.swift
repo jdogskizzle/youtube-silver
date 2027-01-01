@@ -60,7 +60,13 @@ struct OtherDevice {
         app.launchArguments = arguments + app.launchArguments
         app.launch()
         let button = app.buttons["Continue here"].firstMatch
-        XCTAssertTrue(button.waitForExistence(timeout: 30), "What plays elsewhere should be offered")
+        // A device that stays silent for 30 s no longer counts as playing.
+        var isOffered = button.waitForExistence(timeout: 8)
+        for _ in 0..<4 where !isOffered {
+            try play(at: 60)
+            isOffered = button.waitForExistence(timeout: 8)
+        }
+        XCTAssertTrue(isOffered, "What plays elsewhere should be offered")
         capture("sync offer")
         #if os(iOS)
         button.tap()
