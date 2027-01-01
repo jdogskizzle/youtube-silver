@@ -41,9 +41,11 @@ final class MacUITests: XCTestCase {
         capture("watch")
         wake()
         capture("controls")
+        wake()
+        let shown = app.labels(of: "times").first // At once, before the controls hide again.
         print("PLAYBACK RESULT:", error.exists ? "refused: \(text(error))"
-            : times.exists ? "playing at \(text(times))" : "no controls")
-        if times.exists { checkKeys(times) }
+            : shown.map { "playing at \($0)" } ?? "no controls")
+        if shown != nil { checkKeys(times) }
 
         app.typeKey("f", modifierFlags: [])
         sleep(5)
