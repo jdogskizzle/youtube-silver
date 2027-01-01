@@ -12,13 +12,11 @@ struct WatchDetails: View {
                     showsComments = false
                 }
             } else {
-                ScrollView {
+                RowList {
                     WatchInfoView { showsComments = true }
-                    LazyVStack(spacing: 0) {
-                        ForEach(player.info?.related ?? []) { VideoRow(video: $0) }
-                        if let token = player.info?.relatedToken {
-                            MoreRow { try await player.loadMoreRelated() }.id(token)
-                        }
+                    ForEach(player.info?.related ?? []) { VideoRow(video: $0) }
+                    if let token = player.info?.relatedToken {
+                        MoreRow { try await player.loadMoreRelated() }.id(token)
                     }
                 }
             }
@@ -51,8 +49,7 @@ struct WatchInfoView: View {
         }
         .padding(12)
         .task(id: settings.values.playback.showsDislikes) {
-            votes = nil
-            guard settings.values.playback.showsDislikes, let id = player.video?.id else { return }
+            guard settings.values.playback.showsDislikes, let id = player.video?.id else { return votes = nil }
             votes = await community.votes(for: id)
         }
     }

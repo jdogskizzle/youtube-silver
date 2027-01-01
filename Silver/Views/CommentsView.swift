@@ -75,8 +75,8 @@ struct CommentsView: View {
             .foregroundColor(.primary)
             .padding(.leading, 12)
             Divider()
-            ScrollView {
-                LazyVStack(alignment: .leading, spacing: 18) {
+            RowList {
+                Group {
                     if let token = model.postingToken { postingField(token) }
                     ForEach(model.comments) { CommentRow(comment: $0) }
                     if model.isLoading {
@@ -89,7 +89,8 @@ struct CommentsView: View {
                         MoreRow { try await model.loadMore(from: page) }.id(token)
                     }
                 }
-                .padding(12)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 9)
             }
         }
         .task(id: "\(showsNewest)-\(reloads)") {

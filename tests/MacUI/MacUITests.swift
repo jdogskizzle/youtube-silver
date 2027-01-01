@@ -89,19 +89,50 @@ final class MacUITests: XCTestCase {
         search.typeText("linus tech tips\r")
         let videos = app.buttons.matching(identifier: "video")
         XCTAssertTrue(videos.firstMatch.waitForExistence(timeout: 40))
+        let found = scroll("video", until: 60, atX: 0.7)
+        capture("scrolled")
+        print("READING scrolled past \(found) results")
+        XCTAssertGreaterThanOrEqual(found, 60, "The list should go on")
+    }
+
+    func testScrollingBesideVideo() {
+        let search = app.textFields["search"]
+        XCTAssertTrue(search.waitForExistence(timeout: 30))
+        search.click()
+        search.typeText("rick astley never gonna give you up official\r")
+        let videos = app.buttons.matching(identifier: "video")
+        XCTAssertTrue(videos.firstMatch.waitForExistence(timeout: 40))
+        videos.firstMatch.click()
+        let comment = app.staticTexts.matching(identifier: "comment").firstMatch
+        XCTAssertTrue(comment.waitForExistence(timeout: 40))
+        capture("comments beside")
+        let read = scroll("comment", until: 60, atX: 0.88)
+        print("READING scrolled past \(read) comments")
+        capture("scrolled comments beside")
+        XCTAssertGreaterThanOrEqual(read, 60, "Comments should go on")
+
+        app.radioButtons["Related"].click()
+        sleep(1)
+        capture("related beside")
+        let related = scroll("related-video", until: 45, atX: 0.88)
+        print("READING scrolled past \(related) related videos")
+        capture("scrolled related beside")
+        XCTAssertGreaterThanOrEqual(related, 45, "Related videos should go on")
+    }
+
+    /// Scrolls down until that many different items were seen or no more come.
+    private func scroll(_ identifier: String, until goal: Int, atX x: CGFloat) -> Int {
         var seen = Set<String>()
         var idle = 0
-        while seen.count < 60, idle < 8 {
+        while seen.count < goal, idle < 8 {
             let before = seen.count
-            seen.formUnion(app.labels(of: "video"))
+            seen.formUnion(app.labels(of: identifier))
             idle = seen.count == before ? idle + 1 : 0
-            app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.7, dy: 0.6))
+            app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: x, dy: 0.6))
                 .scroll(byDeltaX: 0, deltaY: -900)
             usleep(500_000)
         }
-        capture("scrolled")
-        print("READING scrolled past \(seen.count) results")
-        XCTAssertGreaterThanOrEqual(seen.count, 60, "The list should go on")
+        return seen.count
     }
 
     func testSync() throws {

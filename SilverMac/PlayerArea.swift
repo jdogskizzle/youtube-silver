@@ -125,14 +125,15 @@ private struct WatchPage: View {
             .labelsHidden()
             .padding(10)
             if showsRelated {
-                ScrollView {
-                    LazyVStack(spacing: 12) {
+                RowList {
+                    Group {
                         ForEach(player.info?.related ?? []) { SmallVideoRow(video: $0) }
                         if let token = player.info?.relatedToken {
                             MoreRow { try await player.loadMoreRelated() }.id(token)
                         }
                     }
-                    .padding(10)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
                 }
             } else if let video = player.video, let token = player.info?.commentsToken {
                 CommentsView(videoID: video.id, token: token, count: player.info?.commentCount, onClose: nil)
