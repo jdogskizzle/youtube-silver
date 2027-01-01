@@ -182,7 +182,7 @@ test('reopens a tab at its own position', async () => {
   const { silver, player, start } = loadPlayer();
   const result = silver.play('one', true, 42);
   setTimeout(start, 60);
-  await result;
+  assert.equal((await result).time, 42, 'Even if YouTube starts it over');
   assert.equal(player.time, 42);
 });
 
@@ -267,6 +267,15 @@ test('turns captions on, translated and off', async () => {
   await silver.setCaptions('', {});
   assert.equal(JSON.stringify(set[2]), '["captions","track",{}]');
   assert.equal(await silver.setCaptions('missing', {}), false);
+});
+
+test('tells how often the video was loaded', () => {
+  const { document, messages, play } = load('bridge');
+  document.querySelector = () => video({ currentTime: 5 });
+  play(video());
+  document.dispatchEvent(new Event('emptied'));
+  play(video());
+  assert.deepEqual(messages.map((m) => m.loads), [0, 1]);
 });
 
 test('plays on when the system pauses it on leaving, but only then', async () => {

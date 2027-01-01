@@ -156,7 +156,8 @@ final class CloudSync: ObservableObject {
             failures = 0
             if status != .upToDate { status = .upToDate }
             if player.isPlaying { return 3 }
-            return isActive ? 5 : 20
+            // What plays elsewhere may be stopped and continued here any moment.
+            return isActive || player.sync.playingElsewhere(at: Date()) != nil ? 5 : 20
         } catch is CloudStore.NoAccount {
             status = .noAccount
             failures += 1

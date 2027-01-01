@@ -101,6 +101,21 @@
     else player().playVideo?.();
     player().unMute?.();
 
+    // YouTube sometimes ignores the position asked for and starts over.
+    const began = performance.now();
+    let asked = 0;
+    let tries = 0;
+    const isThere = (video) => {
+      const now = performance.now();
+      if (!(time > 0) || Math.abs(video.currentTime - time) < 5 + (now - began) / 1000) return true;
+      if (!asked) asked = now - 500; // It may be about to get there by itself.
+      if (now - asked < 1000) return false;
+      if (tries === 3) return true;
+      tries += 1;
+      asked = now;
+      video.currentTime = time;
+      return false;
+    };
     let result = null;
     await until(() => {
       if (wanted !== id) return (result = { status: 'superseded' });
@@ -110,9 +125,8 @@
         return (result = { status: 'error', reason: verdict.reason ?? verdict.status });
       }
       const video = document.querySelector('video.html5-main-video');
-      const isThere = !isSame || !(time > 0) || Math.abs(video?.currentTime - time) < 5;
-      if (restarted && video && isThere && !video.paused && video.currentTime > 0 && video.readyState >= 3
-          && !video.closest('.ad-showing') && player().getVideoData?.()?.video_id === id) {
+      if (restarted && video && !video.paused && video.currentTime > 0 && video.readyState >= 3
+          && !video.closest('.ad-showing') && player().getVideoData?.()?.video_id === id && isThere(video)) {
         return (result = { status: 'playing' });
       }
       return false;

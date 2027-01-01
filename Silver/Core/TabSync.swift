@@ -162,6 +162,7 @@ struct TabSync: Codable, Equatable {
                       abs(old.position(at: now) - tab.time) < 2 {
                 return old // Others can work it out.
             }
+        case .idle where !isMine: return old // Only the device that played it knows.
         case .idle, .paused:
             let stopped = isMine && old.isPlaying
             if !stopped, abs(old.time - tab.time) < 0.5 { return old }

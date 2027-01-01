@@ -18,11 +18,16 @@
     }
   }).observe({ type: 'resource', buffered: true });
 
+  // How often the video was loaded, by the app or by YouTube itself.
+  let loads = 0;
+  document.addEventListener('emptied', () => { loads++; }, true);
+
   function send() {
     const video = current();
     if (!video) return;
     window.webkit.messageHandlers.silver.postMessage({
       type: 'state',
+      loads,
       time: video.currentTime,
       // Live streams report an infinite duration, which cannot be sent.
       duration: Number.isFinite(video.duration) ? video.duration : 0,

@@ -13,6 +13,8 @@ struct PageEvent: Identifiable {
         case quality
         case captions
         case background
+        /// Where a video goes on, if something else decided that.
+        case position
         /// A page whose contents were not understood.
         case unread
         case error

@@ -190,6 +190,23 @@ final class TabSyncTests: XCTestCase {
         XCTAssertEqual(phone.yields, 1)
     }
 
+    func testAnIdleDeviceLeavesThePositionAlone() {
+        open("ab", on: &mac)
+        exchange()
+        now += 5
+        phone.activity = .playing(rate: 1)
+        phone.list.select(phone.list.tabs[1].id)
+        phone.list.setProgress(time: 200, duration: 600)
+        phone.record(now)
+        exchange()
+        now += 5
+        mac.list.setProgress(time: 0, duration: 600)
+        mac.record(now)
+        exchange()
+        XCTAssertEqual(phone.yields, 0)
+        XCTAssertEqual(phone.time("b"), 200)
+    }
+
     func testPlayingIsReportedSparingly() {
         open("a", on: &mac)
         mac.activity = .playing(rate: 2)

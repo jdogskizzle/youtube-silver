@@ -15,6 +15,8 @@ struct PlaybackState {
     var rate = 1.0
     /// The picture's actual height, such as 720. Zero until known.
     var height = 0
+    /// How often the page has loaded a video so far.
+    var loads = 0
 }
 
 /// Kept apart from `Player` because it changes several times a second, and
@@ -43,6 +45,7 @@ final class Player: ObservableObject {
     @Published private(set) var error: String?
     /// Set when the video was too slow to start: where to go on if it still does.
     private var lateStart: Double?
+    private var positions = PositionGuard()
     @Published private(set) var qualities: [Quality] = []
     @Published private(set) var captionTracks: [CaptionTrack] = []
     @Published private(set) var captionLanguages: [CaptionLanguage] = []
@@ -277,12 +280,18 @@ final class Player: ObservableObject {
         if outcome.list != list { list = outcome.list }
         if outcome.yields {
             let device = list.current.flatMap { sync.tabs[$0.video.id] }?.watch.device.name
+            page.record(.position, detail: "\(device ?? "another device") took over at \(Int(list.current?.time ?? 0)), "
+                + "here \(Int(playback.state.time))")
             stopAndPark()
             page.show("Continuing on your \(device ?? "other device")")
         } else if list.currentID != current {
             if current == nil { park() } else { stopAndPark() }
             isExpanded = false
         } else if isParked, let tab = list.current, playback.state.time != tab.time {
+            if tab.time < 5, playback.state.time > 10 {
+                let device = sync.tabs[tab.video.id]?.watch.device.name ?? "another device"
+                page.record(.position, detail: "\(device) went from \(Int(playback.state.time)) to \(Int(tab.time))")
+            }
             playback.state.time = tab.time
             playback.state.duration = tab.duration
         }
@@ -337,7 +346,9 @@ final class Player: ObservableObject {
                 if Task.isCancelled || error is CancellationError { return }
                 isStarting = false
                 self.error = error.localizedDescription
-                if (error as? PageError)?.mayStillStart == true { lateStart = tab.resumeTime > 0 ? 0 : last }
+                if (error as? PageError)?.mayStillStart == true {
+                    lateStart = tab.resumeTime > 0 ? tab.resumeTime : last
+                }
                 page.record(.error, detail: "Playback: \(error.localizedDescription)")
             }
         }
@@ -377,6 +388,7 @@ final class Player: ObservableObject {
         [startTask, segmentTask, skipTask, noticeTask].forEach { $0?.cancel() }
         error = nil
         lateStart = nil
+        positions = PositionGuard()
         qualities = []
         chosenHeight = nil
         captionTracks = []
@@ -438,10 +450,28 @@ final class Player: ObservableObject {
 
     private func update(_ state: PlaybackState) {
         guard video != nil, !isStarting, !isParked else { return }
+        // A video that did not start is at zero, which is not how far it was watched.
+        if error != nil {
+            guard lateStart != nil, !state.isPaused, !state.isBuffering, state.time > 0 else { return }
+            playback.state = state
+            return recover(at: state.time)
+        }
+        var state = state
+        let verdict = positions.check(time: state.time, isWaiting: state.isPaused || state.isBuffering, loads: state.loads,
+                                      last: playback.state.time, duration: playback.state.duration)
+        switch verdict {
+        case .fine: break
+        case .hold(let place), .seek(let place):
+            if case .seek = verdict {
+                page.control("seek", place)
+                page.record(.position, detail: "loaded again at \(Int(state.time)), back to \(Int(place))")
+            }
+            state.time = place
+            if state.duration <= 0 { state.duration = playback.state.duration }
+        }
         let hasSwitched = state.isPaused != playback.state.isPaused || isUnreported
         isUnreported = false
         playback.state = state
-        if lateStart != nil, !state.isPaused, !state.isBuffering, state.time > 0 { recover(at: state.time) }
         if hasSwitched || Date().timeIntervalSince(lastSave) > 5 { saveProgress() }
         if state.isEnded { finishedSegments = [] }
         if !state.isPaused { checkSegments(at: state.time) }
@@ -457,6 +487,7 @@ final class Player: ObservableObject {
     func seek(to time: Double) {
         let target = max(0, min(time, playback.state.duration))
         playback.state.time = target
+        positions.moved()
         page.control("seek", target)
     }
 
