@@ -135,6 +135,7 @@ struct QueueView: View {
                         // The list has no rows to scroll to until it is drawn.
                         DispatchQueue.main.async { scroll.scrollTo(current, anchor: .top) }
                     }
+                    .onChange(of: current) { video in withAnimation { scroll.scrollTo(video, anchor: .top) } }
                 }
             }
         } else {

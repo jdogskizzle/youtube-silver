@@ -95,6 +95,7 @@ private struct WatchPage: View {
     private enum Side { case queue, comments, related }
     /// Nil until chosen, which shows the playlist if there is one.
     @State private var chosen: Side?
+    @State private var showsQueue = false
 
     var body: some View {
         HStack(spacing: 0) {
@@ -102,7 +103,7 @@ private struct WatchPage: View {
                 if layout.sideWidth > 0 {
                     ScrollView { WatchInfoView(onShowComments: nil).padding(6) }
                 } else {
-                    WatchDetails()
+                    WatchDetails(showsQueue: $showsQueue)
                 }
             }
             .padding(.top, layout.video.height)

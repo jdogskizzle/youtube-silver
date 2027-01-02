@@ -51,6 +51,30 @@ final class SilverUITests: XCTestCase {
         XCTAssertTrue(isOpen, "The whole playlist should open")
     }
 
+    /// Needs nothing to play, so it also works where YouTube refuses.
+    func testWholePlaylist() {
+        XCTAssertTrue(app.tabBars.buttons["Search"].waitForExistence(timeout: 40))
+        search(PlaylistCheck.link)
+        let rows = app.buttons.matching(identifier: "video")
+        XCTAssertTrue(rows.firstMatch.waitForExistence(timeout: 40))
+        touch(rows.firstMatch)
+        let bar = app.buttons["queue"].firstMatch
+        XCTAssertTrue(bar.waitForExistence(timeout: 40), "What comes next should show under the video")
+        touch(bar)
+        let close = app.buttons["Close playlist"]
+        XCTAssertTrue(close.waitForExistence(timeout: 20), "The whole playlist should open")
+        let second = app.descendants(matching: .any).matching(identifier: "playlist-video").element(boundBy: 1)
+        XCTAssertTrue(second.waitForExistence(timeout: 10))
+        touch(second)
+        sleep(6)
+        XCTAssertTrue(close.exists, "The playlist should stay open when the video changes")
+        capture("playlist after choosing")
+        touch(close)
+        XCTAssertTrue(bar.waitForExistence(timeout: 20))
+        capture("second video")
+        XCTAssertNotEqual(app.staticTexts["watch-title"].label, "Rick Astley - Never Gonna Give You Up (Official Music Video)")
+    }
+
     func testWatchingAndTabs() {
         XCTAssertTrue(app.buttons["Sign in"].waitForExistence(timeout: 40), "Home should offer sign-in")
         search("rick astley never gonna give you up official")

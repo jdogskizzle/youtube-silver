@@ -11,6 +11,7 @@ enum MiniPlayer {
 struct PlayerPanel: View {
     @EnvironmentObject private var page: YouTubePage
     @EnvironmentObject private var player: Player
+    @State private var showsQueue = false
 
     var body: some View {
         GeometryReader { geometry in
@@ -40,8 +41,8 @@ struct PlayerPanel: View {
                     if !expanded { MiniBar(playback: player.playback) }
                 }
                 if expanded && !fullScreen {
-                    // Starts afresh for each video.
-                    WatchDetails().id(player.video?.id)
+                    // Starts afresh for each video, but for the open playlist.
+                    WatchDetails(showsQueue: $showsQueue).id(player.video?.id)
                     TabStrip()
                 }
             }

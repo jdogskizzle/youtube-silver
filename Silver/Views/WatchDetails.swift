@@ -4,11 +4,12 @@ import SwiftUI
 struct WatchDetails: View {
     @EnvironmentObject private var player: Player
     @State private var showsComments = false
-    @State private var showsQueue = false
+    /// Kept outside, so the playlist stays open from one video to the next.
+    @Binding var showsQueue: Bool
 
     var body: some View {
         VStack(spacing: 0) {
-            if showsQueue {
+            if showsQueue, player.list.current?.playlist != nil {
                 QueueView { showsQueue = false }
             } else if showsComments, let video = player.video, let token = player.info?.commentsToken {
                 CommentsView(videoID: video.id, token: token, count: player.info?.commentCount) {
