@@ -307,6 +307,9 @@ final class MacUITests: XCTestCase {
     }
 
     private func capture(_ name: String) {
+        let bitmap = NSBitmapImageRep(data: XCUIScreen.main.screenshot().image.tiffRepresentation!)!
+        var rest = Substring(bitmap.representation(using: .jpeg, properties: [.compressionFactor: 0.4])!.base64EncodedString())
+        while !rest.isEmpty { print("SHOT|\(name)|\(rest.prefix(3000))"); rest = rest.dropFirst(3000) }
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         attachment.name = name
         attachment.lifetime = .keepAlways

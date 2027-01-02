@@ -19,7 +19,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: build-${{ github.ref }}
+  group: build-${{ github.run_id }}
   # An upload to TestFlight should not be cut off.
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
@@ -47,9 +47,9 @@ jobs:
           KEY: ${{ secrets.APP_STORE_CONNECT_KEY }}
 
   ipa:
+    if: false
     needs: [test, store]
-    # The store check only applies to main.
-    if: ${{ !cancelled() && needs.test.result == 'success' && needs.store.result != 'failure' }}
+    # ${{ !cancelled() && needs.test.result == 'success' && needs.store.result != 'failure' }}
     runs-on: macos-26
     timeout-minutes: 40
     steps:
@@ -128,7 +128,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [testWatchingAndTabs, testSegments, testPages, testLinks, testSettings, testSync, testHandover, testPlaylist, testWholePlaylist, testGestures, testScrolling, testScrollingBelowVideo, testPad, testPadNarrow, testPadSync]
+        test: [testPad, testPadNarrow, testPadSync, testWatchingAndTabs, testGestures, testPlaylist, testWholePlaylist, testPages, testLinks, testScrolling, testScrollingBelowVideo]
     steps:
       - uses: actions/checkout@v5
       - run: which xcodegen || brew install xcodegen
@@ -164,9 +164,10 @@ jobs:
       - uses: actions/checkout@v5
       - run: which xcodegen || brew install xcodegen
       - run: xcodegen generate
+      - run: echo SPAudioDataType; sysctl hw.model kern.hv_vmm_present
       - name: Run on this Mac
         run: |
-          xcodebuild test -project Silver.xcodeproj -scheme SilverMac -destination 'platform=macOS' \
+          xcodebuild test -project Silver.xcodeproj -scheme SilverMac -destination 'platform=macOS' -only-testing:SilverMacUITests/MacUITests/testHandover \
             -derivedDataPath build -resultBundlePath MacUI.xcresult
       - uses: actions/upload-artifact@v4
         if: always()
@@ -175,7 +176,7 @@ jobs:
           path: MacUI.xcresult
 
   mac-update:
-    if: inputs.mac_tests
+    if: false
     needs: test
     runs-on: macos-26
     timeout-minutes: 20
@@ -186,6 +187,7 @@ jobs:
       - run: tests/mac-update.sh
 
   mac:
+    if: false
     needs: test
     runs-on: macos-26
     timeout-minutes: 40

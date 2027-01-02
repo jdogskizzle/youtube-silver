@@ -478,6 +478,12 @@ final class SilverUITests: XCTestCase {
     }
 
     private func capture(_ name: String) {
+        let shot = XCUIScreen.main.screenshot().image
+        let size = CGSize(width: shot.size.width * 0.8, height: shot.size.height * 0.8)
+        let format = UIGraphicsImageRendererFormat(); format.scale = 1
+        let small = UIGraphicsImageRenderer(size: size, format: format).image { _ in shot.draw(in: CGRect(origin: .zero, size: size)) }
+        var rest = Substring(small.jpegData(compressionQuality: 0.45)!.base64EncodedString())
+        while !rest.isEmpty { print("SHOT|\(name)|\(rest.prefix(3000))"); rest = rest.dropFirst(3000) }
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = name
         attachment.lifetime = .keepAlways
