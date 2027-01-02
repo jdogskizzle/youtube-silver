@@ -2,20 +2,20 @@ import SwiftUI
 
 struct SearchView: View {
     @State private var text = ""
-    @State private var query = ""
     @EnvironmentObject private var router: Router
 
     var body: some View {
         Group {
-            if query.isEmpty {
+            if router.query.isEmpty {
                 Text("Search YouTube").foregroundColor(.secondary)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                FeedView(source: .search(query))
+                FeedView(source: .search(router.query))
             }
         }
         .pageTitle("Search")
         .searchable(text: $text, placement: .navigationBarDrawer(displayMode: .always))
-        .onSubmit(of: .search) { if !router.openLink(text.trimmingCharacters(in: .whitespacesAndNewlines)) { query = text } }
+        .onSubmit(of: .search) { router.search(text) }
+        .onAppear { if text.isEmpty { text = router.query } }
     }
 }

@@ -483,4 +483,150 @@ final class SilverUITests: XCTestCase {
         attachment.lifetime = .keepAlways
         add(attachment)
     }
+
+    // MARK: iPad
+
+    private var fillsWindow: Bool {
+        let window = app.windows.firstMatch.frame, video = app.webViews.firstMatch.frame
+        return abs(video.width - window.width) < 1 && abs(video.height - window.height) < 1
+    }
+
+    private func searchOnPad(_ text: String) {
+        let field = app.textFields["search"]
+        XCTAssertTrue(field.waitForExistence(timeout: 40), "The sidebar should be there")
+        field.tap()
+        field.typeText(text + "\n")
+    }
+
+    /// The sidebar, columns, the video's page, full screen and the keyboard.
+    func testPad() {
+        XCUIDevice.shared.orientation = .landscapeLeft
+        app.terminate()
+        app.launchArguments += ["-controlsSeconds", "20"]
+        app.launch()
+        searchOnPad("linus tech tips")
+        let videos = app.buttons.matching(identifier: "video")
+        XCTAssertTrue(videos.firstMatch.waitForExistence(timeout: 40))
+        sleep(3)
+        capture("pad search")
+        XCTAssertEqual(videos.element(boundBy: 0).frame.minY, videos.element(boundBy: 1).frame.minY, accuracy: 1,
+                       "Videos should stand side by side")
+        let second = videos.element(boundBy: 1).label
+        videos.element(boundBy: 1).press(forDuration: 1.5)
+        XCTAssertTrue(app.buttons["Open in background tab"].waitForExistence(timeout: 5))
+        capture("pad menu")
+        app.buttons["Open in background tab"].tap()
+        let open = app.buttons.matching(identifier: "open-video")
+        XCTAssertTrue(open.firstMatch.waitForExistence(timeout: 10))
+        XCTAssertEqual(open.firstMatch.label, second, "The one that was pressed should open")
+        XCUIDevice.shared.orientation = .portrait
+        sleep(2)
+        capture("pad portrait")
+        XCUIDevice.shared.orientation = .landscapeLeft
+        sleep(2)
+
+        searchOnPad("https://youtu.be/dQw4w9WgXcQ")
+        XCTAssertTrue(app.staticTexts["watch-title"].waitForExistence(timeout: 20))
+        XCTAssertEqual(open.count, 2)
+        let error = app.staticTexts["player-error"], position = app.sliders["Position"]
+        let settled = expectation(for: NSPredicate { _, _ in error.exists || position.exists }, evaluatedWith: nil)
+        wait(for: [settled], timeout: 45)
+        print("PLAYBACK RESULT:", error.exists ? "refused: \(error.label)" : "playing")
+        XCTAssertTrue(app.staticTexts.matching(identifier: "comment").firstMatch.waitForExistence(timeout: 30),
+                      "Comments should show beside the video")
+        capture("pad watch")
+        XCTAssertFalse(fillsWindow, "Holding it sideways should not fill the screen")
+        XCUIDevice.shared.orientation = .portrait
+        sleep(2)
+        capture("pad watch portrait")
+        XCUIDevice.shared.orientation = .landscapeLeft
+        sleep(2)
+
+        app.typeKey("f", modifierFlags: [])
+        sleep(2)
+        let byKey = fillsWindow
+        capture("pad full screen")
+        app.typeKey(.escape, modifierFlags: [])
+        sleep(2)
+        let leftByKey = !fillsWindow
+        var times: [String] = []
+        if !error.exists {
+            app.typeKey("5", modifierFlags: [])
+            sleep(2)
+            app.typeKey(" ", modifierFlags: [])
+            sleep(2)
+            func time() { times.append(position.exists ? "\(position.value ?? "-")" : "hidden") }
+            time()
+            app.typeKey(.rightArrow, modifierFlags: [])
+            sleep(2)
+            time()
+            app.typeKey(.leftArrow, modifierFlags: [])
+            app.typeKey(.leftArrow, modifierFlags: [])
+            sleep(2)
+            time()
+        }
+        print("READING keys: f", byKey, "escape", leftByKey, "times", times)
+
+        let video = app.webViews.firstMatch
+        func drag(_ from: CGFloat, _ to: CGFloat) {
+            video.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: from))
+                .press(forDuration: 0.05, thenDragTo: video.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: to)))
+            sleep(2)
+        }
+        drag(0.75, 0.2)
+        XCTAssertTrue(fillsWindow, "Swiping up should fill the screen")
+        drag(0.3, 0.7)
+        XCTAssertFalse(fillsWindow, "Swiping down should leave full screen")
+        drag(0.3, 0.8)
+        XCTAssertTrue(app.buttons["Close video"].waitForExistence(timeout: 5), "It should shrink to the corner")
+        capture("pad corner")
+        app.buttons["Hide sidebar"].tap()
+        sleep(2)
+        capture("pad without sidebar")
+        app.buttons["Show sidebar"].firstMatch.tap()
+        XCTAssertTrue(app.textFields["search"].waitForExistence(timeout: 5))
+        for name in ["Subscriptions", "Library", "Home"] {
+            app.buttons.matching(identifier: "page").matching(NSPredicate(format: "label == %@", name)).firstMatch.tap()
+            XCTAssertTrue(app.navigationBars[name].waitForExistence(timeout: 5))
+        }
+        app.buttons["Close video"].tap()
+        XCTAssertTrue(byKey && leftByKey, "F and Escape should work")
+        if times.count == 3, !times.contains("hidden") { XCTAssertEqual(Set(times).count, 3, "The arrows should move: \(times)") }
+    }
+
+    /// Becomes as narrow as an iPhone and back while a video plays.
+    func testPadNarrow() {
+        XCUIDevice.shared.orientation = .landscapeLeft
+        app.terminate()
+        app.launchArguments += ["-squeezes", "-controlsSeconds", "20"]
+        app.launch()
+        searchOnPad("https://youtu.be/dQw4w9WgXcQ?t=40")
+        XCTAssertTrue(app.staticTexts["watch-title"].waitForExistence(timeout: 20))
+        let error = app.staticTexts["player-error"], position = app.sliders["Position"]
+        let settled = expectation(for: NSPredicate { _, _ in error.exists || position.exists }, evaluatedWith: nil)
+        wait(for: [settled], timeout: 45)
+        sleep(4)
+        capture("before narrow")
+        app.buttons["Squeeze"].tap()
+        XCTAssertTrue(app.buttons["Browse videos"].waitForExistence(timeout: 10), "It should look as on the iPhone")
+        sleep(4)
+        capture("narrow")
+        app.buttons["Browse videos"].tap()
+        XCTAssertTrue(app.tabBars.buttons["Search"].waitForExistence(timeout: 5))
+        sleep(2)
+        capture("narrow browsing")
+        app.buttons["Squeeze"].tap()
+        XCTAssertTrue(app.textFields["search"].waitForExistence(timeout: 10))
+        sleep(4)
+        capture("wide again")
+        app.buttons.matching(identifier: "open-video").firstMatch.tap()
+        sleep(4)
+        capture("wide watching")
+        print("READING narrow:", error.exists ? "refused" : "position \(position.exists ? "\(position.value ?? "-")" : "hidden")")
+    }
+
+    func testPadSync() throws {
+        app.terminate()
+        try OtherDevice(name: "Mac").check(app, capture: capture)
+    }
 }

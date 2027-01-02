@@ -10,6 +10,23 @@ extension EnvironmentValues {
     }
 }
 
+private struct WideKey: EnvironmentKey {
+    #if os(macOS)
+    static let defaultValue = true
+    #else
+    static let defaultValue = false
+    #endif
+}
+
+extension EnvironmentValues {
+    /// Whether there is room for several columns, as on the Mac and most of the
+    /// time on the iPad.
+    var isWide: Bool {
+        get { self[WideKey.self] }
+        set { self[WideKey.self] = newValue }
+    }
+}
+
 /// A video on a single line, with its thumbnail on the left.
 struct CompactVideoRow: View {
     let video: Video
@@ -24,6 +41,7 @@ struct CompactVideoRow: View {
     var onOpen: (() -> Void)?
     @EnvironmentObject private var player: Player
     @Environment(\.playlist) private var playlist
+    @Environment(\.isWide) private var isWide
 
     var body: some View {
         WithFace(video: video) { details in
@@ -42,7 +60,7 @@ struct CompactVideoRow: View {
                             .frame(width: thumbnailWidth)
                             .clipShape(RoundedRectangle(cornerRadius: 6))
                         VStack(alignment: .leading, spacing: 3) {
-                            VideoTitle(video: video).font(titleFont).lineLimit(Self.titleLines)
+                            VideoTitle(video: video).font(titleFont).lineLimit(titleLines)
                                 .fixedSize(horizontal: false, vertical: true)
                             Group {
                                 if showsMenu {
@@ -80,17 +98,15 @@ struct CompactVideoRow: View {
         }
     }
 
+    private var titleLines: Int { isWide ? 4 : 2 }
+    /// A row as wide as the page looks empty with its text in a corner.
+    private var textAlignment: VerticalAlignment { isWide && showsMenu ? .center : .top }
     #if os(macOS)
-    private static let titleLines = 4
     private var titleFont: Font { .system(size: showsMenu ? 14 : 12.5, weight: .semibold) }
     private var detailFont: Font { .system(size: showsMenu ? 12 : 11) }
-    /// A row as wide as the page looks empty with its text in a corner.
-    private var textAlignment: VerticalAlignment { showsMenu ? .center : .top }
     #else
-    private static let titleLines = 2
-    private var titleFont: Font { .subheadline.weight(.medium) }
+    private var titleFont: Font { isWide && !showsMenu ? .footnote.weight(.semibold) : .subheadline.weight(.medium) }
     private var detailFont: Font { .caption }
-    private let textAlignment = VerticalAlignment.top
     #endif
 
     private func open() {
@@ -102,12 +118,7 @@ struct CompactVideoRow: View {
 
 /// The playlist that the current tab goes through, with what comes next.
 struct QueueView: View {
-    #if os(macOS)
-    private static let isNarrow = true // It stands beside the video.
-    #else
-    private static let isNarrow = false
-    #endif
-    /// Nil where it is always in view.
+    /// Nil where it is always in view, in a narrow column beside the video.
     let onClose: (() -> Void)?
     @EnvironmentObject private var player: Player
     @EnvironmentObject private var router: Router
@@ -121,8 +132,8 @@ struct QueueView: View {
                     RowList {
                         ForEach(Array(queue.videos.enumerated()), id: \.element.id) { index, video in
                             CompactVideoRow(video: video, number: index + 1, isCurrent: video.id == current,
-                                            thumbnailWidth: 120, isTight: Self.isNarrow) { player.go(to: video) }
-                                .padding(.horizontal, Self.isNarrow ? 2 : 10).padding(.vertical, 6)
+                                            thumbnailWidth: 120, isTight: isNarrow) { player.go(to: video) }
+                                .padding(.horizontal, isNarrow ? 2 : 10).padding(.vertical, 6)
                                 .background(video.id == current ? Color(.secondarySystemFill) : .clear)
                                 .id(video.id)
                         }
@@ -149,6 +160,8 @@ struct QueueView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
     }
+
+    private var isNarrow: Bool { onClose == nil }
 
     private func heading(_ queue: PlaylistQueue, _ current: String) -> some View {
         HStack(spacing: 0) {

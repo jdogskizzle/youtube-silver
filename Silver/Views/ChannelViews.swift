@@ -159,7 +159,7 @@ struct ChannelsView: View {
             ForEach(shown) { channel in
                 ChannelRow(summary: channel).listRowInsets(EdgeInsets()).listRowSeparator(.hidden)
             }
-            Color.clear.frame(height: Platform.miniPlayerHeight).listRowSeparator(.hidden)
+            MiniPlayerSpace().listRowSeparator(.hidden)
         }
         .listStyle(.plain)
         .overlay {

@@ -8,7 +8,7 @@ import AppKit
 
 enum Platform {
     static let deviceName = "Mac"
-    static let miniPlayerHeight: CGFloat = 200
+    static let isPad = false
 
     /// Held while clicking to open something in the background, as in browsers.
     static var wantsBackground: Bool { NSEvent.modifierFlags.contains(.command) }
@@ -70,14 +70,15 @@ import AudioToolbox
 import UIKit
 
 enum Platform {
-    static let deviceName = "iPhone"
-    static let miniPlayerHeight: CGFloat = 64
+    static let isPad = UIDevice.current.userInterfaceIdiom == .pad
+    static let deviceName = isPad ? "iPad" : "iPhone"
     static let wantsBackground = false
 
     static func open(_ url: URL) { UIApplication.shared.open(url) }
     static func playSkipSound() { AudioServicesPlaySystemSound(1057) }
 
-    /// The video fills the screen whenever the phone's display is sideways.
+    /// The video fills the screen whenever the phone's display is sideways. The
+    /// iPad does not use this, as it is often sideways.
     @MainActor
     static func setFullScreen(_ isFullScreen: Bool) {
         if #available(iOS 16, *) {

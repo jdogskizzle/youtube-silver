@@ -36,7 +36,7 @@ final class Router: ObservableObject {
     @Published var sheet: Sheet?
     /// Counts requests to load the open pages again.
     @Published private(set) var reloads = 0
-    /// What the Mac's search page shows.
+    /// What the search page shows.
     @Published private(set) var query = ""
     @Published private(set) var tab = Tab.home
     @Published private(set) var paths: [Tab: [Route]] = [:]

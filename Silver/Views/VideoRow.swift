@@ -6,66 +6,63 @@ struct VideoRow: View {
     @EnvironmentObject private var router: Router
     @EnvironmentObject private var settings: SettingsStore
     @Environment(\.playlist) private var playlist
+    @Environment(\.isWide) private var isWide
 
     var body: some View {
         WithFace(video: video) { details in
             let title = details.face?.title ?? video.title
-            #if os(macOS)
-            tile(title, details)
-            #else
-            VStack(alignment: .leading, spacing: 10) {
-                Button(action: open) {
-                    VideoThumbnail(video: video, progress: video.progress)
-                }
-                .accessibilityLabel(title)
-                .accessibilityIdentifier("video")
-                .contextMenu { VideoActions(video: video, canSwap: details.canSwap, playlist: playlist) }
-                HStack(alignment: .top, spacing: 12) {
-                    if video.avatar != nil {
-                        Button { openChannel() } label: { Avatar(url: video.avatar, size: 36) }
-                            .accessibilityLabel(video.channelName ?? "Channel")
-                    }
-                    Button(action: open) {
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(title)
-                                .font(.subheadline.weight(.medium))
-                                .lineLimit(max(1, settings.values.deArrow.titleLines))
-                                .redacted(reason: details.face == nil ? .placeholder : [])
-                            Text(([video.channelName].compactMap { $0 } + video.details)
-                                .joined(separator: " · "))
-                                .font(.caption).foregroundColor(.secondary).lineLimit(1)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .contentShape(Rectangle())
-                    }
-                    .accessibilityHidden(true)
-                    if details.canSwap, settings.values.deArrow.showsSwapButtonInLists {
-                        SwapButton(video: video).labelStyle(.iconOnly)
-                            .foregroundColor(.secondary).frame(width: 28, height: 36)
-                    }
-                    Menu { VideoActions(video: video, canSwap: details.canSwap, playlist: playlist) } label: {
-                        Image(systemName: "ellipsis").rotationEffect(.degrees(90))
-                            .foregroundColor(.secondary)
-                            .frame(width: 32, height: 36)
-                    }
-                    .accessibilityLabel("More")
-                }
-                .padding(.horizontal, 12)
-            }
-            .padding(.bottom, 18)
-            #endif
+            if isWide { tile(title, details) } else { row(title, details) }
         }
         .buttonStyle(.plain)
     }
 
-    #if os(macOS)
+    private func row(_ title: String, _ details: FaceDetails) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Button(action: open) {
+                VideoThumbnail(video: video, progress: video.progress)
+            }
+            .accessibilityLabel(title)
+            .accessibilityIdentifier("video")
+            .contextMenu { VideoActions(video: video, canSwap: details.canSwap, playlist: playlist) }
+            HStack(alignment: .top, spacing: 12) {
+                if video.avatar != nil {
+                    Button { openChannel() } label: { Avatar(url: video.avatar, size: 36) }
+                        .accessibilityLabel(video.channelName ?? "Channel")
+                }
+                Button(action: open) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(title)
+                            .font(.subheadline.weight(.medium))
+                            .lineLimit(max(1, settings.values.deArrow.titleLines))
+                            .redacted(reason: details.face == nil ? .placeholder : [])
+                        Text(([video.channelName].compactMap { $0 } + video.details)
+                            .joined(separator: " · "))
+                            .font(.caption).foregroundColor(.secondary).lineLimit(1)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
+                }
+                .accessibilityHidden(true)
+                if details.canSwap, settings.values.deArrow.showsSwapButtonInLists {
+                    SwapButton(video: video).labelStyle(.iconOnly)
+                        .foregroundColor(.secondary).frame(width: 28, height: 36)
+                }
+                Menu { VideoActions(video: video, canSwap: details.canSwap, playlist: playlist) } label: {
+                    Image(systemName: "ellipsis").rotationEffect(.degrees(90))
+                        .foregroundColor(.secondary)
+                        .frame(width: 32, height: 36)
+                }
+                .accessibilityLabel("More")
+            }
+            .padding(.horizontal, 12)
+        }
+        .padding(.bottom, 18)
+    }
+
     /// The title gets the whole width. The buttons share the lines below it.
     private func tile(_ title: String, _ details: FaceDetails) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Button(action: open) {
-                VideoThumbnail(video: video, progress: video.progress)
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
-            }
+            picture(details)
             .accessibilityLabel(title)
             .accessibilityIdentifier("video")
             Button(action: open) {
@@ -98,20 +95,39 @@ struct VideoRow: View {
                 Spacer(minLength: 0)
                 if details.canSwap, settings.values.deArrow.showsSwapButtonInLists {
                     SwapButton(video: video).labelStyle(.iconOnly)
-                        .foregroundColor(.secondary).frame(width: 24, height: 28)
+                        .foregroundColor(.secondary).frame(width: Self.buttonWidth, height: 32)
                 }
                 Menu { VideoActions(video: video, canSwap: details.canSwap, playlist: playlist) } label: {
                     Image(systemName: "ellipsis").rotationEffect(.degrees(90))
                         .foregroundColor(.secondary)
-                        .frame(width: 24, height: 28).contentShape(Rectangle())
+                        .frame(width: Self.buttonWidth, height: 32).contentShape(Rectangle())
                 }
                 .accessibilityLabel("More")
             }
         }
         .padding(.bottom, 10)
+        #if os(macOS)
         .contextMenu { VideoActions(video: video, canSwap: details.canSwap, playlist: playlist) }
+        #endif
     }
-    #endif
+
+    private func picture(_ details: FaceDetails) -> some View {
+        let thumbnail = VideoThumbnail(video: video, progress: video.progress)
+            .clipShape(RoundedRectangle(cornerRadius: 10))
+            .contentShape(Rectangle())
+        #if os(macOS)
+        return Button(action: open) { thumbnail }
+        #else
+        // Opens the menu when held. A context menu would lift the whole row,
+        // with the videos next to this one.
+        return Menu { VideoActions(video: video, canSwap: details.canSwap, playlist: playlist) } label: {
+            thumbnail
+        } primaryAction: { open() }
+        #endif
+    }
+
+    /// Fingers need more room than a pointer.
+    private static let buttonWidth: CGFloat = Platform.isPad ? 32 : 24
 
     private func open() {
         if Platform.wantsBackground { player.openInBackground(video, in: playlist) }

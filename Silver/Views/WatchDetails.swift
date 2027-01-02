@@ -3,6 +3,7 @@ import SwiftUI
 /// Everything below the video on the watch screen.
 struct WatchDetails: View {
     @EnvironmentObject private var player: Player
+    @Environment(\.isWide) private var isWide
     @State private var showsComments = false
     /// Kept outside, so the playlist stays open from one video to the next.
     @Binding var showsQueue: Bool
@@ -19,7 +20,14 @@ struct WatchDetails: View {
                 QueueBar { showsQueue = true }
                 RowList {
                     WatchInfoView { showsComments = true }
-                    ForEach(player.info?.related ?? []) { VideoRow(video: $0) }
+                    ForEach(player.info?.related ?? []) { video in
+                        if Platform.isPad && isWide {
+                            CompactVideoRow(video: video, thumbnailWidth: 220, showsMenu: true)
+                                .padding(.horizontal, 12).padding(.vertical, 6)
+                        } else {
+                            VideoRow(video: video)
+                        }
+                    }
                     if let token = player.info?.relatedToken {
                         MoreRow { try await player.loadMoreRelated() }.id(token)
                     }

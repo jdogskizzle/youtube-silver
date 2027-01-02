@@ -128,22 +128,25 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [testWatchingAndTabs, testSegments, testPages, testLinks, testSettings, testSync, testHandover, testPlaylist, testWholePlaylist, testGestures, testScrolling, testScrollingBelowVideo]
+        test: [testWatchingAndTabs, testSegments, testPages, testLinks, testSettings, testSync, testHandover, testPlaylist, testWholePlaylist, testGestures, testScrolling, testScrollingBelowVideo, testPad, testPadNarrow, testPadSync]
     steps:
       - uses: actions/checkout@v5
       - run: which xcodegen || brew install xcodegen
       - run: xcodegen generate
       - name: Start the simulator, which can take a while to be listed
         run: |
+          case "${{ matrix.test }}" in testPad*) name="iPad Air 11-inch (" ;; *) name="iPhone 17 (" ;; esac
           for _ in $(seq 30); do
-            xcrun simctl list devices available | grep -q "iPhone 17 (" && break
+            id=$(xcrun simctl list devices available | grep -F "$name" | grep -oE '[0-9A-F-]{36}' | head -1) || true
+            [ -n "$id" ] && break
             sleep 4
           done
-          xcrun simctl bootstatus "iPhone 17" -b
+          echo "SIMULATOR=$id" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$id" -b
       - name: Run in simulator
         run: |
           xcodebuild test -project Silver.xcodeproj -scheme Silver \
-            -destination 'platform=iOS Simulator,name=iPhone 17' \
+            -destination "platform=iOS Simulator,id=$SIMULATOR" \
             -only-testing:SilverUITests/SilverUITests/${{ matrix.test }} \
             -derivedDataPath build -resultBundlePath UI.xcresult CODE_SIGNING_ALLOWED=NO
       - uses: actions/upload-artifact@v4

@@ -133,7 +133,7 @@ final class WindowState: ObservableObject {
         guard modifiers.isEmpty, let window = event.window, window == NSApp.mainWindow,
               window.attachedSheet == nil, !(window.firstResponder is NSText),
               player.video != nil else { return false }
-        let time = player.playback.state.time, duration = player.playback.state.duration
+        let time = player.playback.state.time
         switch event.keyCode {
         case 49: player.togglePlay()
         case 53:
@@ -143,20 +143,12 @@ final class WindowState: ObservableObject {
         case 125 where player.isExpanded: player.volume = max(0, player.volume - 0.05)
         case 126 where player.isExpanded: player.volume = min(1, player.volume + 0.05)
         default:
-            switch event.charactersIgnoringModifiers?.lowercased() {
-            case "k": player.togglePlay()
-            case "j": player.skip(-1)
-            case "l": player.skip(1)
-            case "m": player.toggleMute()
-            case "c": player.toggleCaptions()
-            case "f":
+            let key = event.charactersIgnoringModifiers?.lowercased() ?? ""
+            if key == "f" {
                 player.isExpanded = true
                 toggleFullScreen()
-            case "<": player.setRate(max(0.25, player.playback.state.rate - 0.25))
-            case ">": player.setRate(min(2, player.playback.state.rate + 0.25))
-            case let key? where duration > 0 && key.count == 1 && Int(key) != nil:
-                player.seek(to: duration * Double(Int(key)!) / 10)
-            default: return false
+            } else if !player.press(key) {
+                return false
             }
         }
         keyPresses += 1

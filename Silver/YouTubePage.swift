@@ -90,6 +90,7 @@ final class YouTubePage: NSObject, ObservableObject {
         webView.customUserAgent = Self.phoneBrowser
         webView.underPageBackgroundColor = .black
         #else
+        if Platform.isPad { webView.customUserAgent = Self.phoneBrowser }
         webView.isUserInteractionEnabled = false // Native controls sit on top.
         webView.isOpaque = false
         webView.backgroundColor = .black
@@ -112,6 +113,7 @@ final class YouTubePage: NSObject, ObservableObject {
         config.preferences.setValue(true, forKey: "allowsPictureInPictureMediaPlayback")
         #else
         config.allowsInlineMediaPlayback = true
+        config.defaultWebpagePreferences.preferredContentMode = .mobile // The iPad asks for desktop sites.
         config.allowsPictureInPictureMediaPlayback = true
         let version = UIDevice.current.systemVersion
             .split(separator: ".").prefix(2).joined(separator: ".")
@@ -121,7 +123,7 @@ final class YouTubePage: NSObject, ObservableObject {
     }
 
     /// Asks for YouTube's mobile site, which is the one this app understands.
-    /// Desktop browsers are sent to the other.
+    /// Desktop browsers are sent to the other, and tablets may be.
     private static let phoneBrowser = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) "
         + "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1"
 

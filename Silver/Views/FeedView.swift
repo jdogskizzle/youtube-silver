@@ -50,17 +50,18 @@ final class FeedModel: ObservableObject {
 /// them. The header, if any, scrolls along at the top.
 struct FeedView<Header: View>: View {
     let source: FeedSource
-    /// Lists the videos one per line with their places, on the Mac.
+    /// Lists the videos one per line with their places, where the screen is wide.
     var isNumbered = false
     var onLoad: (FeedPage) -> Void = { _ in }
     @ViewBuilder let header: () -> Header
+    @Environment(\.isWide) private var isWide
     @StateObject private var model = FeedModel()
     @EnvironmentObject private var page: YouTubePage
     @EnvironmentObject private var player: Player
     @EnvironmentObject private var router: Router
 
     var body: some View {
-        content
+        Group { if isWide { grid } else { list } }
             .overlay { if !hasHeader { placeholder } }
             .refreshable { await reload() }
             .task(id: "\(source)-\(page.session)-\(router.reloads)") {
@@ -71,10 +72,9 @@ struct FeedView<Header: View>: View {
 
     private func reload() async { await model.load(source, from: page, onLoad: onLoad) }
 
-    #if os(macOS)
     /// Fits as many columns as the window has room for. The list's rows are made
     /// here because a lazy grid within a lazy stack can freeze, see `RowList`.
-    private var content: some View {
+    private var grid: some View {
         GeometryReader { space in
             let columns = Self.columns(in: space.size.width - 2 * Self.gap)
             RowList {
@@ -104,7 +104,7 @@ struct FeedView<Header: View>: View {
                     }
                 }
                 more
-                if player.video != nil { Color.clear.frame(height: Platform.miniPlayerHeight) }
+                if player.video != nil { MiniPlayerSpace() }
             }
         }
     }
@@ -121,9 +121,13 @@ struct FeedView<Header: View>: View {
 
     private static var gap: CGFloat { 14 }
 
-    private static func columns(in width: CGFloat) -> Int { max(1, Int((width + gap) / (330 + gap))) }
-    #else
-    private var content: some View {
+    private static func columns(in width: CGFloat) -> Int {
+        // An iPad held upright has room for two smaller ones.
+        let least: CGFloat = !Platform.isPad ? 330 : width < 700 ? 235 : 280
+        return max(1, Int((width + gap) / (least + gap)))
+    }
+
+    private var list: some View {
         List {
             Group {
                 if hasHeader {
@@ -132,14 +136,13 @@ struct FeedView<Header: View>: View {
                 }
                 ForEach(model.items, content: row)
                 more
-                if player.video != nil { Color.clear.frame(height: Platform.miniPlayerHeight) }
+                if player.video != nil { MiniPlayerSpace() }
             }
             .listRowInsets(EdgeInsets())
             .listRowSeparator(.hidden)
         }
         .listStyle(.plain)
     }
-    #endif
 
     @ViewBuilder
     private var more: some View {

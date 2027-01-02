@@ -73,7 +73,9 @@ struct CommentsView: View {
                 }
             }
             .foregroundColor(.primary)
+            .frame(minHeight: 32)
             .padding(.leading, 12)
+            .padding(.trailing, onClose == nil ? 12 : 0)
             Divider()
             RowList {
                 Group {

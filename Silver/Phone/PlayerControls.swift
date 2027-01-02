@@ -5,6 +5,9 @@ struct PlayerControls: View {
     let isFullScreen: Bool
     /// Space to keep clear of the notch and home bar.
     let insets: EdgeInsets
+    let setFullScreen: (Bool) -> Void
+    /// Nil where the sidebar is in view or there is none.
+    var showSidebar: (() -> Void)?
     @EnvironmentObject private var player: Player
     @EnvironmentObject private var router: Router
     @EnvironmentObject private var settings: SettingsStore
@@ -53,6 +56,7 @@ struct PlayerControls: View {
                     Spacer()
                     if isPlayable { bottomBar }
                 }
+                .padding(.top, insets.top)
                 .padding(.leading, max(8, insets.leading))
                 .padding(.trailing, max(8, insets.trailing))
                 .padding(.bottom, insets.bottom / 2)
@@ -167,6 +171,7 @@ struct PlayerControls: View {
         HStack {
             if !isFullScreen {
                 icon("chevron.down", "Minimize", size: 17) { player.isExpanded = false }
+                if let show = showSidebar { icon("sidebar.left", "Show sidebar", size: 17, action: show) }
             }
             Spacer()
             if settings.values.sponsorBlock.keepsHighlightButton, isPlayable,
@@ -202,7 +207,7 @@ struct PlayerControls: View {
                 icon(isFullScreen ? "arrow.down.right.and.arrow.up.left"
                         : "arrow.up.left.and.arrow.down.right",
                      isFullScreen ? "Exit full screen" : "Full screen", size: 15) {
-                    Platform.setFullScreen(!isFullScreen)
+                    setFullScreen(!isFullScreen)
                 }
             }
             .frame(height: 34)

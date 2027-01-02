@@ -20,7 +20,7 @@ struct LibraryView: View {
                     ForEach([Playlist.watchLater, .liked] + playlists) { PlaylistRow(playlist: $0) }
                     if isLoading { ProgressView().frame(maxWidth: .infinity).padding() }
                     if let error = error { Text(error).foregroundColor(.secondary).padding(12) }
-                    if player.video != nil { Color.clear.frame(height: Platform.miniPlayerHeight) }
+                    if player.video != nil { MiniPlayerSpace() }
                 }
                 .listRowInsets(EdgeInsets())
                 .listRowSeparator(.hidden)

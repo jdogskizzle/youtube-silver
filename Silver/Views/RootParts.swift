@@ -1,6 +1,6 @@
 import SwiftUI
 
-// Pieces that the iPhone's and the Mac's main screens have in common.
+// Pieces that the main screens of all devices have in common.
 
 struct SheetContent: View {
     let sheet: Router.Sheet
@@ -19,6 +19,13 @@ struct SheetContent: View {
             #endif
         }
     }
+}
+
+/// Ends a list, so that the small player does not cover the last of it.
+struct MiniPlayerSpace: View {
+    @Environment(\.isWide) private var isWide
+
+    var body: some View { Color.clear.frame(height: isWide ? 200 : 64) }
 }
 
 struct Toast: View {
@@ -43,27 +50,31 @@ struct Toast: View {
 
 /// Offers to pick up what another device is playing.
 struct ContinueBanner: View {
+    private static let icons = ["Mac": "laptopcomputer", "iPad": "ipad"]
+    @Environment(\.isWide) private var isWide
     @EnvironmentObject private var cloud: CloudSync
 
     var body: some View {
         if let tab = cloud.elsewhere {
             HStack(spacing: 10) {
-                Image(systemName: tab.watch.device.name == "Mac" ? "laptopcomputer" : "iphone")
+                Image(systemName: Self.icons[tab.watch.device.name] ?? "iphone")
                     .foregroundColor(.secondary)
                 VStack(alignment: .leading, spacing: 1) {
                     Text("Playing on your \(tab.watch.device.name)").foregroundColor(.secondary)
                     VideoTitle(video: tab.video).font(.caption.weight(.medium))
-                    #if os(macOS)
-                    Button("Continue here") { cloud.continueHere() }.controlSize(.small).padding(.top, 3)
-                    #endif
+                    // Beside the title it would take up most of a sidebar.
+                    if isWide {
+                        Button("Continue here") { cloud.continueHere() }.controlSize(Platform.isPad ? .regular : .small)
+                            .buttonStyle(.bordered).padding(.top, 3)
+                    }
                 }
                 .font(.caption)
                 .lineLimit(1)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                #if os(iOS)
-                Button("Continue here") { cloud.continueHere() }
-                    .font(.footnote.weight(.semibold)).buttonStyle(.borderedProminent).buttonBorderShape(.capsule)
-                #endif
+                if !isWide {
+                    Button("Continue here") { cloud.continueHere() }
+                        .font(.footnote.weight(.semibold)).buttonStyle(.borderedProminent).buttonBorderShape(.capsule)
+                }
                 Button { cloud.dismissElsewhere() } label: {
                     Image(systemName: "xmark").font(.caption2.weight(.bold)).foregroundColor(.secondary)
                         .frame(width: 24, height: 30).contentShape(Rectangle())
