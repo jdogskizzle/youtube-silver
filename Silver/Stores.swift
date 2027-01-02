@@ -9,11 +9,13 @@ final class Stores: ObservableObject {
     let player: Player
     let router: Router
     let cloud: CloudSync
+    let subscriptions: Subscriptions
 
     init() {
         player = Player(page: page, settings: settings, community: community)
         router = Router(page: page, player: player)
         cloud = CloudSync(player: player)
+        subscriptions = Subscriptions(page: page)
     }
 }
 
@@ -25,5 +27,6 @@ extension View {
             .environmentObject(stores.player)
             .environmentObject(stores.router)
             .environmentObject(stores.cloud)
+            .environmentObject(stores.subscriptions)
     }
 }

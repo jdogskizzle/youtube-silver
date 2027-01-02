@@ -162,13 +162,39 @@ enum Parser {
         return found.count == 3 ? found : []
     }
 
+    /// Nil if YouTube did not say. The button itself holds a fixed "no" and
+    /// "yes" for its two looks, so neither tells anything.
     private static func isSubscribed(_ scope: JSON, in response: JSON) -> Bool? {
-        let state = scope.first("subscribeState")
-        // The state can also arrive separately, under the same key.
-        let update = response["frameworkUpdates"].all(["subscriptionStateEntity"])
-            .first { $0.value["key"].string == state["key"].string }?.value
-        return update?["subscribed"].raw as? Bool ?? state["subscribed"].raw as? Bool
-            ?? scope.first("subscribeButtonRenderer")["subscribed"].raw as? Bool
+        let key = scope.first("subscribeState")["key"].string
+        let entity = response.all(["subscriptionStateEntity"]).first {
+            guard let other = $0.value["key"].string, let key = key else { return false }
+            return other == key || (channelID(in: key) != nil && channelID(in: other) == channelID(in: key))
+        }?.value
+        // A "no" can be left out.
+        if let entity = entity { return entity["subscribed"].raw as? Bool ?? false }
+        return scope.first("subscribeButtonRenderer")["subscribed"].raw as? Bool
+    }
+
+    /// The channel that an entity's key was made from.
+    private static func channelID(in key: String) -> String? {
+        var text = (key.removingPercentEncoding ?? key).filter { $0 != "=" }
+            .replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
+        text += String(repeating: "=", count: (4 - text.count % 4) % 4)
+        guard let data = Data(base64Encoded: text) else { return nil }
+        let decoded = String(decoding: data, as: UTF8.self)
+        guard let start = decoded.range(of: "UC", options: .literal)?.lowerBound else { return nil }
+        let id = decoded[start...].prefix(24)
+        return id.count == 24 ? String(id) : nil
+    }
+
+    /// The bar says it after the name, in text meant for VoiceOver.
+    private static func subscribers(_ section: JSON, name: String?, in response: JSON) -> String? {
+        if let name = name, let label = section.first("channelBarHeaderViewModel")["titleAccessibilityText"].string,
+           label.hasPrefix(name) {
+            let count = label.dropFirst(name.count).trimmingCharacters(in: .whitespaces)
+            if !count.isEmpty { return count }
+        }
+        return response["engagementPanels"].first("videoDescriptionInfocardsSectionRenderer")["sectionSubtitle"].text
     }
 
     static func saveOptions(_ response: JSON) -> [SaveOption] {
@@ -213,6 +239,7 @@ enum Parser {
             title: metadata["title"].text ?? header["title"].text,
             channel: channelID.flatMap { id in name.map { Channel(id: id, name: $0) } },
             avatar: image(section.first("avatarViewModel")["image"]["sources"]),
+            subscribers: subscribers(section, name: name, in: response),
             details: [header["views"].text, header["publishDate"].text].compactMap { $0 },
             description: RichText(response["engagementPanels"].first("attributedDescriptionBodyText")),
             related: videos(in: contents),

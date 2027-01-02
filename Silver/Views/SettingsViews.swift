@@ -29,6 +29,17 @@ struct PlaybackSettingsView: View {
                 Text("Applies to the player's skip buttons and the J and L keys.")
                 #endif
             }
+            #if os(macOS)
+            Section {
+                Picker("Full screen", selection: $settings.values.playback.fillsScreenInPlace) {
+                    Text("In its own space").tag(false)
+                    Text("In place").tag(true)
+                }
+                .accessibilityIdentifier("full-screen-setting")
+            } footer: {
+                Text("In place covers the screen at once, without the slide to another space. The window's green button always uses its own space.")
+            }
+            #endif
             #if os(iOS)
             Section {
                 Picker("When leaving the app", selection: $settings.values.playback.whenLeaving) {

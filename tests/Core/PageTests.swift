@@ -66,11 +66,33 @@ final class PageTests: XCTestCase {
         XCTAssertNil(page.header, "A playlist is not a channel")
     }
 
+    func testSubscribed() throws {
+        let file = try XCTUnwrap(try fixture("watch-actions").raw as? [String: Any])
+        // The same channel under the button's key, under another for it, and another channel.
+        let own = "EhhVQ3VBWEZrZ3N3MUw3eGFDZm5kNUpKT3cgMygB"
+        func state(_ key: String, _ subscribed: Bool?) -> Bool? {
+            var entity: [String: Any] = ["key": key]
+            entity["subscribed"] = subscribed
+            var response = file
+            response["frameworkUpdates"] = ["entityBatchUpdate": ["mutations": [
+                ["entityKey": key, "payload": ["subscriptionStateEntity": entity]],
+            ]]]
+            return Parser.watch(JSON(response)).isSubscribed
+        }
+        XCTAssertEqual(state(own, true), true)
+        XCTAssertEqual(state(own, false), false)
+        XCTAssertEqual(state(own, nil), false)
+        let other = Data("\u{12}\u{18}UCuAXFkgsw1L7xaCfnd5JJOw 4".utf8).base64EncodedString()
+        XCTAssertEqual(state(other.replacingOccurrences(of: "=", with: "%3D"), true), true)
+        XCTAssertNil(state("EhhVQ1NNT1FlQkoyUkFudUZ1bmduUU94TGcgMygB", true))
+    }
+
     func testWatchActions() throws {
         let info = Parser.watch(try fixture("watch-actions"))
         XCTAssertEqual(info.likes, "19M")
         XCTAssertEqual(info.likeStatus, .none)
-        XCTAssertEqual(info.isSubscribed, false)
+        XCTAssertNil(info.isSubscribed, "The button alone does not say")
+        XCTAssertEqual(info.subscribers, "4.57M subscribers")
         XCTAssertEqual(info.commentCount, "2.4M")
         let token = try XCTUnwrap(info.commentsToken)
         let newest = try XCTUnwrap(Parser.newestFirst(token, videoID: "dQw4w9WgXcQ"))

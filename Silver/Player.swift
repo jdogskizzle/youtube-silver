@@ -715,7 +715,7 @@ final class Player: ObservableObject {
 
     func toggleFloating() { page.control("float", playback.state.isFloating ? 0 : 1) }
 
-    // MARK: Votes and subscribing
+    // MARK: Votes
 
     /// Shows the change at once and takes it back if YouTube refuses it.
     func rate(_ status: LikeStatus) {
@@ -735,17 +735,6 @@ final class Player: ObservableObject {
                 try await page.setSaved(true, video.id, in: Playlist.watchLater.id)
                 page.show("Saved to Watch later")
             } catch {
-                page.show("Not saved. \(error.localizedDescription)")
-            }
-        }
-    }
-
-    func setSubscribed(_ subscribed: Bool, to channel: Channel) {
-        guard let id = video?.id else { return }
-        change(id) { $0.isSubscribed = subscribed }
-        Task {
-            do { try await page.setSubscribed(subscribed, to: channel.id) } catch {
-                change(id) { $0.isSubscribed = !subscribed }
                 page.show("Not saved. \(error.localizedDescription)")
             }
         }

@@ -144,6 +144,8 @@ struct WatchInfo {
     var title: String?
     var channel: Channel?
     var avatar: URL?
+    /// Such as "4.57M subscribers". Nil if the channel hides it.
+    var subscribers: String?
     var details: [String]
     var description: RichText?
     var related: [Video]
@@ -151,6 +153,7 @@ struct WatchInfo {
     var relatedToken: String?
     var likes: String?
     var likeStatus = LikeStatus.none
+    /// Nil if YouTube did not say.
     var isSubscribed: Bool?
     var commentCount: String?
     /// Fetches the comments. Nil if they are turned off.

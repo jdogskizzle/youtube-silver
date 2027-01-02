@@ -48,6 +48,8 @@ struct PlaybackSettings: Codable, Equatable {
     /// What a playing video does when the app is closed or the phone locked.
     var whenLeaving = Leaving.sound
     var showsDislikes = true
+    /// On the Mac, fills the screen without moving to a space of its own.
+    var fillsScreenInPlace = false
 }
 
 struct CaptionSettings: Codable, Equatable {

@@ -10,7 +10,7 @@ struct SilverMacApp: App {
     init() {
         let stores = Stores()
         _stores = StateObject(wrappedValue: stores)
-        let window = WindowState(player: stores.player, router: stores.router)
+        let window = WindowState(stores: stores)
         _window = StateObject(wrappedValue: window)
         AppDelegate.stores = stores
     }

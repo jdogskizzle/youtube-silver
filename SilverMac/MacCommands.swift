@@ -25,7 +25,8 @@ struct MacCommands: Commands {
         }
         CommandGroup(replacing: .saveItem) {
             Button(player.list.current == nil ? "Close Window" : "Close Video") {
-                if let id = player.list.currentID { player.close(id) } else { NSApp.keyWindow?.performClose(nil) }
+                let isSettings = NSApp.keyWindow?.identifier?.rawValue.contains("Settings") ?? false
+                if !isSettings, let id = player.list.currentID { player.close(id) } else { NSApp.keyWindow?.performClose(nil) }
             }
             .keyboardShortcut("w")
         }

@@ -19,18 +19,20 @@ struct MacRootView: View {
             .overlay(alignment: .bottom) { Toast().padding(.bottom, 30) }
             .navigationTitle(title)
             .toolbar { toolbar }
-            .toolbar(fillsScreen ? .hidden : .automatic, for: .windowToolbar)
+            .toolbar(fillsScreen && window.isFullScreen ? .hidden : .automatic, for: .windowToolbar)
         }
         .sheet(item: $router.sheet, content: SheetContent.init)
         .environment(\.openURL, OpenURLAction { url in
             router.follow(LinkTarget(url))
             return .handled
         })
+        .onChange(of: player.isExpanded && player.video != nil) { if !$0 { window.uncover() } }
+        .onChange(of: router.sheet == nil) { if !$0 { window.uncover() } }
         .onChange(of: fillsScreen) { columns = $0 ? .detailOnly : .all }
         .task(id: "\(page.isSignedIn)-\(page.session)") { await page.refreshAccounts() }
     }
 
-    private var fillsScreen: Bool { window.isFullScreen && player.isExpanded && player.video != nil }
+    private var fillsScreen: Bool { window.fillsScreen && player.isExpanded && player.video != nil }
 
     private var title: String {
         if player.isExpanded, let video = player.video { return video.title }

@@ -50,7 +50,10 @@ struct MacPlayerControls: View {
         }
         .onChange(of: window.keyPresses) { _ in wake() }
         .task(id: activity) {
-            try? await Task.sleep(nanoseconds: 2_500_000_000)
+            // Tests need longer on slow machines.
+            let seconds = UserDefaults.standard.object(forKey: "controlsSeconds") == nil
+                ? 2.5 : UserDefaults.standard.double(forKey: "controlsSeconds")
+            try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
             guard !Task.isCancelled else { return }
             isActive = false
             if isInside, isFullScreen, !playback.state.isPaused { NSCursor.setHiddenUntilMouseMoves(true) }

@@ -26,7 +26,7 @@ struct ChannelView: View {
                     }
                     Spacer()
                     if let header = header {
-                        SubscribeButton(isSubscribed: header.isSubscribed ?? false, onChange: subscribe)
+                        SubscribeButton(channel: channel, said: header.isSubscribed)
                     }
                 }
                 Picker("Section", selection: $showsHome) {
@@ -67,16 +67,6 @@ struct ChannelView: View {
     private func loaded(_ result: FeedPage) {
         if let found = result.header { header = found }
         if result.sorts.count == 3, sort == 0 { sorts = result.sorts }
-    }
-
-    private func subscribe(_ subscribed: Bool) {
-        header?.isSubscribed = subscribed
-        Task {
-            do { try await page.setSubscribed(subscribed, to: channel.id) } catch {
-                header?.isSubscribed = !subscribed
-                page.show("Not saved. \(error.localizedDescription)")
-            }
-        }
     }
 }
 

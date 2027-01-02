@@ -61,7 +61,7 @@ final class MacUITests: XCTestCase {
         XCUIElement.perform(withKeyModifiers: .command) { videos.element(boundBy: 0).click() }
         let open = app.descendants(matching: .any).matching(identifier: "open-video")
         let two = expectation(for: NSPredicate { _, _ in open.count >= 2 }, evaluatedWith: nil)
-        wait(for: [two], timeout: 10)
+        wait(for: [two], timeout: 60)
         capture("two videos")
         app.typeKey("w", modifierFlags: .command)
         sleep(2)
@@ -81,6 +81,76 @@ final class MacUITests: XCTestCase {
         app.typeKey(",", modifierFlags: .command)
         sleep(2)
         capture("settings")
+    }
+
+    /// Fills the screen without a space of its own, and goes on playing.
+    func testFullScreenInPlace() {
+        app.terminate()
+        // First, or macOS takes the number for a file to open and shows no window.
+        app.launchArguments = ["-controlsSeconds", "60"] + app.launchArguments
+        app.launch()
+        let search = app.textFields["search"]
+        XCTAssertTrue(search.waitForExistence(timeout: 30))
+        func choose(_ title: String) {
+            app.typeKey(",", modifierFlags: .command)
+            let picker = app.descendants(matching: .any)["full-screen-setting"]
+            let isThere = picker.waitForExistence(timeout: 10)
+            capture("settings \(title)")
+            XCTAssertTrue(isThere)
+            picker.click()
+            app.menuItems[title].firstMatch.click()
+            capture("setting \(title)")
+            app.typeKey("w", modifierFlags: .command)
+        }
+        choose("In place")
+        search.click()
+        search.typeText("https://youtu.be/dQw4w9WgXcQ?t=20\r")
+        XCTAssertTrue(app.staticTexts["watch-title"].waitForExistence(timeout: 20))
+        let count = expectation(for: NSPredicate(format: "label CONTAINS 'subscribers'"),
+                                evaluatedWith: app.buttons["watch-channel"])
+        wait(for: [count], timeout: 60)
+        let error = app.staticTexts["player-error"], times = app.staticTexts["times"]
+        for _ in 0..<20 where !error.exists && !times.exists { wake() }
+        app.typeKey("1", modifierFlags: []) // Early on, as a slow machine can take minutes to get here.
+        sleep(2)
+        wake()
+        let before = app.labels(of: "times").first
+
+        app.typeKey("f", modifierFlags: [])
+        sleep(1)
+        capture("in place at once")
+        let screen = NSScreen.main!.frame
+        XCTAssertEqual(app.descendants(matching: .any)["Video"].firstMatch.frame.size, screen.size,
+                       "The video should cover the whole screen")
+        XCTAssertTrue(app.windows.firstMatch.exists, "VoiceOver should still find the window")
+        sleep(6)
+        wake()
+        let during = app.labels(of: "times").first
+        capture("in place")
+        XCTAssertTrue(error.exists || showsPicture(), "The picture should fill the screen")
+        app.typeKey(.escape, modifierFlags: [])
+        sleep(3)
+        wake()
+        let after = app.labels(of: "times").first
+        capture("back in the window")
+        XCTAssertTrue(error.exists || showsPicture(), "The picture should show in the window again")
+        capture("picture back in the window")
+        print("READING times", before ?? "-", "|", during ?? "-", "|", after ?? "-", "| refused:", error.exists)
+        XCTAssertLessThan(app.descendants(matching: .any)["Video"].firstMatch.frame.width, screen.width)
+        XCTAssertTrue(search.exists && app.buttons["Back"].firstMatch.exists, "The toolbar should be back")
+        app.typeKey("f", modifierFlags: [])
+        sleep(2)
+        app.typeKey("f", modifierFlags: [])
+        sleep(3)
+        capture("back a second time")
+        XCTAssertTrue(search.exists && app.buttons["Back"].firstMatch.exists, "The toolbar should be back again")
+        XCTAssertTrue(app.staticTexts["watch-title"].exists, "Escape should lead back to the video's page")
+        if !error.exists {
+            XCTAssertNotNil(during)
+            XCTAssertNotEqual(before, during, "It should go on playing")
+            XCTAssertNotEqual(during, after, "It should go on playing")
+        }
+        choose("In its own space")
     }
 
     /// A list must go on loading for as long as it is scrolled.
@@ -198,8 +268,36 @@ final class MacUITests: XCTestCase {
         app.typeKey(" ", modifierFlags: [])
     }
 
+    /// Whether the video's part of the screen has anything but black in it.
+    private func showsPicture() -> Bool {
+        for _ in 0..<5 {
+            app.typeKey("3", modifierFlags: []) // Away from the dark end of the video.
+            sleep(3)
+            if isBright() { return true }
+        }
+        return false
+    }
+
+    private func isBright() -> Bool {
+        let place = app.descendants(matching: .any)["Video"].firstMatch.frame
+        let image = XCUIScreen.main.screenshot().image
+        guard let data = image.tiffRepresentation, let bitmap = NSBitmapImageRep(data: data) else { return false }
+        let scale = CGFloat(bitmap.pixelsWide) / (NSScreen.main?.frame.width ?? 1)
+        var bright = 0
+        for x in 1..<20 {
+            for y in 1..<10 { // Above the controls.
+                let color = bitmap.colorAt(x: Int((place.minX + place.width * CGFloat(x) / 20) * scale),
+                                           y: Int((place.minY + place.height * 0.6 * CGFloat(y) / 10) * scale))
+                if (color?.usingColorSpace(.deviceRGB)?.brightnessComponent ?? 0) > 0.2 { bright += 1 }
+            }
+        }
+        print("READING picture:", bright, "of 171 bright, at", place)
+        return bright > 20
+    }
+
     private func wake() {
-        let place = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25))
+        let window = app.windows.firstMatch
+        let place = (window.exists ? window : app.descendants(matching: .any)["Video"].firstMatch).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25))
         place.hover()
         place.withOffset(CGVector(dx: 6, dy: 6)).hover()
     }

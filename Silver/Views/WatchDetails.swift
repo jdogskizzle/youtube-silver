@@ -84,7 +84,13 @@ struct WatchInfoView: View {
             Button { router.open(.channel(channel)) } label: {
                 HStack {
                     Avatar(url: player.info?.avatar ?? player.video?.avatar, size: 36)
-                    Text(channel.name).font(.subheadline.weight(.medium)).lineLimit(1)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(channel.name).font(.subheadline.weight(.medium)).lineLimit(1)
+                        if let subscribers = player.info?.subscribers {
+                            Text(subscribers).font(.caption).foregroundColor(.secondary).lineLimit(1)
+                                .accessibilityIdentifier("subscribers")
+                        }
+                    }
                     Spacer()
                 }
                 .contentShape(Rectangle())
@@ -92,9 +98,7 @@ struct WatchInfoView: View {
             .buttonStyle(.plain)
             .accessibilityIdentifier("watch-channel")
             if let info = player.info {
-                SubscribeButton(isSubscribed: info.isSubscribed ?? false) {
-                    player.setSubscribed($0, to: channel)
-                }
+                SubscribeButton(channel: channel, said: info.isSubscribed)
             }
             Menu {
                 Toggle("SponsorBlock on this channel",
@@ -209,14 +213,19 @@ struct LinkedText: View {
 }
 
 struct SubscribeButton: View {
-    let isSubscribed: Bool
-    let onChange: (Bool) -> Void
+    let channel: Channel
+    /// What the page around it said.
+    let said: Bool?
+    @EnvironmentObject private var page: YouTubePage
     @EnvironmentObject private var router: Router
+    @EnvironmentObject private var subscriptions: Subscriptions
     @State private var confirms = false
 
     var body: some View {
+        let state = subscriptions.state(of: channel, said: said)
+        let isSubscribed = state ?? false
         Button {
-            router.withAccount { if isSubscribed { confirms = true } else { onChange(true) } }
+            router.withAccount { if isSubscribed { confirms = true } else { subscriptions.set(true, channel) } }
         } label: {
             Text(isSubscribed ? "Subscribed" : "Subscribe")
                 .font(.footnote.weight(.semibold))
@@ -225,8 +234,13 @@ struct SubscribeButton: View {
                 .background(isSubscribed ? Color(.secondarySystemFill) : .primary, in: Capsule())
         }
         .buttonStyle(.plain)
+        // Rather nothing than a wrong answer until it is known.
+        .opacity(state == nil ? 0 : 1)
+        .disabled(state == nil)
+        .accessibilityHidden(state == nil)
+        .task(id: "\(channel.id)-\(page.isSignedIn)-\(page.session)") { await subscriptions.load() }
         .confirmationDialog("Unsubscribe from this channel?", isPresented: $confirms, titleVisibility: .visible) {
-            Button("Unsubscribe", role: .destructive) { onChange(false) }
+            Button("Unsubscribe", role: .destructive) { subscriptions.set(false, channel) }
         }
     }
 }

@@ -11,7 +11,7 @@ struct PlayerArea: View {
     var body: some View {
         GeometryReader { geometry in
             let size = geometry.size
-            let layout = PlayerLayout(size: size, isExpanded: player.isExpanded, isFullScreen: window.isFullScreen)
+            let layout = PlayerLayout(size: size, isExpanded: player.isExpanded, isFullScreen: window.fillsScreen)
             ZStack(alignment: .topLeading) {
                 if player.isExpanded, !layout.fillsScreen {
                     WatchPage(layout: layout).id(player.video?.id)
@@ -23,7 +23,7 @@ struct PlayerArea: View {
                     .offset(x: layout.video.minX, y: layout.video.minY)
             }
         }
-        .ignoresSafeArea(edges: window.isFullScreen && player.isExpanded ? .all : [])
+        .ignoresSafeArea(edges: window.fillsScreen && player.isExpanded ? .all : [])
     }
 
     private func video(_ layout: PlayerLayout) -> some View {
