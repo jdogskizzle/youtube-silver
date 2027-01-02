@@ -18,7 +18,8 @@ struct CompactVideoRow: View {
     var isCurrent = false
     var thumbnailWidth: CGFloat = 150
     var showsMenu = false
-    var showsDetails = true
+    /// Leaves less room around the number.
+    var isTight = false
     /// Replaces opening it in a tab of its own.
     var onOpen: (() -> Void)?
     @EnvironmentObject private var player: Player
@@ -34,21 +35,28 @@ struct CompactVideoRow: View {
                         }
                         .font(.caption.monospacedDigit()).foregroundColor(.secondary)
                         .lineLimit(1).minimumScaleFactor(0.6)
-                        .frame(width: showsDetails ? 24 : 16)
+                        .frame(width: isTight ? 16 : 24)
                     }
-                    HStack(alignment: .top, spacing: 10) {
+                    HStack(alignment: textAlignment, spacing: showsMenu ? 14 : 10) {
                         VideoThumbnail(video: video, progress: video.progress)
                             .frame(width: thumbnailWidth)
                             .clipShape(RoundedRectangle(cornerRadius: 6))
                         VStack(alignment: .leading, spacing: 3) {
-                            VideoTitle(video: video).font(titleFont).lineLimit(showsDetails ? 2 : 3)
+                            VideoTitle(video: video).font(titleFont).lineLimit(Self.titleLines)
                                 .fixedSize(horizontal: false, vertical: true)
-                            Text(video.channelName ?? "")
-                                .font(.caption).foregroundColor(.secondary).lineLimit(1)
-                            if showsDetails {
-                                Text(video.details.joined(separator: " · "))
-                                    .font(.caption).foregroundColor(.secondary).lineLimit(1)
+                            Group {
+                                if showsMenu {
+                                    Text(([video.channelName].compactMap { $0 } + video.details).joined(separator: " · "))
+                                } else {
+                                    if let name = video.channelName { Text(name).lineLimit(1) }
+                                    if !video.details.isEmpty {
+                                        // Wraps between the details, not within one.
+                                        Text(video.details.map { $0.replacingOccurrences(of: " ", with: "\u{a0}") }
+                                            .joined(separator: " · ")).lineLimit(2)
+                                    }
+                                }
                             }
+                            .font(detailFont).foregroundColor(.secondary)
                         }
                         Spacer(minLength: 0)
                     }
@@ -72,13 +80,18 @@ struct CompactVideoRow: View {
         }
     }
 
-    private var titleFont: Font {
-        #if os(macOS)
-        .callout.weight(.medium)
-        #else
-        .subheadline.weight(.medium)
-        #endif
-    }
+    #if os(macOS)
+    private static let titleLines = 4
+    private var titleFont: Font { .system(size: showsMenu ? 14 : 12.5, weight: .semibold) }
+    private var detailFont: Font { .system(size: showsMenu ? 12 : 11) }
+    /// A row as wide as the page looks empty with its text in a corner.
+    private var textAlignment: VerticalAlignment { showsMenu ? .center : .top }
+    #else
+    private static let titleLines = 2
+    private var titleFont: Font { .subheadline.weight(.medium) }
+    private var detailFont: Font { .caption }
+    private let textAlignment = VerticalAlignment.top
+    #endif
 
     private func open() {
         if Platform.wantsBackground { player.openInBackground(video, in: playlist) }
@@ -108,8 +121,7 @@ struct QueueView: View {
                     RowList {
                         ForEach(Array(queue.videos.enumerated()), id: \.element.id) { index, video in
                             CompactVideoRow(video: video, number: index + 1, isCurrent: video.id == current,
-                                            thumbnailWidth: Self.isNarrow ? 92 : 120,
-                                            showsDetails: !Self.isNarrow) { player.go(to: video) }
+                                            thumbnailWidth: 120, isTight: Self.isNarrow) { player.go(to: video) }
                                 .padding(.horizontal, Self.isNarrow ? 2 : 10).padding(.vertical, 6)
                                 .background(video.id == current ? Color(.secondarySystemFill) : .clear)
                                 .id(video.id)

@@ -20,7 +20,7 @@ struct SilverMacApp: App {
             MacRootView()
                 .stores(stores)
                 .environmentObject(window)
-                .frame(minWidth: 760, minHeight: 520)
+                .frame(minWidth: 800, minHeight: 520)
                 .onOpenURL { url in
                     // Such as silver://open?url=https://youtu.be/…
                     let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems

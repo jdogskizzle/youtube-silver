@@ -27,8 +27,11 @@ struct PlaylistCheck {
         let first = title
         guard !error.exists else { return print("READING refused:", text(error)) }
 
+        // A slow screenshot can outlast the controls.
+        for _ in 0..<5 where !position.exists { wake() }
         goToEnd()
         for _ in 0..<60 where title == first || title.isEmpty { sleep(1) }
+        if title == first { capture("still on the first") }
         print("READING went from", first, "to", title)
         XCTAssertNotEqual(title, first, "The next video should follow")
         sleep(5)

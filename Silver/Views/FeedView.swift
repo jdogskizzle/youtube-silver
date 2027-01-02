@@ -89,17 +89,16 @@ struct FeedView<Header: View>: View {
                         numbered(item, index + 1)
                     }
                 }
-                ForEach(isNumbered ? [] : gridRows(of: columns)) { gridRow in
-                    if let heading = gridRow.heading {
-                        row(heading)
+                ForEach(isNumbered ? [] : GridRow.rows(model.items, columns: columns)) { gridRow in
+                    if case .heading = gridRow.items[0].kind {
+                        row(gridRow.items[0])
                     } else {
                         HStack(alignment: .top, spacing: Self.gap) {
-                            ForEach(gridRow.items) { row($0).frame(maxWidth: 420, alignment: .top) }
+                            ForEach(gridRow.items) { row($0).frame(maxWidth: .infinity, alignment: .top) }
                             ForEach(gridRow.items.count..<max(columns, gridRow.items.count), id: \.self) { _ in
-                                Color.clear.frame(maxWidth: 420, maxHeight: 1)
+                                Color.clear.frame(maxWidth: .infinity, maxHeight: 1)
                             }
                         }
-                        .frame(maxWidth: .infinity)
                         .padding(.horizontal, Self.gap)
                         .padding(.bottom, Self.gap)
                     }
@@ -113,37 +112,16 @@ struct FeedView<Header: View>: View {
     @ViewBuilder
     private func numbered(_ item: FeedItem, _ number: Int) -> some View {
         if case .video(let video) = item.kind {
-            CompactVideoRow(video: video, number: number, thumbnailWidth: 180, showsMenu: true)
-                .padding(.horizontal, 12).padding(.vertical, 7)
+            CompactVideoRow(video: video, number: number, thumbnailWidth: 220, showsMenu: true)
+                .padding(.horizontal, 8).padding(.vertical, 6)
         } else {
             row(item)
         }
     }
 
-    private static var gap: CGFloat { 8 }
+    private static var gap: CGFloat { 14 }
 
-    private static func columns(in width: CGFloat) -> Int { max(1, Int((width + gap) / (250 + gap))) }
-
-    /// A heading, or as many items as fit next to each other.
-    private struct GridRow: Identifiable {
-        let id: String
-        var heading: FeedItem?
-        var items: [FeedItem] = []
-    }
-
-    private func gridRows(of columns: Int) -> [GridRow] {
-        var rows: [GridRow] = []
-        for item in model.items {
-            if case .heading = item.kind {
-                rows.append(GridRow(id: item.id, heading: item))
-            } else if let last = rows.last, last.heading == nil, last.items.count < columns {
-                rows[rows.count - 1].items.append(item)
-            } else {
-                rows.append(GridRow(id: item.id, items: [item]))
-            }
-        }
-        return rows
-    }
+    private static func columns(in width: CGFloat) -> Int { max(1, Int((width + gap) / (330 + gap))) }
     #else
     private var content: some View {
         List {

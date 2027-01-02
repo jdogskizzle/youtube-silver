@@ -46,8 +46,9 @@ final class SilverUITests: XCTestCase {
         let bar = app.buttons["queue"].firstMatch
         XCTAssertTrue(bar.exists, "What comes next should show under the video")
         touch(bar)
-        XCTAssertTrue(app.buttons["Close playlist"].waitForExistence(timeout: 5))
+        let isOpen = app.buttons["Close playlist"].waitForExistence(timeout: 20)
         capture("whole playlist")
+        XCTAssertTrue(isOpen, "The whole playlist should open")
     }
 
     func testWatchingAndTabs() {

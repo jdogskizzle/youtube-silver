@@ -47,7 +47,7 @@ struct PlayerLayout {
 
     init(size: CGSize, isExpanded: Bool, isFullScreen: Bool) {
         fillsScreen = isExpanded && isFullScreen
-        sideWidth = size.width >= 740 && !fillsScreen ? min(420, max(280, size.width * 0.32)) : 0
+        sideWidth = size.width >= 740 && !fillsScreen ? min(480, max(330, size.width * 0.34)) : 0
         if fillsScreen {
             video = CGRect(origin: .zero, size: size)
         } else if isExpanded {
